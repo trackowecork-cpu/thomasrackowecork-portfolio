@@ -1022,16 +1022,27 @@ html:not([data-theme="dark"]) .v2-only-dark {
   }
 }
 
-/* Line under the title (Thomas, 2026-12-08): what the project is about, with its result where
-   there is one, so a visitor understands it without opening the panel. Same style as the company + year;
-   on wider screens it takes its own row under the title. */
-.v2-min__highlight {
+/* One sentence under the title (Thomas, 2026-12-08, after stephieirwin.com): what Thomas did
+   and what it led to. Body-sized, softer than the title; full row on wider screens. */
+.v2-min__teaser {
   order: 3;
+  flex-basis: 100%;
+  max-width: 44em;
+  margin: 6px 0 0;
+  font-size: 15px;
+  line-height: 1.5;
+  opacity: var(--v2-label-opacity);
 }
 
 @media (min-width: 768px) {
-  .v2-min__highlight {
-    flex-basis: 100%;
+  .v2-min__teaser {
+    font-size: 16px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .v2-min__teaser {
+    font-size: 17px;
   }
 }
 
