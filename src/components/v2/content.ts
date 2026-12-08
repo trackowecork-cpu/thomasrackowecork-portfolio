@@ -78,7 +78,7 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: "eshare",
-    title: "Digital Acquisition & Checkout Redesign",
+    title: "A simpler online ordering experience to regain digital sales",
     meta: "Proximus, 2024–2025",
     description:
       "Proximus was losing digital sales while support calls climbed. The checkout took the blame, but the problems ran deeper: fragmented acquisition journeys, an external identification process, and lengthy fibre installations. I redesigned core acquisition journeys around how customers discover, choose, and order products. Completed orders increased by 17% and self-installation by 76%.",
