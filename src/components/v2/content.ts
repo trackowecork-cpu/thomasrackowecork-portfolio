@@ -208,7 +208,7 @@ export const PROJECTS: Project[] = [
       {
         src: "/v2/arteia-mobile.jpg",
         alt: "Two Arteïa mobile screens on a soft olive field: an overview with the total collection value, growth chart and quick actions, and a collection grid filtered by category, with a painting, a watch, a handbag and a book.",
-        caption: "The foundations of the mobile app: the collection's value at a glance, and every category, from art to watches, in one record.",
+        caption: "The evolved mobile app: the collection's value at a glance, and every category, from art to watches, in one record.",
       },
     ],
     // Final panel copy (Thomas, 2026-11-17). Keep verbatim.
@@ -220,7 +220,7 @@ export const PROJECTS: Project[] = [
       ],
       contribution: [
         "I joined as a UX/UI designer to extend core features. However, exploratory interviews to understand what users valued and what was missing soon challenged that brief. Artists saw little need for the platform, and galleries lacked the operational basics to adopt it. Collectors, by contrast, already relied on it and made up 75% of customers. The product had to be built around them.",
-        "I translated this into a roadmap within the current architecture. I redesigned the catalogue around multiple categories, so collectors could keep a single record of everything they own, from art to watches, cars and books. I also designed the foundations of the Arteïa mobile app to put key information at hand, with desktop as the reference platform.",
+        "I translated this into a roadmap within the current architecture. I redesigned the catalogue around multiple categories, so collectors could keep a single record of everything they own, from art to watches, cars and books. I also evolved the Arteïa mobile app to put key information at hand, with desktop as the reference platform.",
       ],
       impact: [
         "Arteïa did not abandon NFTs or digital authentication. It did, however, gain what it had lacked: a defined core audience, an evidence-based roadmap, and a clear vision of the platform as a home for an entire collection.",
