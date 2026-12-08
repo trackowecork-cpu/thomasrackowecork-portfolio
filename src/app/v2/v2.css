@@ -1022,8 +1022,8 @@ html:not([data-theme="dark"]) .v2-only-dark {
   }
 }
 
-/* Scan line under the title: role · outcome (Thomas, 2026-12-08), so the homepage shows what
-   Thomas did and what it achieved without opening a panel. Same style as the company + year;
+/* Line under the title (Thomas, 2026-12-08): what the project is about, with its result where
+   there is one, so a visitor understands it without opening the panel. Same style as the company + year;
    on wider screens it takes its own row under the title. */
 .v2-min__highlight {
   order: 3;

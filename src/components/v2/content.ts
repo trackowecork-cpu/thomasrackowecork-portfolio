@@ -8,7 +8,7 @@ export type Project = {
   slug: string;
   title: string;
   meta: string;
-  /** Homepage scan line under the title: role · outcome. Keep it very short (Thomas, 2026-12-08). */
+  /** Homepage line under the title: what the project is, plus its result where there is one. Keep it very short (Thomas, 2026-12-08). */
   highlight: string;
   description: string;
   video: ThemedSrc;
@@ -22,7 +22,7 @@ export const PROJECTS: Project[] = [
     slug: "proximus-app",
     title: "A service-first foundation for Proximus' app",
     meta: "Proximus, 2026",
-    highlight: "Lead designer · Live across every product",
+    highlight: "Belgium's largest telecom app, rebuilt around its core services",
     description:
       "As Proximus+, the app had expanded beyond telecom, gradually pushing core product management into the background. I helped shape its evolution from discovery through implementation, refocusing the experience on customers' telecom products and services. The first phase launched in September 2026, establishing a more scalable foundation for future development.",
     // A version per theme, each on a tone of its page background.
@@ -83,7 +83,7 @@ export const PROJECTS: Project[] = [
     slug: "eshare",
     title: "A simpler online ordering experience to regain digital sales",
     meta: "Proximus, 2024–2025",
-    highlight: "Lead designer · +17% completed orders",
+    highlight: "Internet, TV and mobile packs, with 17% more completed orders",
     description:
       "Proximus was losing digital sales while support calls climbed. The checkout took the blame, but the problems ran deeper: fragmented acquisition journeys, an external identification process, and lengthy fibre installations. I redesigned core acquisition journeys around how customers discover, choose, and order products. Completed orders increased by 17% and self-installation by 76%.",
     // Homepage loop (2026-11-18): graphic laptop on coral, address autocompletes, fast-forward to confirmation.
@@ -138,7 +138,7 @@ export const PROJECTS: Project[] = [
     slug: "esim",
     title: "A scalable activation model for eSIM",
     meta: "Proximus, 2023–2025",
-    highlight: "Lead designer · Activation from days to minutes",
+    highlight: "Digital eSIM activation, down from days to minutes",
     description:
       "As device manufacturers moved towards eSIM-only phones, Proximus's activation model remained dependent on physical processes. I contributed to the eSIM strategy and roadmap alongside external vendors and Apple, leading the design of digital onboarding and activation across Proximus's channels. Activation went from days to minutes, establishing scalable foundations for future devices and services.",
     // Art-directed take 1 (2026-11-18): top-down unboxing, phone runs the activation flow (render: project files portfolio-build/v2-preview/esim-unbox-render.py). Previous billboard loop: esim-flow.*
@@ -189,7 +189,7 @@ export const PROJECTS: Project[] = [
     slug: "arteia",
     title: "Product strategy for an art platform in transition",
     meta: "Arteïa, 2021",
-    highlight: "UX/UI designer · Refocused on collectors",
+    highlight: "An art collection platform, refocused on private collectors",
     description:
       "Arteïa's ambition to serve the entire art market had left its collection management platform without a clear primary audience. Research revealed an opportunity to refocus the experience around private collectors and their everyday needs. I contributed to this repositioning, redesigning key workflows and extending the desktop-centric platform into mobile experiences suited to real-world collection management.",
     // Opening loop (Thomas, 2026-11-18): tablet in landscape on a warm stone field, overview -> collection -> overview

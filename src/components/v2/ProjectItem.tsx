@@ -96,7 +96,7 @@ type Props = {
   title: string;
   /** "Company, years" */
   meta: string;
-  /** Role · outcome, shown under the title on the homepage only. */
+  /** Short project context, shown under the title on the homepage only. */
   highlight?: string;
   /** Earlier one-paragraph copy; not shown while the structured placeholder is in. */
   description?: string;
