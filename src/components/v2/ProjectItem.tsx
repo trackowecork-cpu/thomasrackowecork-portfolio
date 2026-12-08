@@ -84,7 +84,15 @@ const LOREM: ProjectStory = {
   impact: [LOREM_TEXT.impact],
 };
 
+/** The homepage's address and tab title, restored when a panel closes. */
+const HOME_PATH = "/";
+const HOME_TITLE = "Thomas Rackowe Cork — Product and Service Designer";
+
 type Props = {
+  /** The panel's own address is /work/<slug>. */
+  slug: string;
+  /** Open on arrival, when the visitor lands on /work/<slug>. */
+  initiallyOpen?: boolean;
   title: string;
   /** "Company, years" */
   meta: string;
@@ -103,6 +111,8 @@ type Props = {
 // top so it's clear which project it belongs to. Native <dialog>: focus stays inside, Escape
 // closes, and focus returns to the visual afterwards.
 export default function ProjectItem({
+  slug,
+  initiallyOpen = false,
   title,
   meta,
   video,
@@ -126,9 +136,13 @@ export default function ProjectItem({
     if (a && b && a.readyState > 0) b.currentTime = a.currentTime;
   };
 
-  const open = () => {
+  const panelPath = `/work/${slug}`;
+
+  // Each panel has its own address, so a case study can be shared by link (Thomas, 2026-12-08).
+  // `push` is false when the browser's forward button brings the address back.
+  const open = (push = true) => {
     const dialog = dialogRef.current;
-    if (!dialog) return;
+    if (!dialog || dialog.open) return;
     const morphed = morph(
       "open",
       visualIn(tileRef.current),
@@ -145,13 +159,15 @@ export default function ProjectItem({
     );
     // Give the panel its own history entry, so the browser's back button (and swipe back on
     // phones) closes it just like the Back button does.
-    window.history.pushState({ ...window.history.state, v2Panel: true }, "");
+    if (push) window.history.pushState({ ...window.history.state, v2Panel: slug }, "", panelPath);
+    document.title = `${title} — Thomas Rackowe Cork`;
     if (!morphed) dialog.classList.remove("is-morph");
   };
 
   const close = () => {
     const dialog = dialogRef.current;
-    if (!dialog) return;
+    if (!dialog || !dialog.open) return;
+    document.title = HOME_TITLE;
     if (hasViewTransitions() && !reducedMotion()) {
       morph(
         "close",
@@ -183,17 +199,39 @@ export default function ProjectItem({
   };
 
   // Back button and Escape step back through history; the popstate below does the closing.
+  // Opened from the homepage: step back in history, which returns to "/" and closes the panel.
+  // Landed straight on /work/<slug>: close and swap the address for the homepage's.
   const back = () => {
-    if (window.history.state?.v2Panel) window.history.back();
-    else close();
+    if (window.history.state?.v2Panel === slug) {
+      window.history.back();
+      return;
+    }
+    close();
+    const state = { ...window.history.state };
+    delete state.v2Panel;
+    window.history.replaceState(state, "", HOME_PATH);
   };
 
   const closeRef = useRef(close);
   const backRef = useRef(back);
+  const openRef = useRef(open);
   useEffect(() => {
     closeRef.current = close;
     backRef.current = back;
+    openRef.current = open;
   });
+
+  // Landed on /work/<slug>: the panel is already in the HTML as an open (non-modal) dialog, so it
+  // shows before any script runs. Make it modal now, which keeps focus and screen readers inside it.
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!initiallyOpen || !dialog) return;
+    dialog.close();
+    dialog.classList.add("is-morph"); // no slide-in on arrival
+    dialog.showModal();
+    dialog.scrollTop = 0;
+    titleRef.current?.focus({ preventScroll: true });
+  }, [initiallyOpen]);
   useEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog) return;
@@ -202,7 +240,9 @@ export default function ProjectItem({
       backRef.current();
     };
     const onPopState = () => {
-      if (dialog.open) closeRef.current();
+      const here = window.location.pathname === `/work/${slug}`;
+      if (dialog.open && !here) closeRef.current();
+      else if (!dialog.open && here) openRef.current(false);
     };
     // Same as the site header: the Back bar hides while scrolling down, returns on scroll up.
     const bar = dialog.querySelector<HTMLElement>(".v2-panel__bar");
@@ -236,7 +276,7 @@ export default function ProjectItem({
       dialog.removeEventListener("cancel", onCancel);
       window.removeEventListener("popstate", onPopState);
     };
-  }, []);
+  }, [slug]);
 
   return (
     <>
@@ -248,7 +288,12 @@ export default function ProjectItem({
         <p className="v2-project__meta">{meta}</p>
       </div>
 
-      <dialog ref={dialogRef} className="v2-panel" aria-labelledby={titleId}>
+      <dialog
+        ref={dialogRef}
+        className={initiallyOpen ? "v2-panel is-morph" : "v2-panel"}
+        aria-labelledby={titleId}
+        open={initiallyOpen || undefined}
+      >
         <div className="v2-panel__bar">
           <button type="button" className="v2-panel__back" onClick={back}>
             Back
