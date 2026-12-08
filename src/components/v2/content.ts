@@ -26,7 +26,7 @@ export const PROJECTS: Project[] = [
     title: "A service-first foundation for Proximus' app",
     meta: "Proximus, 2026",
     role: "Lead designer",
-    teaser: "Defined a service-first model for how over 1 million customers manage their products, built to scale as the portfolio grows.",
+    teaser: "Defined how over 1 million customers manage their products and services, with a model built to scale as the portfolio grows.",
     description:
       "As Proximus+, the app had expanded beyond telecom, gradually pushing core product management into the background. I helped shape its evolution from discovery through implementation, refocusing the experience on customers' telecom products and services. The first phase launched in September 2026, establishing a more scalable foundation for future development.",
     // A version per theme, each on a tone of its page background.
