@@ -196,7 +196,7 @@ export const PROJECTS: Project[] = [
     title: "Product strategy for an art platform in transition",
     meta: "Arteïa, 2021",
     role: "UX/UI designer",
-    teaser: "Influenced the shift in product strategy towards its core audience through user research, and set the foundations for a native mobile app.",
+    teaser: "Influenced the shift in product strategy towards its core audience through user research, and evolved the mobile app to do more for collectors on the go.",
     description:
       "Arteïa's ambition to serve the entire art market had left its collection management platform without a clear primary audience. Research revealed an opportunity to refocus the experience around private collectors and their everyday needs. I contributed to this repositioning, redesigning key workflows and extending the desktop-centric platform into mobile experiences suited to real-world collection management.",
     // Opening loop (Thomas, 2026-11-18): tablet in landscape on a warm stone field, overview -> collection -> overview
