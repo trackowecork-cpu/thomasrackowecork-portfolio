@@ -1022,6 +1022,19 @@ html:not([data-theme="dark"]) .v2-only-dark {
   }
 }
 
+/* Scan line under the title: role · outcome (Thomas, 2026-12-08), so the homepage shows what
+   Thomas did and what it achieved without opening a panel. Same style as the company + year;
+   on wider screens it takes its own row under the title. */
+.v2-min__highlight {
+  order: 3;
+}
+
+@media (min-width: 768px) {
+  .v2-min__highlight {
+    flex-basis: 100%;
+  }
+}
+
 /* Homepage: the whole visual opens a full-screen project panel that slides in from the
    right, like the Contact page on the live site (Thomas, 2026-11-16). The panel inverts the
    theme colours so it reads as a layer above the page. */

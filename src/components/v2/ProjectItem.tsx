@@ -96,6 +96,8 @@ type Props = {
   title: string;
   /** "Company, years" */
   meta: string;
+  /** Role · outcome, shown under the title on the homepage only. */
+  highlight?: string;
   /** Earlier one-paragraph copy; not shown while the structured placeholder is in. */
   description?: string;
   video: ThemedSrc;
@@ -115,6 +117,7 @@ export default function ProjectItem({
   initiallyOpen = false,
   title,
   meta,
+  highlight,
   video,
   poster,
   story = LOREM,
@@ -286,6 +289,7 @@ export default function ProjectItem({
       <div className="v2-min__caption">
         <h3>{title}</h3>
         <p className="v2-project__meta">{meta}</p>
+        {highlight && <p className="v2-project__meta v2-min__highlight">{highlight}</p>}
       </div>
 
       <dialog
