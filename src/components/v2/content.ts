@@ -8,6 +8,11 @@ export type Project = {
   slug: string;
   title: string;
   meta: string;
+  /** Thomas's role, shown beside company and years on the homepage (Thomas, 2026-12-08). */
+  role: string;
+  /** One sentence under the homepage title, Thomas's own words (2026-12-08): what he did and
+      what it led to, verb first (after stephieirwin.com). Must not repeat the panel's summary, which frames the problem. */
+  teaser: string;
   description: string;
   video: ThemedSrc;
   poster: ThemedSrc;
@@ -20,6 +25,8 @@ export const PROJECTS: Project[] = [
     slug: "proximus-app",
     title: "A service-first foundation for Proximus' app",
     meta: "Proximus, 2026",
+    role: "Lead designer",
+    teaser: "Defined how over 1 million customers manage their products and services, with a model built to scale as the portfolio grows.",
     description:
       "As Proximus+, the app had expanded beyond telecom, gradually pushing core product management into the background. I helped shape its evolution from discovery through implementation, refocusing the experience on customers' telecom products and services. The first phase launched in September 2026, establishing a more scalable foundation for future development.",
     // A version per theme, each on a tone of its page background.
@@ -80,6 +87,8 @@ export const PROJECTS: Project[] = [
     slug: "eshare",
     title: "A simpler online ordering experience to regain digital sales",
     meta: "Proximus, 2024–2025",
+    role: "Lead designer",
+    teaser: "Co-led the redesign of end-to-end ordering around the majority of customers, restoring digital as a primary sales channel.",
     description:
       "Proximus was losing digital sales while support calls climbed. The checkout took the blame, but the problems ran deeper: fragmented acquisition journeys, an external identification process, and lengthy fibre installations. I redesigned core acquisition journeys around how customers discover, choose, and order products. Completed orders increased by 17% and self-installation by 76%.",
     // Homepage loop (2026-11-18): graphic laptop on coral, address autocompletes, fast-forward to confirmation.
@@ -134,6 +143,8 @@ export const PROJECTS: Project[] = [
     slug: "esim",
     title: "A scalable activation model for eSIM",
     meta: "Proximus, 2023–2025",
+    role: "Lead designer",
+    teaser: "Led the shift from physical to fully digital mobile onboarding and activation, cutting the wait from days to minutes.",
     description:
       "As device manufacturers moved towards eSIM-only phones, Proximus's activation model remained dependent on physical processes. I contributed to the eSIM strategy and roadmap alongside external vendors and Apple, leading the design of digital onboarding and activation across Proximus's channels. Activation went from days to minutes, establishing scalable foundations for future devices and services.",
     // Art-directed take 1 (2026-11-18): top-down unboxing, phone runs the activation flow (render: project files portfolio-build/v2-preview/esim-unbox-render.py). Previous billboard loop: esim-flow.*
@@ -184,6 +195,8 @@ export const PROJECTS: Project[] = [
     slug: "arteia",
     title: "Product strategy for an art platform in transition",
     meta: "Arteïa, 2021",
+    role: "UX/UI designer",
+    teaser: "Influenced the shift in product strategy towards its core audience through user research, and evolved the mobile app to do more for collectors on the go.",
     description:
       "Arteïa's ambition to serve the entire art market had left its collection management platform without a clear primary audience. Research revealed an opportunity to refocus the experience around private collectors and their everyday needs. I contributed to this repositioning, redesigning key workflows and extending the desktop-centric platform into mobile experiences suited to real-world collection management.",
     // Opening loop (Thomas, 2026-11-18): tablet in landscape on a warm stone field, overview -> collection -> overview
@@ -195,7 +208,7 @@ export const PROJECTS: Project[] = [
       {
         src: "/v2/arteia-mobile.jpg",
         alt: "Two Arteïa mobile screens on a soft olive field: an overview with the total collection value, growth chart and quick actions, and a collection grid filtered by category, with a painting, a watch, a handbag and a book.",
-        caption: "The foundations of the mobile app: the collection's value at a glance, and every category, from art to watches, in one record.",
+        caption: "The evolved mobile app: the collection's value at a glance, and every category, from art to watches, in one record.",
       },
     ],
     // Final panel copy (Thomas, 2026-11-17). Keep verbatim.
@@ -207,7 +220,7 @@ export const PROJECTS: Project[] = [
       ],
       contribution: [
         "I joined as a UX/UI designer to extend core features. However, exploratory interviews to understand what users valued and what was missing soon challenged that brief. Artists saw little need for the platform, and galleries lacked the operational basics to adopt it. Collectors, by contrast, already relied on it and made up 75% of customers. The product had to be built around them.",
-        "I translated this into a roadmap within the current architecture. I redesigned the catalogue around multiple categories, so collectors could keep a single record of everything they own, from art to watches, cars and books. I also designed the foundations of the Arteïa mobile app to put key information at hand, with desktop as the reference platform.",
+        "I translated this into a roadmap within the current architecture. I redesigned the catalogue around multiple categories, so collectors could keep a single record of everything they own, from art to watches, cars and books. I also evolved the Arteïa mobile app to put key information at hand, with desktop as the reference platform.",
       ],
       impact: [
         "Arteïa did not abandon NFTs or digital authentication. It did, however, gain what it had lacked: a defined core audience, an evidence-based roadmap, and a clear vision of the platform as a home for an entire collection.",

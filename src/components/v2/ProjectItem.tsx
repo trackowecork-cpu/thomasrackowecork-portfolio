@@ -96,6 +96,10 @@ type Props = {
   title: string;
   /** "Company, years" */
   meta: string;
+  /** Thomas's role; on the homepage it joins company and years ("Lead designer · Proximus, 2026"). */
+  role?: string;
+  /** One sentence under the title, homepage only. */
+  teaser?: string;
   /** Earlier one-paragraph copy; not shown while the structured placeholder is in. */
   description?: string;
   video: ThemedSrc;
@@ -115,6 +119,8 @@ export default function ProjectItem({
   initiallyOpen = false,
   title,
   meta,
+  role,
+  teaser,
   video,
   poster,
   story = LOREM,
@@ -285,7 +291,8 @@ export default function ProjectItem({
       </div>
       <div className="v2-min__caption">
         <h3>{title}</h3>
-        <p className="v2-project__meta">{meta}</p>
+        <p className="v2-project__meta">{role ? `${role} · ${meta}` : meta}</p>
+        {teaser && <p className="v2-min__teaser">{teaser}</p>}
       </div>
 
       <dialog
