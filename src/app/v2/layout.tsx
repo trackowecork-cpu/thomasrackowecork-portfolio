@@ -2,9 +2,17 @@ import type { Metadata } from "next";
 import "./v2.css";
 
 // The v2 site (Figma "Minimal-2026"). Its files live under /v2; next.config.ts serves it at "/".
+const TITLE = "Thomas Rackowe Cork — Product and Service Designer";
+const DESCRIPTION = "Product and service designer, connecting people, business, and technology.";
+
 export const metadata: Metadata = {
-  title: "Thomas Rackowe Cork — Product and Service Designer",
-  description: "Product and service designer, connecting people, business, and technology.",
+  metadataBase: new URL("https://thomasrackowecork.com"),
+  title: TITLE,
+  description: DESCRIPTION,
+  alternates: { canonical: "/" },
+  // Link previews (LinkedIn, Slack, email). Each project's address sets its own, with its visual.
+  openGraph: { type: "website", url: "/", siteName: "Thomas Rackowe Cork", title: TITLE, description: DESCRIPTION },
+  twitter: { card: "summary", title: TITLE, description: DESCRIPTION },
 };
 
 export default function V2Layout({ children }: Readonly<{ children: React.ReactNode }>) {

@@ -1119,6 +1119,12 @@ html:has(.v2-projects--min) {
   flex-direction: column;
 }
 
+/* Landing on /work/<slug>: the panel arrives open in the HTML, before it is made modal (top layer),
+   so lift it above the site header meanwhile. */
+.v2-panel[open]:not(:modal) {
+  z-index: 100;
+}
+
 .v2-panel::backdrop {
   background: transparent;
 }

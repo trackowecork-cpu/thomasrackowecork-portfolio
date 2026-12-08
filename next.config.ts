@@ -7,12 +7,18 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   async rewrites() {
     return {
-      beforeFiles: [{ source: "/", destination: "/v2" }],
+      beforeFiles: [
+        { source: "/", destination: "/v2" },
+        // Each project's panel has its own address (2026-12-08). These four replace the old,
+        // unlinked case study pages at the same addresses (kept on the branch archive/site-v1).
+        { source: "/work/:slug(proximus-app|eshare|esim|arteia)", destination: "/v2/work/:slug" },
+      ],
     };
   },
   async redirects() {
     return [
       { source: "/v2",                    destination: "/",           permanent: false },
+      { source: "/v2/work/:slug",          destination: "/work/:slug", permanent: false },
       { source: "/direction-e",           destination: "/",           permanent: true },
       { source: "/direction-e/about",      destination: "/about",      permanent: true },
       { source: "/direction-e/work/:slug", destination: "/work/:slug", permanent: true },
