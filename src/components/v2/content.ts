@@ -88,7 +88,7 @@ export const PROJECTS: Project[] = [
     title: "A simpler online ordering experience to regain digital sales",
     meta: "Proximus, 2024–2025",
     role: "Lead designer",
-    teaser: "Rebuilt the end-to-end ordering experience for core product and service journeys, which boosted conversion.",
+    teaser: "Rebuilt the end-to-end ordering experience for core product and service journeys, leading to a boost in conversions.",
     description:
       "Proximus was losing digital sales while support calls climbed. The checkout took the blame, but the problems ran deeper: fragmented acquisition journeys, an external identification process, and lengthy fibre installations. I redesigned core acquisition journeys around how customers discover, choose, and order products. Completed orders increased by 17% and self-installation by 76%.",
     // Homepage loop (2026-11-18): graphic laptop on coral, address autocompletes, fast-forward to confirmation.
@@ -144,7 +144,7 @@ export const PROJECTS: Project[] = [
     title: "A scalable activation model for eSIM",
     meta: "Proximus, 2023–2025",
     role: "Lead designer",
-    teaser: "Designed fully digital onboarding and activation for eSIM, which cut onboarding time from days to minutes.",
+    teaser: "Designed fully digital onboarding and activation for eSIM, cutting onboarding time from days to minutes.",
     description:
       "As device manufacturers moved towards eSIM-only phones, Proximus's activation model remained dependent on physical processes. I contributed to the eSIM strategy and roadmap alongside external vendors and Apple, leading the design of digital onboarding and activation across Proximus's channels. Activation went from days to minutes, establishing scalable foundations for future devices and services.",
     // Art-directed take 1 (2026-11-18): top-down unboxing, phone runs the activation flow (render: project files portfolio-build/v2-preview/esim-unbox-render.py). Previous billboard loop: esim-flow.*
