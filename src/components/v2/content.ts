@@ -144,7 +144,7 @@ export const PROJECTS: Project[] = [
     title: "A scalable activation model for eSIM",
     meta: "Proximus, 2023–2025",
     role: "Lead designer",
-    teaser: "Led the shift from a physical to a fully digital activation model, cutting onboarding from days to minutes.",
+    teaser: "Led the shift from physical to fully digital mobile onboarding and activation, cutting the wait from days to minutes.",
     description:
       "As device manufacturers moved towards eSIM-only phones, Proximus's activation model remained dependent on physical processes. I contributed to the eSIM strategy and roadmap alongside external vendors and Apple, leading the design of digital onboarding and activation across Proximus's channels. Activation went from days to minutes, establishing scalable foundations for future devices and services.",
     // Art-directed take 1 (2026-11-18): top-down unboxing, phone runs the activation flow (render: project files portfolio-build/v2-preview/esim-unbox-render.py). Previous billboard loop: esim-flow.*
