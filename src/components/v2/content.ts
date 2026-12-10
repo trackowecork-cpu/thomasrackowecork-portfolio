@@ -8,8 +8,6 @@ export type Project = {
   slug: string;
   title: string;
   meta: string;
-  /** Thomas's role, shown beside company and years on the homepage (Thomas, 2026-12-08). */
-  role: string;
   /** One sentence under the homepage title, Thomas's own words (2026-12-08): what he did and
       what it led to, verb first (after stephieirwin.com). Must not repeat the panel's summary, which frames the problem. */
   teaser: string;
@@ -25,7 +23,6 @@ export const PROJECTS: Project[] = [
     slug: "proximus-app",
     title: "A service-first foundation for Proximus' app",
     meta: "Proximus, 2026",
-    role: "Lead designer",
     teaser: "Defined how over 1 million customers manage their products and services, with a model built to scale as the portfolio grows.",
     description:
       "As Proximus+, the app had expanded beyond telecom, gradually pushing core product management into the background. I helped shape its evolution from discovery through implementation, refocusing the experience on customers' telecom products and services. The first phase launched in September 2026, establishing a more scalable foundation for future development.",
@@ -87,7 +84,6 @@ export const PROJECTS: Project[] = [
     slug: "eshare",
     title: "A simpler online ordering experience to regain digital sales",
     meta: "Proximus, 2024–2025",
-    role: "Lead designer",
     teaser: "Co-led the redesign of end-to-end ordering around the majority of customers, restoring digital as a primary sales channel.",
     description:
       "Proximus was losing digital sales while support calls climbed. The checkout took the blame, but the problems ran deeper: fragmented acquisition journeys, an external identification process, and lengthy fibre installations. I redesigned core acquisition journeys around how customers discover, choose, and order products. Completed orders increased by 17% and self-installation by 76%.",
@@ -143,7 +139,6 @@ export const PROJECTS: Project[] = [
     slug: "esim",
     title: "A scalable activation model for eSIM",
     meta: "Proximus, 2023–2025",
-    role: "Lead designer",
     teaser: "Led the shift from physical to fully digital mobile onboarding and activation, cutting the wait from days to minutes.",
     description:
       "As device manufacturers moved towards eSIM-only phones, Proximus's activation model remained dependent on physical processes. I contributed to the eSIM strategy and roadmap alongside external vendors and Apple, leading the design of digital onboarding and activation across Proximus's channels. Activation went from days to minutes, establishing scalable foundations for future devices and services.",
@@ -195,7 +190,6 @@ export const PROJECTS: Project[] = [
     slug: "arteia",
     title: "Product strategy for an art platform in transition",
     meta: "Arteïa, 2021",
-    role: "UX/UI designer",
     teaser: "Influenced the shift in product strategy towards its core audience through user research, and evolved the mobile app to do more for collectors on the go.",
     description:
       "Arteïa's ambition to serve the entire art market had left its collection management platform without a clear primary audience. Research revealed an opportunity to refocus the experience around private collectors and their everyday needs. I contributed to this repositioning, redesigning key workflows and extending the desktop-centric platform into mobile experiences suited to real-world collection management.",
