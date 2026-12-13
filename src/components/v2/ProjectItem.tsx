@@ -1,8 +1,10 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { type MouseEvent, useEffect, useId, useRef } from "react";
 import ProjectVideo, { type ThemedSrc } from "./ProjectVideo";
+import SiteFooter from "./SiteFooter";
 import useViewCursor from "./useViewCursor";
 
 const VT_NAME = "v2-project-visual";
@@ -122,7 +124,7 @@ type Props = {
   story?: ProjectStory;
   /** Panel stills; placeholders until made. */
   stills?: ProjectStill[];
-  /** Linked at the end of the panel: "Previous project" and "Next project". */
+  /** Linked at the end of the panel under "More work": previous on the left, next on the right. */
   previous?: ProjectLink;
   next?: ProjectLink;
 };
@@ -150,6 +152,7 @@ export default function ProjectItem({
   const panelVisualRef = useRef<HTMLDivElement>(null);
   const titleId = useId();
   const titleRef = useRef<HTMLHeadingElement>(null);
+  const moreId = useId();
 
   const visualIn = (el: HTMLElement | null) =>
     el?.querySelector<HTMLElement>(".v2-project__visual") ?? null;
@@ -246,6 +249,24 @@ export default function ProjectItem({
     event.preventDefault();
     dialogRef.current?.close();
     window.dispatchEvent(new CustomEvent(OPEN_PROJECT_EVENT, { detail: target }));
+  };
+
+  // "All work": back to the homepage, at the project list.
+  const allWork = (event: MouseEvent<HTMLAnchorElement>) => {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+      return;
+    }
+    event.preventDefault();
+    document.getElementById("work")?.scrollIntoView({ block: "start" });
+    back();
+  };
+
+  // The footer's "Back to top" scrolls the panel, not the homepage behind it.
+  const toTop = () => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    dialog.scrollTo({ top: 0, behavior: reducedMotion() ? "auto" : "smooth" });
+    titleRef.current?.focus({ preventScroll: true });
   };
 
   // Opened from another panel: slide in (no morph, the homepage visual isn't on screen) and
@@ -356,6 +377,8 @@ export default function ProjectItem({
         aria-labelledby={titleId}
         open={initiallyOpen || undefined}
       >
+        {/* As on the homepage, the case study scrolls up like a curtain to reveal the footer. */}
+        <div className="v2-panel__curtain">
         <div className="v2-panel__bar">
           <button type="button" className="v2-panel__back" onClick={back}>
             Back
@@ -460,71 +483,71 @@ export default function ProjectItem({
           </div>
         </div>
 
-        {(previous || next) && (
-          <nav className="v2-panel__nav" aria-label="More projects">
-            <ul className={previous && next ? "v2-panel__nav-list" : "v2-panel__nav-list is-single"}>
-              {previous && (
-                <li className="v2-panel__nav-item">
-                  <NavLink project={previous} direction="previous" onClick={goTo} />
-                </li>
-              )}
-              {next && (
-                <li className="v2-panel__nav-item v2-panel__nav-item--next">
-                  <NavLink project={next} direction="next" onClick={goTo} />
-                </li>
-              )}
+        {previous && next && (
+          <section className="v2-more" aria-labelledby={moreId}>
+            <div className="v2-more__head">
+              <h2 id={moreId} className="v2-label">
+                More work
+              </h2>
+              <Link className="v2-more__all" href="/#work" onClick={allWork}>
+                All work
+              </Link>
+            </div>
+            {/* The previous project on the left, the next on the right, without saying so
+                (Thomas, 2026-12-13). The order loops, so every case study shows two. */}
+            <ul className="v2-more__list">
+              <li>
+                <MoreLink project={previous} onClick={goTo} />
+              </li>
+              <li>
+                <MoreLink project={next} onClick={goTo} />
+              </li>
             </ul>
-          </nav>
+          </section>
         )}
+        </div>
+
+        <SiteFooter inPanel onBackToTop={toTop} />
       </dialog>
     </>
   );
 }
 
-// One end-of-panel link: label with its arrow, the project's homepage visual, title and
-// company/years. The whole card is one link; the arrow is decoration.
-function NavLink({
+// A "More work" card: the homepage card (visual, title, company and years) as one link. As on
+// the homepage, the "View project" label follows the mouse over the visual only.
+function MoreLink({
   project,
-  direction,
   onClick,
 }: {
   project: ProjectLink;
-  direction: "previous" | "next";
   onClick: (event: MouseEvent<HTMLAnchorElement>, target: string) => void;
 }) {
-  const label = direction === "next" ? "Next project" : "Previous project";
-  // Same "View project" label as the homepage visuals, in place of the mouse cursor.
   const { cursorRef, show, move, hide } = useViewCursor();
   return (
     <a
-      className="v2-panel__nav-link"
+      className="v2-more__card"
       href={`/work/${project.slug}`}
       onClick={(event) => {
         hide();
         onClick(event, project.slug);
       }}
-      onPointerEnter={show}
-      onPointerMove={move}
-      onPointerLeave={hide}
     >
-      <span className="v2-panel__nav-label">
-        {direction === "previous" && <span aria-hidden="true">←</span>}
-        {label}
-        {direction === "next" && <span aria-hidden="true">→</span>}
-      </span>
-      <span className="v2-panel__nav-visual">
+      <span
+        className="v2-more__visual"
+        onPointerEnter={show}
+        onPointerMove={move}
+        onPointerLeave={hide}
+      >
         <Image
           src={project.poster}
           alt=""
           width={1280}
           height={720}
-          sizes="(min-width: 1024px) 50vw, (min-width: 768px) 50vw, 120px"
+          sizes="(min-width: 768px) 50vw, 100vw"
         />
       </span>
-      <span className="v2-panel__nav-text">
-        <span className="v2-panel__nav-title">{project.title}</span>
-        <span className="v2-panel__nav-meta">{project.meta}</span>
-      </span>
+      <span className="v2-more__title">{project.title}</span>
+      <span className="v2-more__meta">{project.meta}</span>
       <span ref={cursorRef} className="v2-view-cursor" aria-hidden="true">
         View project
       </span>

@@ -2111,40 +2111,55 @@ html:has(.v2-panel[open]) {
   }
 }
 
-/* ═══ Previous / Next project (Thomas, 2026-12-13; Figma "Case study template") ═══
-   End of each panel, under a hairline. Each link reuses the homepage card: visual with
-   rounded corners, title, company and years. Next sits on the right on tablet and desktop.
-   Phones: one Next card, or two compact rows (thumbnail + label + title). */
-.v2-panel__nav {
+/* ═══ More work (Thomas, 2026-12-13; Figma "Case study template", after workbytomorrow.com) ═══
+   End of each case study: "More work" label with "All work" on the right, then the previous
+   project (left) and the next (right) as homepage cards. Visuals keep the posters' 16:9, so
+   nothing is cropped. "View project" follows the mouse over the visual only. Then the site
+   footer, revealed under the panel like on the homepage. */
+.v2-more {
   margin: 32px var(--v2-margin) 0;
-  padding: 40px 0 64px;
-  border-top: 1px solid var(--v2-divider);
+  padding-bottom: 96px;
 }
 
-.v2-panel__nav-list {
+.v2-more__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.v2-more__all {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 16px;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  text-decoration: none;
+}
+
+.v2-more__all:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.v2-more__list {
   display: grid;
-  gap: 32px;
+  gap: 40px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.v2-panel__nav-link {
-  display: grid;
-  gap: 16px;
+.v2-more__card {
+  display: flex;
+  flex-direction: column;
   color: inherit;
   text-decoration: none;
 }
 
-.v2-panel__nav-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 15px;
-  line-height: 1.4;
-}
-
-.v2-panel__nav-visual {
+.v2-more__visual {
   display: block;
   overflow: hidden;
   aspect-ratio: 16 / 9;
@@ -2152,7 +2167,7 @@ html:has(.v2-panel[open]) {
   background-color: var(--v2-fg);
 }
 
-.v2-panel__nav-visual img {
+.v2-more__visual img {
   display: block;
   width: 100%;
   height: 100%;
@@ -2160,154 +2175,117 @@ html:has(.v2-panel[open]) {
   transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-.v2-panel__nav-text {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  margin-top: -2px;
+@media (prefers-reduced-motion: no-preference) {
+  .v2-more__card:hover .v2-more__visual img {
+    transform: scale(1.02);
+  }
 }
 
-.v2-panel__nav-title {
-  font-size: 20px;
+@media (hover: hover) and (pointer: fine) {
+  .v2-more__visual {
+    cursor: none;
+  }
+}
+
+.v2-more__title {
+  margin-top: 14px;
+  font-size: 17px;
   font-weight: var(--v2-w-title);
-  line-height: 1.3;
+  line-height: 1.35;
   letter-spacing: -0.005em;
 }
 
-.v2-panel__nav-meta {
+.v2-more__meta {
+  margin-top: 2px;
   font-size: 15px;
   line-height: 1.4;
   opacity: var(--v2-label-opacity);
 }
 
-/* Mouse users: the "View project" label replaces the cursor, as on the homepage visuals. */
-@media (hover: hover) and (pointer: fine) {
-  .v2-panel__nav-link {
-    cursor: none;
-  }
+/* The panel's own footer: the content scrolls up like a curtain, as on the homepage. */
+.v2-panel {
+  isolation: isolate;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .v2-panel__nav-link:hover .v2-panel__nav-visual img {
-    transform: scale(1.02);
-  }
+.v2-panel__curtain {
+  background-color: var(--v2-panel-bg);
+  border-bottom: 1px solid var(--v2-divider);
 }
 
-/* Phones with both links: compact rows, so the end of the page stays short. */
-@media (max-width: 767px) {
-  .v2-panel__nav-list:not(.is-single) .v2-panel__nav-link {
-    grid-template-columns: 112px minmax(0, 1fr);
-    grid-template-rows: auto auto;
-    column-gap: 16px;
-    row-gap: 4px;
-    align-items: center;
-    align-content: center;
-  }
+.v2-panel .v2-footer {
+  background-color: var(--v2-panel-bg);
+}
 
-  .v2-panel__nav-list:not(.is-single) .v2-panel__nav-visual {
-    grid-column: 1;
-    grid-row: 1 / span 2;
-    border-radius: 8px;
-  }
+.v2-footer__top {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
 
-  .v2-panel__nav-list:not(.is-single) .v2-panel__nav-label {
-    grid-column: 2;
-    align-self: end;
-    opacity: var(--v2-label-opacity);
-  }
-
-  .v2-panel__nav-list:not(.is-single) .v2-panel__nav-text {
-    grid-column: 2;
-    align-self: start;
-    margin: 0;
-  }
-
-  .v2-panel__nav-list:not(.is-single) .v2-panel__nav-title {
-    font-size: 17px;
-  }
-
-  .v2-panel__nav-list:not(.is-single) .v2-panel__nav-meta {
-    display: none;
-  }
+.v2-footer__top:hover,
+.v2-footer__top:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 @media (min-width: 768px) {
-  .v2-panel__nav {
+  .v2-more {
     margin-top: 56px;
-    padding: 48px 0 96px;
+    padding-bottom: 120px;
   }
 
-  .v2-panel__nav-list {
+  .v2-more__head {
+    margin-bottom: 32px;
+  }
+
+  .v2-more__list {
     grid-template-columns: 1fr 1fr;
     gap: 24px;
   }
 
-  .v2-panel__nav-list.is-single .v2-panel__nav-item {
-    grid-column: 1 / -1;
-  }
-
-  .v2-panel__nav-label {
-    font-size: 16px;
-  }
-
-  .v2-panel__nav-visual {
+  .v2-more__visual {
     border-radius: 16px;
   }
 
-  .v2-panel__nav-title {
+  .v2-more__title {
     font-size: 18px;
   }
 
-  .v2-panel__nav-meta {
+  .v2-more__meta {
     font-size: 16px;
-  }
-
-  /* Next on the right; on its own, only its label moves right. */
-  .v2-panel__nav-item--next .v2-panel__nav-label {
-    justify-self: end;
-  }
-
-  .v2-panel__nav-list:not(.is-single) .v2-panel__nav-item--next .v2-panel__nav-text {
-    align-items: flex-end;
-    text-align: right;
-  }
-
-  .v2-panel__nav-list.is-single .v2-panel__nav-title {
-    font-size: 24px;
   }
 }
 
 @media (min-width: 1024px) {
-  .v2-panel__nav {
+  .v2-more {
     margin-top: 40px;
-    padding: 64px 0 120px;
+    padding-bottom: 160px;
   }
 
-  .v2-panel__nav-list {
-    gap: 48px;
+  .v2-more__head {
+    margin-bottom: 48px;
   }
 
-  .v2-panel__nav-label {
+  .v2-more__all {
     font-size: 18px;
   }
 
-  .v2-panel__nav-title {
-    font-size: 22px;
+  .v2-more__list {
+    gap: 48px;
   }
 
-  .v2-panel__nav-meta {
+  .v2-more__title {
+    font-size: 20px;
+  }
+
+  .v2-more__meta {
     font-size: 17px;
-  }
-
-  /* Next only: title left, company and years right, as on the homepage. */
-  .v2-panel__nav-list.is-single .v2-panel__nav-text {
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 24px;
-  }
-
-  .v2-panel__nav-list.is-single .v2-panel__nav-title {
-    font-size: 28px;
   }
 }

@@ -1,3 +1,6 @@
+"use client";
+
+import { useId } from "react";
 import { CONTACT_LINKS } from "@/components/interim/palette";
 
 /*
@@ -14,15 +17,23 @@ const EMAIL = CONTACT_LINKS.find((link) => link.label === "Email")!;
 // The account that holds this site's repository (Thomas asked for GitHub, 2026-11-19).
 const GITHUB_HREF = "https://github.com/trackowecork-cpu";
 
-export default function SiteFooter() {
+type Props = {
+  /** In a case study panel (2026-12-13): no #contact anchor, its own heading id, and Back to top
+      scrolls the panel rather than the homepage behind it. */
+  inPanel?: boolean;
+  onBackToTop?: () => void;
+};
+
+export default function SiteFooter({ inPanel = false, onBackToTop }: Props) {
+  const titleId = useId();
   return (
     <>
       {/* Target for the header's Contact link. It sits in normal flow just before the footer:
           a link straight to the sticky footer would not scroll, because a pinned footer always
           counts as "in view". Jumping here scrolls to the end, which reveals the footer. */}
-      <div id="contact" className="v2-footer-anchor" />
-      <footer className="v2-footer" aria-labelledby="v2-footer-title">
-        <h2 id="v2-footer-title" className="v2-label">
+      {!inPanel && <div id="contact" className="v2-footer-anchor" />}
+      <footer className="v2-footer" aria-labelledby={titleId}>
+        <h2 id={titleId} className="v2-label">
           Let&rsquo;s talk
         </h2>
         <ul className="v2-footer__links">
@@ -50,9 +61,15 @@ export default function SiteFooter() {
         </ul>
         <div className="v2-footer__bar">
           <p>© 2026 Thomas Rackowe Cork</p>
-          <a href="#top">
-            Back to top <span aria-hidden="true">↑</span>
-          </a>
+          {inPanel ? (
+            <button type="button" className="v2-footer__top" onClick={onBackToTop}>
+              Back to top <span aria-hidden="true">↑</span>
+            </button>
+          ) : (
+            <a href="#top">
+              Back to top <span aria-hidden="true">↑</span>
+            </a>
+          )}
         </div>
       </footer>
     </>

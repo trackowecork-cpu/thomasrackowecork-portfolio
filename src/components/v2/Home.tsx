@@ -17,14 +17,14 @@ const linkTo = (project: Project): ProjectLink => ({
   poster: typeof project.poster === "string" ? project.poster : project.poster.dark,
 });
 
-// End of each case study (Thomas, 2026-12-13; Figma "Case study template"): the first project
-// links to the next only; the others link to the previous and the next, and the last project's
-// Next loops back to the first, so a reader never reaches a dead end.
+// End of each case study (Thomas, 2026-12-13): "More work" shows the previous project on the
+// left and the next on the right. The order loops, so the first and last projects show two too.
 function projectNeighbours(index: number) {
   const count = PROJECTS.length;
+  if (count < 3) return {};
   return {
-    previous: index > 0 ? linkTo(PROJECTS[index - 1]) : undefined,
-    next: count > 1 ? linkTo(PROJECTS[(index + 1) % count]) : undefined,
+    previous: linkTo(PROJECTS[(index - 1 + count) % count]),
+    next: linkTo(PROJECTS[(index + 1) % count]),
   };
 }
 
