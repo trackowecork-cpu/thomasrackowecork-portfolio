@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { type MouseEvent, useEffect, useId, useRef } from "react";
 import ProjectVideo, { type ThemedSrc } from "./ProjectVideo";
+import useViewCursor from "./useViewCursor";
 
 const VT_NAME = "v2-project-visual";
 
@@ -492,11 +493,19 @@ function NavLink({
   onClick: (event: MouseEvent<HTMLAnchorElement>, target: string) => void;
 }) {
   const label = direction === "next" ? "Next project" : "Previous project";
+  // Same "View project" label as the homepage visuals, in place of the mouse cursor.
+  const { cursorRef, show, move, hide } = useViewCursor();
   return (
     <a
       className="v2-panel__nav-link"
       href={`/work/${project.slug}`}
-      onClick={(event) => onClick(event, project.slug)}
+      onClick={(event) => {
+        hide();
+        onClick(event, project.slug);
+      }}
+      onPointerEnter={show}
+      onPointerMove={move}
+      onPointerLeave={hide}
     >
       <span className="v2-panel__nav-label">
         {direction === "previous" && <span aria-hidden="true">←</span>}
@@ -515,6 +524,9 @@ function NavLink({
       <span className="v2-panel__nav-text">
         <span className="v2-panel__nav-title">{project.title}</span>
         <span className="v2-panel__nav-meta">{project.meta}</span>
+      </span>
+      <span ref={cursorRef} className="v2-view-cursor" aria-hidden="true">
+        View project
       </span>
     </a>
   );
