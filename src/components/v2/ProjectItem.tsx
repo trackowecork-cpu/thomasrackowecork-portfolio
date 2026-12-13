@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useId, useRef } from "react";
+import { type MouseEvent, useEffect, useId, useRef } from "react";
 import ProjectVideo, { type ThemedSrc } from "./ProjectVideo";
 
 const VT_NAME = "v2-project-visual";
@@ -84,6 +84,19 @@ const LOREM: ProjectStory = {
   impact: [LOREM_TEXT.impact],
 };
 
+/** A neighbouring project, linked at the end of a panel. */
+export type ProjectLink = {
+  slug: string;
+  title: string;
+  /** "Company, years" */
+  meta: string;
+  /** The homepage poster, shown as the link's visual. */
+  poster: string;
+};
+
+/** Asks the panel with this slug (event detail) to open, after another panel closed. */
+const OPEN_PROJECT_EVENT = "v2:open-project";
+
 /** The homepage's address and tab title, restored when a panel closes. */
 const HOME_PATH = "/";
 const HOME_TITLE = "Thomas Rackowe Cork — Product and Service Designer";
@@ -108,6 +121,9 @@ type Props = {
   story?: ProjectStory;
   /** Panel stills; placeholders until made. */
   stills?: ProjectStill[];
+  /** Linked at the end of the panel: "Previous project" and "Next project". */
+  previous?: ProjectLink;
+  next?: ProjectLink;
 };
 
 // One featured project: the visual with its caption, and a full-screen panel with the
@@ -125,6 +141,8 @@ export default function ProjectItem({
   poster,
   story = LOREM,
   stills = [],
+  previous,
+  next,
 }: Props) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const tileRef = useRef<HTMLDivElement>(null);
@@ -218,14 +236,50 @@ export default function ProjectItem({
     window.history.replaceState(state, "", HOME_PATH);
   };
 
+  // Previous / Next: one panel hands over to another without passing by the homepage. The
+  // links are real links (/work/<slug>), so a new tab or a copied address works too.
+  const goTo = (event: MouseEvent<HTMLAnchorElement>, target: string) => {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+      return;
+    }
+    event.preventDefault();
+    dialogRef.current?.close();
+    window.dispatchEvent(new CustomEvent(OPEN_PROJECT_EVENT, { detail: target }));
+  };
+
+  // Opened from another panel: slide in (no morph, the homepage visual isn't on screen) and
+  // take over that panel's history entry, so Back still returns to the homepage.
+  const arrive = () => {
+    const dialog = dialogRef.current;
+    if (!dialog || dialog.open) return;
+    dialog.classList.remove("is-morph", "is-closing");
+    dialog.showModal();
+    dialog.scrollTop = 0;
+    titleRef.current?.focus({ preventScroll: true });
+    const state = { ...window.history.state };
+    if (state.v2Panel) state.v2Panel = slug;
+    window.history.replaceState(state, "", panelPath);
+    document.title = `${title} — Thomas Rackowe Cork`;
+  };
+
   const closeRef = useRef(close);
   const backRef = useRef(back);
   const openRef = useRef(open);
+  const arriveRef = useRef(arrive);
   useEffect(() => {
     closeRef.current = close;
     backRef.current = back;
     openRef.current = open;
+    arriveRef.current = arrive;
   });
+
+  useEffect(() => {
+    const onOpenProject = (event: Event) => {
+      if ((event as CustomEvent<string>).detail === slug) arriveRef.current();
+    };
+    window.addEventListener(OPEN_PROJECT_EVENT, onOpenProject);
+    return () => window.removeEventListener(OPEN_PROJECT_EVENT, onOpenProject);
+  }, [slug]);
 
   // Landed on /work/<slug>: the panel is already in the HTML as an open (non-modal) dialog, so it
   // shows before any script runs. Make it modal now, which keeps focus and screen readers inside it.
@@ -404,7 +458,64 @@ export default function ProjectItem({
             )}
           </div>
         </div>
+
+        {(previous || next) && (
+          <nav className="v2-panel__nav" aria-label="More projects">
+            <ul className={previous && next ? "v2-panel__nav-list" : "v2-panel__nav-list is-single"}>
+              {previous && (
+                <li className="v2-panel__nav-item">
+                  <NavLink project={previous} direction="previous" onClick={goTo} />
+                </li>
+              )}
+              {next && (
+                <li className="v2-panel__nav-item v2-panel__nav-item--next">
+                  <NavLink project={next} direction="next" onClick={goTo} />
+                </li>
+              )}
+            </ul>
+          </nav>
+        )}
       </dialog>
     </>
+  );
+}
+
+// One end-of-panel link: label with its arrow, the project's homepage visual, title and
+// company/years. The whole card is one link; the arrow is decoration.
+function NavLink({
+  project,
+  direction,
+  onClick,
+}: {
+  project: ProjectLink;
+  direction: "previous" | "next";
+  onClick: (event: MouseEvent<HTMLAnchorElement>, target: string) => void;
+}) {
+  const label = direction === "next" ? "Next project" : "Previous project";
+  return (
+    <a
+      className="v2-panel__nav-link"
+      href={`/work/${project.slug}`}
+      onClick={(event) => onClick(event, project.slug)}
+    >
+      <span className="v2-panel__nav-label">
+        {direction === "previous" && <span aria-hidden="true">←</span>}
+        {label}
+        {direction === "next" && <span aria-hidden="true">→</span>}
+      </span>
+      <span className="v2-panel__nav-visual">
+        <Image
+          src={project.poster}
+          alt=""
+          width={1280}
+          height={720}
+          sizes="(min-width: 1024px) 50vw, (min-width: 768px) 50vw, 120px"
+        />
+      </span>
+      <span className="v2-panel__nav-text">
+        <span className="v2-panel__nav-title">{project.title}</span>
+        <span className="v2-panel__nav-meta">{project.meta}</span>
+      </span>
+    </a>
   );
 }
