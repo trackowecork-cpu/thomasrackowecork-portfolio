@@ -2290,19 +2290,20 @@ html:has(.v2-panel[open]) {
   }
 }
 
-/* ── Type scale (Thomas, 2026-12-13; Figma "Type scale (13 Dec 2026)") ──
-   Each style is used the same way everywhere. Sizes in rem so text follows the
-   reader's default size and zoom. Mobile <768 · tablet 768–1023 · desktop ≥1024.
-     Display     30 / 40 / 72   hero line, footer links (weight 330, as before)
-     Title       20 / 24 / 30   every project title (homepage, case study, More work)
-     Subheading  18 / 20 / 22   in-text headings: Problem, My contribution, Impact (Medium)
-     Section     20 / 24 / 30   page section titles (About me, More work, Let's talk):
-                                Title size, body weight 360
-     Body        16 / 17 / 18   reading text, header links and All work
+/* ── Type scale (Thomas, 2026-12-13/14; Figma "Type scale (13 Dec 2026)") ──
+   Kept minimal: five sizes on desktop (72 / 24 / 20 / 18 / 15). Colour and weight do the
+   rest: titles and labels in the text colour, reading text in a softer warm grey.
+   Sizes in rem so text follows the reader's default size and zoom.
+   Mobile <768 · tablet 768–1023 · desktop ≥1024.
+     Display     30 / 40 / 72   hero line, footer links (weight 330)
+     Title       20 / 22 / 24   project titles (homepage + case study), Medium;
+                                section titles (About me, More work, Let's talk), Regular
+     Lead        18 / 19 / 20   case study intro paragraph, Regular, text colour
+     Body        16 / 17 / 18   reading text in #a6a39e; header links and All work in the
+                                text colour; Problem / My contribution / Impact in Medium
      Meta        14 / 14 / 15   role · company, years; captions; footer bar
-   More work cards keep their own smaller title (17 / 18 / 20, Thomas 2026-12-14).
-   Everything is the one text colour. Weights are tuned for light-on-dark:
-   Figma Regular = 360 for body, Medium = 450.
+   More work cards keep their own title size (17 / 18 / 20, Thomas 2026-12-14).
+   Weights are tuned for light-on-dark: Figma Regular = 360, Medium = 450.
    This block comes last and overrides the earlier per-component sizes. */
 .v2 {
   --ts-display: 1.875rem;
@@ -2310,8 +2311,8 @@ html:has(.v2-panel[open]) {
   --ts-display-ls: -0.025em;
   --ts-title: 1.25rem;
   --ts-title-lh: 1.625rem;
-  --ts-label: 1.125rem;
-  --ts-label-lh: 1.5rem;
+  --ts-lead: 1.125rem;
+  --ts-lead-lh: 1.6875rem;
   --ts-body: 1rem;
   --ts-body-lh: 1.5rem;
   --ts-meta: 0.875rem;
@@ -2323,10 +2324,10 @@ html:has(.v2-panel[open]) {
   .v2 {
     --ts-display: 2.5rem;
     --ts-display-lh: 2.875rem;
-    --ts-title: 1.5rem;
-    --ts-title-lh: 1.875rem;
-    --ts-label: 1.25rem;
-    --ts-label-lh: 1.625rem;
+    --ts-title: 1.375rem;
+    --ts-title-lh: 1.75rem;
+    --ts-lead: 1.1875rem;
+    --ts-lead-lh: 1.75rem;
     --ts-body: 1.0625rem;
     --ts-body-lh: 1.625rem;
     --ts-section-gap: 48px;
@@ -2338,10 +2339,10 @@ html:has(.v2-panel[open]) {
     --ts-display: 4.5rem;
     --ts-display-lh: 4.875rem;
     --ts-display-ls: -0.03em;
-    --ts-title: 1.875rem;
-    --ts-title-lh: 2.25rem;
-    --ts-label: 1.375rem;
-    --ts-label-lh: 1.75rem;
+    --ts-title: 1.5rem;
+    --ts-title-lh: 1.875rem;
+    --ts-lead: 1.25rem;
+    --ts-lead-lh: 1.875rem;
     --ts-body: 1.125rem;
     --ts-body-lh: 1.6875rem;
     --ts-meta: 0.9375rem;
@@ -2373,24 +2374,24 @@ html:has(.v2-panel[open]) {
   letter-spacing: -0.015em;
 }
 
-/* Subheading: in-text headings inside a case study */
+/* In-text headings inside a case study: body size, Medium, in the text colour, over the
+   grey body text (Thomas, 2026-12-14). */
 .v2 .v2-panel__sections dt {
   color: inherit;
-  font-size: var(--ts-label);
+  font-size: var(--ts-body);
   font-weight: 450;
-  line-height: var(--ts-label-lh);
-  letter-spacing: -0.01em;
+  line-height: var(--ts-body-lh);
+  letter-spacing: 0;
   opacity: 1;
 }
 
-/* Page section titles (About me, More work, Let's talk): Title size in the lighter body
-   weight, so they lead a section without competing with the project titles (Medium). */
+/* Page section titles (About me, More work, Let's talk): Title size in the body weight. */
 .v2 .v2-label {
   color: inherit;
   font-size: var(--ts-title);
   font-weight: 360;
   line-height: var(--ts-title-lh);
-  letter-spacing: -0.015em;
+  letter-spacing: -0.01em;
   opacity: 1;
 }
 
@@ -2405,7 +2406,7 @@ html:has(.v2-panel[open]) {
 }
 
 .v2 .v2-panel__sections dt {
-  margin-bottom: 12px;
+  margin-bottom: 4px;
 }
 
 .v2 .v2-panel__sections {
@@ -2418,7 +2419,6 @@ html:has(.v2-panel[open]) {
 .v2 .v2-panel__back,
 .v2 .v2-min__teaser,
 .v2 .v2-about p,
-.v2 .v2-panel__summary,
 .v2 .v2-panel__sections dd {
   font-size: var(--ts-body);
   line-height: var(--ts-body-lh);
@@ -2430,7 +2430,6 @@ html:has(.v2-panel[open]) {
    7.4:1 on the page, 6.8:1 on the case study panel. */
 .v2 .v2-min__teaser,
 .v2 .v2-about p,
-.v2 .v2-panel__summary,
 .v2 .v2-panel__sections dd {
   color: #a6a39e;
   font-weight: 360;
@@ -2447,5 +2446,15 @@ html:has(.v2-panel[open]) {
   font-weight: 360;
   line-height: var(--ts-meta-lh);
   letter-spacing: 0.005em;
+  opacity: 1;
+}
+
+/* Lead: the case study intro opens the story, a step above the grey body text. */
+.v2 .v2-panel__summary {
+  color: inherit;
+  font-size: var(--ts-lead);
+  font-weight: 360;
+  line-height: var(--ts-lead-lh);
+  letter-spacing: -0.005em;
   opacity: 1;
 }
