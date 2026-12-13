@@ -2110,3 +2110,182 @@ html:has(.v2-panel[open]) {
     z-index: auto;
   }
 }
+
+/* ═══ More work (Thomas, 2026-12-13; Figma "Case study template", after workbytomorrow.com) ═══
+   End of each case study: "More work" label with "All work" on the right, then the previous
+   project (left) and the next (right) as homepage cards. Visuals keep the posters' 16:9, so
+   nothing is cropped. "View project" follows the mouse over the visual only. Then the site
+   footer, revealed under the panel like on the homepage. */
+.v2-more {
+  margin: 32px var(--v2-margin) 0;
+  padding-bottom: 96px;
+}
+
+.v2-more__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.v2-more__all {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 16px;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  text-decoration: none;
+}
+
+.v2-more__all:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.v2-more__list {
+  display: grid;
+  gap: 40px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.v2-more__card {
+  display: flex;
+  flex-direction: column;
+  color: inherit;
+  text-decoration: none;
+}
+
+.v2-more__visual {
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  background-color: var(--v2-fg);
+}
+
+.v2-more__visual img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .v2-more__card:hover .v2-more__visual img {
+    transform: scale(1.02);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .v2-more__visual {
+    cursor: none;
+  }
+}
+
+.v2-more__title {
+  margin-top: 14px;
+  font-size: 17px;
+  font-weight: var(--v2-w-title);
+  line-height: 1.35;
+  letter-spacing: -0.005em;
+}
+
+.v2-more__meta {
+  margin-top: 2px;
+  font-size: 15px;
+  line-height: 1.4;
+  opacity: var(--v2-label-opacity);
+}
+
+/* The panel's own footer: the content scrolls up like a curtain, as on the homepage. */
+.v2-panel {
+  isolation: isolate;
+}
+
+.v2-panel__curtain {
+  background-color: var(--v2-panel-bg);
+  border-bottom: 1px solid var(--v2-divider);
+}
+
+.v2-panel .v2-footer {
+  background-color: var(--v2-panel-bg);
+}
+
+.v2-footer__top {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.v2-footer__top:hover,
+.v2-footer__top:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media (min-width: 768px) {
+  .v2-more {
+    margin-top: 56px;
+    padding-bottom: 120px;
+  }
+
+  .v2-more__head {
+    margin-bottom: 32px;
+  }
+
+  .v2-more__list {
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  .v2-more__visual {
+    border-radius: 16px;
+  }
+
+  .v2-more__title {
+    font-size: 18px;
+  }
+
+  .v2-more__meta {
+    font-size: 16px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .v2-more {
+    margin-top: 40px;
+    padding-bottom: 160px;
+  }
+
+  .v2-more__head {
+    margin-bottom: 48px;
+  }
+
+  .v2-more__all {
+    font-size: 18px;
+  }
+
+  .v2-more__list {
+    gap: 48px;
+  }
+
+  .v2-more__title {
+    font-size: 20px;
+  }
+
+  .v2-more__meta {
+    font-size: 17px;
+  }
+}

@@ -1,8 +1,11 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useId, useRef } from "react";
+import Link from "next/link";
+import { type MouseEvent, useEffect, useId, useRef } from "react";
 import ProjectVideo, { type ThemedSrc } from "./ProjectVideo";
+import SiteFooter from "./SiteFooter";
+import useViewCursor from "./useViewCursor";
 
 const VT_NAME = "v2-project-visual";
 
@@ -84,6 +87,19 @@ const LOREM: ProjectStory = {
   impact: [LOREM_TEXT.impact],
 };
 
+/** A neighbouring project, linked at the end of a panel. */
+export type ProjectLink = {
+  slug: string;
+  title: string;
+  /** "Company, years" */
+  meta: string;
+  /** The homepage poster, shown as the link's visual. */
+  poster: string;
+};
+
+/** Asks the panel with this slug (event detail) to open, after another panel closed. */
+const OPEN_PROJECT_EVENT = "v2:open-project";
+
 /** The homepage's address and tab title, restored when a panel closes. */
 const HOME_PATH = "/";
 const HOME_TITLE = "Thomas Rackowe Cork — Product and Service Designer";
@@ -108,6 +124,9 @@ type Props = {
   story?: ProjectStory;
   /** Panel stills; placeholders until made. */
   stills?: ProjectStill[];
+  /** Linked at the end of the panel under "More work": previous on the left, next on the right. */
+  previous?: ProjectLink;
+  next?: ProjectLink;
 };
 
 // One featured project: the visual with its caption, and a full-screen panel with the
@@ -125,12 +144,15 @@ export default function ProjectItem({
   poster,
   story = LOREM,
   stills = [],
+  previous,
+  next,
 }: Props) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const tileRef = useRef<HTMLDivElement>(null);
   const panelVisualRef = useRef<HTMLDivElement>(null);
   const titleId = useId();
   const titleRef = useRef<HTMLHeadingElement>(null);
+  const moreId = useId();
 
   const visualIn = (el: HTMLElement | null) =>
     el?.querySelector<HTMLElement>(".v2-project__visual") ?? null;
@@ -218,14 +240,68 @@ export default function ProjectItem({
     window.history.replaceState(state, "", HOME_PATH);
   };
 
+  // Previous / Next: one panel hands over to another without passing by the homepage. The
+  // links are real links (/work/<slug>), so a new tab or a copied address works too.
+  const goTo = (event: MouseEvent<HTMLAnchorElement>, target: string) => {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+      return;
+    }
+    event.preventDefault();
+    dialogRef.current?.close();
+    window.dispatchEvent(new CustomEvent(OPEN_PROJECT_EVENT, { detail: target }));
+  };
+
+  // "All work": back to the homepage, at the project list.
+  const allWork = (event: MouseEvent<HTMLAnchorElement>) => {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+      return;
+    }
+    event.preventDefault();
+    document.getElementById("work")?.scrollIntoView({ block: "start" });
+    back();
+  };
+
+  // The footer's "Back to top" scrolls the panel, not the homepage behind it.
+  const toTop = () => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    dialog.scrollTo({ top: 0, behavior: reducedMotion() ? "auto" : "smooth" });
+    titleRef.current?.focus({ preventScroll: true });
+  };
+
+  // Opened from another panel: slide in (no morph, the homepage visual isn't on screen) and
+  // take over that panel's history entry, so Back still returns to the homepage.
+  const arrive = () => {
+    const dialog = dialogRef.current;
+    if (!dialog || dialog.open) return;
+    dialog.classList.remove("is-morph", "is-closing");
+    dialog.showModal();
+    dialog.scrollTop = 0;
+    titleRef.current?.focus({ preventScroll: true });
+    const state = { ...window.history.state };
+    if (state.v2Panel) state.v2Panel = slug;
+    window.history.replaceState(state, "", panelPath);
+    document.title = `${title} — Thomas Rackowe Cork`;
+  };
+
   const closeRef = useRef(close);
   const backRef = useRef(back);
   const openRef = useRef(open);
+  const arriveRef = useRef(arrive);
   useEffect(() => {
     closeRef.current = close;
     backRef.current = back;
     openRef.current = open;
+    arriveRef.current = arrive;
   });
+
+  useEffect(() => {
+    const onOpenProject = (event: Event) => {
+      if ((event as CustomEvent<string>).detail === slug) arriveRef.current();
+    };
+    window.addEventListener(OPEN_PROJECT_EVENT, onOpenProject);
+    return () => window.removeEventListener(OPEN_PROJECT_EVENT, onOpenProject);
+  }, [slug]);
 
   // Landed on /work/<slug>: the panel is already in the HTML as an open (non-modal) dialog, so it
   // shows before any script runs. Make it modal now, which keeps focus and screen readers inside it.
@@ -301,6 +377,8 @@ export default function ProjectItem({
         aria-labelledby={titleId}
         open={initiallyOpen || undefined}
       >
+        {/* As on the homepage, the case study scrolls up like a curtain to reveal the footer. */}
+        <div className="v2-panel__curtain">
         <div className="v2-panel__bar">
           <button type="button" className="v2-panel__back" onClick={back}>
             Back
@@ -404,7 +482,75 @@ export default function ProjectItem({
             )}
           </div>
         </div>
+
+        {previous && next && (
+          <section className="v2-more" aria-labelledby={moreId}>
+            <div className="v2-more__head">
+              <h2 id={moreId} className="v2-label">
+                More work
+              </h2>
+              <Link className="v2-more__all" href="/#work" onClick={allWork}>
+                All work
+              </Link>
+            </div>
+            {/* The previous project on the left, the next on the right, without saying so
+                (Thomas, 2026-12-13). The order loops, so every case study shows two. */}
+            <ul className="v2-more__list">
+              <li>
+                <MoreLink project={previous} onClick={goTo} />
+              </li>
+              <li>
+                <MoreLink project={next} onClick={goTo} />
+              </li>
+            </ul>
+          </section>
+        )}
+        </div>
+
+        <SiteFooter inPanel onBackToTop={toTop} />
       </dialog>
     </>
+  );
+}
+
+// A "More work" card: the homepage card (visual, title, company and years) as one link. As on
+// the homepage, the "View project" label follows the mouse over the visual only.
+function MoreLink({
+  project,
+  onClick,
+}: {
+  project: ProjectLink;
+  onClick: (event: MouseEvent<HTMLAnchorElement>, target: string) => void;
+}) {
+  const { cursorRef, show, move, hide } = useViewCursor();
+  return (
+    <a
+      className="v2-more__card"
+      href={`/work/${project.slug}`}
+      onClick={(event) => {
+        hide();
+        onClick(event, project.slug);
+      }}
+    >
+      <span
+        className="v2-more__visual"
+        onPointerEnter={show}
+        onPointerMove={move}
+        onPointerLeave={hide}
+      >
+        <Image
+          src={project.poster}
+          alt=""
+          width={1280}
+          height={720}
+          sizes="(min-width: 768px) 50vw, 100vw"
+        />
+      </span>
+      <span className="v2-more__title">{project.title}</span>
+      <span className="v2-more__meta">{project.meta}</span>
+      <span ref={cursorRef} className="v2-view-cursor" aria-hidden="true">
+        View project
+      </span>
+    </a>
   );
 }

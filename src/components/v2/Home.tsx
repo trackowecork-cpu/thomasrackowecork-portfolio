@@ -1,14 +1,32 @@
 import Image from "next/image";
 import Header from "./Header";
 import SiteFooter from "./SiteFooter";
-import ProjectItem from "./ProjectItem";
-import { BIO, PROJECTS } from "./content";
+import ProjectItem, { type ProjectLink } from "./ProjectItem";
+import { BIO, PROJECTS, type Project } from "./content";
 
 // The v2 homepage. Rendered at "/" and, with a project's panel already open, at /work/<slug>.
 type Props = {
   /** Slug of the project whose panel is open on arrival (its own address, /work/<slug>). */
   openSlug?: string;
 };
+
+const linkTo = (project: Project): ProjectLink => ({
+  slug: project.slug,
+  title: project.title,
+  meta: project.meta,
+  poster: typeof project.poster === "string" ? project.poster : project.poster.dark,
+});
+
+// End of each case study (Thomas, 2026-12-13): "More work" shows the previous project on the
+// left and the next on the right. The order loops, so the first and last projects show two too.
+function projectNeighbours(index: number) {
+  const count = PROJECTS.length;
+  if (count < 3) return {};
+  return {
+    previous: linkTo(PROJECTS[(index - 1 + count) % count]),
+    next: linkTo(PROJECTS[(index + 1) % count]),
+  };
+}
 
 export default function V2Home({ openSlug }: Props) {
   return (
@@ -32,12 +50,16 @@ export default function V2Home({ openSlug }: Props) {
           </h2>
           {/* Minimal homepage: visual + title + company/year. Descriptions move to each case study page. */}
           <ul className="v2-projects v2-projects--min">
-            {PROJECTS.map((project) => (
+            {PROJECTS.map((project, index) => (
               <li
                 key={project.title}
                 className="v2-project v2-project--min"
               >
-                <ProjectItem {...project} initiallyOpen={project.slug === openSlug} />
+                <ProjectItem
+                  {...project}
+                  initiallyOpen={project.slug === openSlug}
+                  {...projectNeighbours(index)}
+                />
               </li>
             ))}
           </ul>
