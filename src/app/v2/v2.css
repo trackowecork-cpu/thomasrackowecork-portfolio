@@ -2425,11 +2425,16 @@ html:has(.v2-panel[open]) {
   letter-spacing: 0;
 }
 
+/* Reading text in a softer warm grey, set apart from titles and labels (Thomas, 2026-12-14).
+   The same tone the homepage descriptions had (68% of the text colour), as a solid colour:
+   7.4:1 on the page, 6.8:1 on the case study panel. */
 .v2 .v2-min__teaser,
 .v2 .v2-about p,
 .v2 .v2-panel__summary,
 .v2 .v2-panel__sections dd {
+  color: #a6a39e;
   font-weight: 360;
+  opacity: 1;
 }
 
 /* Meta */
