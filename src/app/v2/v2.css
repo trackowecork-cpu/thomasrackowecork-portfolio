@@ -2289,3 +2289,140 @@ html:has(.v2-panel[open]) {
     font-size: 17px;
   }
 }
+
+/* ── Type scale (Thomas, 2026-12-13; Figma "Type scale (13 Dec 2026)") ──
+   Five styles, each used the same way everywhere. Sizes in rem so text follows the
+   reader's default size and zoom. Mobile <768 · tablet 768–1023 · desktop ≥1024.
+     Display  30 / 40 / 72   hero line, footer links
+     Title    20 / 24 / 30   every project title (homepage, case study, More work)
+     Label    18 / 20 / 22   section labels: Problem, My contribution, Impact, About me,
+                             More work, Let's talk. Medium in a warm grey (#a8a39b,
+                             7.3:1 on the page, 6.6:1 on the panel), sentence case.
+     Body     16 / 17 / 18   all reading text, incl. the case study intro and header
+     Meta     14 / 14 / 15   role · company, years; captions; All work; footer bar; cursor
+   Weights are tuned for light-on-dark: Figma Regular = 360 for body, Medium = 450.
+   This block comes last and overrides the earlier per-component sizes. */
+.v2 {
+  --ts-display: 1.875rem;
+  --ts-display-lh: 2.1875rem;
+  --ts-display-ls: -0.025em;
+  --ts-title: 1.25rem;
+  --ts-title-lh: 1.625rem;
+  --ts-label: 1.125rem;
+  --ts-label-lh: 1.5rem;
+  --ts-body: 1rem;
+  --ts-body-lh: 1.5rem;
+  --ts-meta: 0.875rem;
+  --ts-meta-lh: 1.25rem;
+  --ts-label-color: #a8a39b;
+  --ts-section-gap: 40px;
+}
+
+@media (min-width: 768px) {
+  .v2 {
+    --ts-display: 2.5rem;
+    --ts-display-lh: 2.875rem;
+    --ts-title: 1.5rem;
+    --ts-title-lh: 1.875rem;
+    --ts-label: 1.25rem;
+    --ts-label-lh: 1.625rem;
+    --ts-body: 1.0625rem;
+    --ts-body-lh: 1.625rem;
+    --ts-section-gap: 48px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .v2 {
+    --ts-display: 4.5rem;
+    --ts-display-lh: 4.875rem;
+    --ts-display-ls: -0.03em;
+    --ts-title: 1.875rem;
+    --ts-title-lh: 2.25rem;
+    --ts-label: 1.375rem;
+    --ts-label-lh: 1.75rem;
+    --ts-body: 1.125rem;
+    --ts-body-lh: 1.6875rem;
+    --ts-meta: 0.9375rem;
+    --ts-meta-lh: 1.3125rem;
+    --ts-section-gap: 56px;
+  }
+}
+
+/* Display */
+.v2 .v2-hero h1,
+.v2 .v2-footer__links a {
+  font-size: var(--ts-display);
+  font-weight: 400; /* up from 330: the hero read too thin */
+  line-height: var(--ts-display-lh);
+  letter-spacing: var(--ts-display-ls);
+}
+
+/* The hero is one colour now (feedback: half the line in grey weakened it). */
+.v2 .v2-hero__muted {
+  color: inherit;
+}
+
+/* Title */
+.v2 .v2-min__caption h3,
+.v2 .v2-min__caption h2,
+.v2 .v2-more__title {
+  font-size: var(--ts-title);
+  font-weight: 450;
+  line-height: var(--ts-title-lh);
+  letter-spacing: -0.015em;
+}
+
+/* Label */
+.v2 .v2-label,
+.v2 .v2-panel__sections dt {
+  color: var(--ts-label-color);
+  font-size: var(--ts-label);
+  font-weight: 450;
+  line-height: var(--ts-label-lh);
+  letter-spacing: -0.01em;
+  opacity: 1;
+}
+
+.v2 .v2-panel__sections dt {
+  margin-bottom: 12px;
+}
+
+.v2 .v2-panel__sections {
+  gap: var(--ts-section-gap);
+}
+
+/* Body */
+.v2 .v2-header__name,
+.v2 .v2-header__nav a,
+.v2 .v2-panel__back,
+.v2 .v2-min__teaser,
+.v2 .v2-about p,
+.v2 .v2-panel__summary,
+.v2 .v2-panel__sections dd {
+  font-size: var(--ts-body);
+  line-height: var(--ts-body-lh);
+  letter-spacing: 0;
+}
+
+.v2 .v2-min__teaser,
+.v2 .v2-about p,
+.v2 .v2-panel__summary,
+.v2 .v2-panel__sections dd {
+  font-weight: 360;
+}
+
+/* Meta */
+.v2 .v2-project__meta,
+.v2 .v2-min__caption .v2-project__meta,
+.v2 .v2-panel__caption .v2-project__meta,
+.v2 .v2-more__meta,
+.v2 .v2-more__all,
+.v2 .v2-footer__bar,
+.v2 .v2-view-cursor {
+  font-size: var(--ts-meta);
+  font-weight: 360;
+  line-height: var(--ts-meta-lh);
+  letter-spacing: 0.005em;
+  opacity: 1;
+}
