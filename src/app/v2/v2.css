@@ -2296,10 +2296,11 @@ html:has(.v2-panel[open]) {
      Display     30 / 40 / 72   hero line, footer links (weight 330, as before)
      Title       20 / 24 / 30   every project title (homepage, case study, More work)
      Subheading  18 / 20 / 22   in-text headings: Problem, My contribution, Impact (Medium)
-     Body        16 / 17 / 18   reading text, header links, page section titles
-                                (About me, More work, Let's talk) and All work
+     Section     20 / 24 / 30   page section titles (About me, More work, Let's talk):
+                                Title size, body weight 360
+     Body        16 / 17 / 18   reading text, header links and All work
      Meta        14 / 14 / 15   role · company, years; captions; footer bar
-   Page section titles match the header links: they are signposts, like the nav.
+   More work cards keep their own smaller title (17 / 18 / 20, Thomas 2026-12-14).
    Everything is the one text colour. Weights are tuned for light-on-dark:
    Figma Regular = 360 for body, Medium = 450.
    This block comes last and overrides the earlier per-component sizes. */
@@ -2365,8 +2366,7 @@ html:has(.v2-panel[open]) {
 
 /* Title */
 .v2 .v2-min__caption h3,
-.v2 .v2-min__caption h2,
-.v2 .v2-more__title {
+.v2 .v2-min__caption h2 {
   font-size: var(--ts-title);
   font-weight: 450;
   line-height: var(--ts-title-lh);
@@ -2383,8 +2383,18 @@ html:has(.v2-panel[open]) {
   opacity: 1;
 }
 
-/* Page section titles (About me, More work, Let's talk) and All work: the header links' style */
-.v2 .v2-label,
+/* Page section titles (About me, More work, Let's talk): Title size in the lighter body
+   weight, so they lead a section without competing with the project titles (Medium). */
+.v2 .v2-label {
+  color: inherit;
+  font-size: var(--ts-title);
+  font-weight: 360;
+  line-height: var(--ts-title-lh);
+  letter-spacing: -0.015em;
+  opacity: 1;
+}
+
+/* All work is a link: the header links' style */
 .v2 .v2-more__all {
   color: inherit;
   font-size: var(--ts-body);
