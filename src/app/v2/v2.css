@@ -2299,7 +2299,9 @@ html:has(.v2-panel[open]) {
                              More work, Let's talk. Medium in a warm grey (#a8a39b,
                              7.3:1 on the page, 6.6:1 on the panel), sentence case.
      Body     16 / 17 / 18   all reading text, incl. the case study intro and header
-     Meta     14 / 14 / 15   role · company, years; captions; All work; footer bar; cursor
+     Meta     14 / 14 / 15   role · company, years; captions; All work; footer bar
+   The "View project" cursor keeps its own pill styles: it is UI, not text, and its
+   opacity drives its show/hide.
    Weights are tuned for light-on-dark: Figma Regular = 360 for body, Medium = 450.
    This block comes last and overrides the earlier per-component sizes. */
 .v2 {
@@ -2418,8 +2420,7 @@ html:has(.v2-panel[open]) {
 .v2 .v2-panel__caption .v2-project__meta,
 .v2 .v2-more__meta,
 .v2 .v2-more__all,
-.v2 .v2-footer__bar,
-.v2 .v2-view-cursor {
+.v2 .v2-footer__bar {
   font-size: var(--ts-meta);
   font-weight: 360;
   line-height: var(--ts-meta-lh);
