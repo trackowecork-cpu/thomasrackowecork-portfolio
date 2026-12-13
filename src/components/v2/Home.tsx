@@ -25,7 +25,9 @@ export default function V2Home({ openSlug }: Props) {
         </section>
 
         <section id="work" className="v2-work" aria-labelledby="v2-work-label">
-          <h2 id="v2-work-label" className="v2-label">
+          {/* No visible label: the page makes the section obvious (design review, 2026-12-13).
+              The heading stays for screen readers and heading navigation. */}
+          <h2 id="v2-work-label" className="v2-visually-hidden">
             Featured work
           </h2>
           {/* Minimal homepage: visual + title + company/year. Descriptions move to each case study page. */}
