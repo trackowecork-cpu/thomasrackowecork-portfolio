@@ -303,7 +303,7 @@ export default function DesignSystemPage() {
             title="Scaling Onboarding for the eSIM Era"
             subtitle="How we built the foundations for eSIM at Proximus and enabled digital-first onboarding at scale."
             company="Proximus"
-            role="Senior UX/UI & Service Designer"
+            role="Lead designer"
             year="2023"
             disciplines={["Product Design", "Service Design", "Systems"]}
             principleQuote="Design is not just about responding to user needs, but about anticipating them — especially when change is driven by forces beyond the user."

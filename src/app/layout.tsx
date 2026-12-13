@@ -31,9 +31,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Thomas Rackowe Cork — Senior Product Designer",
+  title: "Thomas Rackowe Cork — Product and Service Designer",
   description:
-    "Portfolio of Thomas Rackowe Cork. Senior Product Designer working at the intersection of product design, service design, systems thinking, and digital strategy.",
+    "Product and service designer, connecting people, business, and technology.",
   icons: {
     icon: [
       { url: "/icons/favicon-32x32.png", sizes: "32x32", type: "image/png" },
