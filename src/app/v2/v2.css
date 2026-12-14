@@ -1138,39 +1138,17 @@ html.v2-cursor-on ::backdrop {
   --cursor-size: 112px;
 }
 
-/* View project: frosted glass, no edge. A light veil plus a blur of the visual underneath.
-   The veil is strong enough that the dark label stays above 4.5:1 even over pure black
-   (veil over black ≈ #8f8d89, label #121211 on it ≈ 6:1). */
+/* View project: warm smoke glass, no edge (Thomas, 2026-12-14). A tinted veil plus a blur of
+   the visual underneath. The veil keeps the off-white label at 5.2:1 or more over pure black
+   and pure white alike. */
 .v2-cursor[data-state="view"] .v2-cursor__disc {
-  background-color: rgb(236 232 225 / 0.6);
+  background-color: rgb(58 54 49 / 0.8);
   box-shadow: none;
   -webkit-backdrop-filter: blur(14px) saturate(1.2);
   backdrop-filter: blur(14px) saturate(1.2);
 }
 
-/* Preview variants (?cursor=<name>), tinted glass. Each veil is opaque enough that its label
-   stays at 4.5:1 or more over pure black and pure white alike. */
-.v2-cursor[data-variant="dark"][data-state="view"] .v2-cursor__disc {
-  background-color: rgb(18 18 17 / 0.7); /* off-white label ≥ 5.6:1 */
-}
-
-.v2-cursor[data-variant="smoke"][data-state="view"] .v2-cursor__disc {
-  background-color: rgb(58 54 49 / 0.8); /* warm smoke, off-white label ≥ 5.2:1 */
-}
-
-.v2-cursor[data-variant="blue"][data-state="view"] .v2-cursor__disc {
-  background-color: rgb(159 179 198 / 0.75); /* portrait dusty blue, dark label ≥ 5:1 */
-}
-
-.v2-cursor[data-variant="sage"][data-state="view"] .v2-cursor__disc {
-  background-color: rgb(159 168 152 / 0.8); /* sage, dark label ≥ 5:1 */
-}
-
-.v2-cursor[data-variant="stone"][data-state="view"] .v2-cursor__disc {
-  background-color: rgb(166 163 158 / 0.8); /* reading-text grey, dark label ≥ 4.9:1 */
-}
-
-.v2-cursor:is([data-variant="dark"], [data-variant="smoke"]) .v2-cursor__label {
+.v2-cursor__label {
   color: var(--v2-fg);
 }
 
