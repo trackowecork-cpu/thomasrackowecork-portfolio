@@ -1006,7 +1006,7 @@ html:not([data-theme="dark"]) .v2-only-dark {
 
 @media (min-width: 1024px) {
   .v2-projects--min {
-    gap: 64px;
+    gap: 96px;
   }
 
   .v2-min__caption {
