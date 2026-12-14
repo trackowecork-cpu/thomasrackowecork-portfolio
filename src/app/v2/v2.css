@@ -2411,6 +2411,7 @@ html:has(.v2-panel[open]) {
 
 .v2 .v2-panel__sections {
   gap: var(--ts-section-gap);
+  margin-top: var(--ts-section-gap); /* same space after the intro as between sections */
 }
 
 /* Body */
