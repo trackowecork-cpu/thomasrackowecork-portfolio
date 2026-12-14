@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { PauseIcon, PlayIcon } from "./icons";
 import { useTheme } from "./theme";
-import useViewCursor from "./useViewCursor";
 
 /** One file for both themes, or a version per theme. */
 export type ThemedSrc = string | { light: string; dark: string };
@@ -67,9 +66,6 @@ export default function ProjectVideo({ src, poster, title, onOpen }: Props) {
     };
   }, [mounted, videoSrc]);
 
-  // "View project" label that follows the mouse in place of the cursor.
-  const { cursorRef, show: showCursor, move: moveCursor, hide: hideCursor } = useViewCursor();
-
   const toggle = () => {
     const video = videoRef.current;
     if (!video) return;
@@ -114,23 +110,16 @@ export default function ProjectVideo({ src, poster, title, onOpen }: Props) {
       )}
       {onOpen && (
         // The whole visual opens the project panel; the pause button sits above it.
-        // With a mouse, a "View project" label follows the pointer in place of the cursor.
+        // With a mouse, the site cursor grows into "View project" over it (SiteCursor).
         <button
           type="button"
           className="v2-visual-open"
           aria-haspopup="dialog"
           onClick={onOpen}
-          onPointerEnter={showCursor}
-          onPointerMove={moveCursor}
-          onPointerLeave={hideCursor}
+          data-cursor="view"
         >
           <span className="v2-visually-hidden">View project: {title}</span>
         </button>
-      )}
-      {onOpen && (
-        <span ref={cursorRef} className="v2-view-cursor" aria-hidden="true">
-          View project
-        </span>
       )}
       <button
         type="button"

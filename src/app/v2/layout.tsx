@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./v2.css";
+import SiteCursor from "@/components/v2/SiteCursor";
 
 // The v2 site (Figma "Minimal-2026"). Its files live under /v2; next.config.ts serves it at "/".
 const TITLE = "Thomas Rackowe Cork — Product and Service Designer";
@@ -23,6 +24,7 @@ export default function V2Layout({ children }: Readonly<{ children: React.ReactN
       <div className="v2" id="top">
         {children}
       </div>
+      <SiteCursor />
     </>
   );
 }

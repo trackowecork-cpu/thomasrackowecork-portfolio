@@ -5,7 +5,6 @@ import Link from "next/link";
 import { type MouseEvent, useEffect, useId, useRef } from "react";
 import ProjectVideo, { type ThemedSrc } from "./ProjectVideo";
 import SiteFooter from "./SiteFooter";
-import useViewCursor from "./useViewCursor";
 
 const VT_NAME = "v2-project-visual";
 
@@ -514,7 +513,7 @@ export default function ProjectItem({
 }
 
 // A "More work" card: the homepage card (visual, title, company and years) as one link. As on
-// the homepage, the "View project" label follows the mouse over the visual only.
+// the homepage, the cursor grows into "View project" over the visual only.
 function MoreLink({
   project,
   onClick,
@@ -522,22 +521,13 @@ function MoreLink({
   project: ProjectLink;
   onClick: (event: MouseEvent<HTMLAnchorElement>, target: string) => void;
 }) {
-  const { cursorRef, show, move, hide } = useViewCursor();
   return (
     <a
       className="v2-more__card"
       href={`/work/${project.slug}`}
-      onClick={(event) => {
-        hide();
-        onClick(event, project.slug);
-      }}
+      onClick={(event) => onClick(event, project.slug)}
     >
-      <span
-        className="v2-more__visual"
-        onPointerEnter={show}
-        onPointerMove={move}
-        onPointerLeave={hide}
-      >
+      <span className="v2-more__visual" data-cursor="view">
         <Image
           src={project.poster}
           alt=""
@@ -548,9 +538,6 @@ function MoreLink({
       </span>
       <span className="v2-more__title">{project.title}</span>
       <span className="v2-more__meta">{project.meta}</span>
-      <span ref={cursorRef} className="v2-view-cursor" aria-hidden="true">
-        View project
-      </span>
     </a>
   );
 }

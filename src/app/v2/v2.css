@@ -1061,41 +1061,119 @@ html:not([data-theme="dark"]) .v2-only-dark {
   cursor: pointer;
 }
 
-/* Mouse users: the label replaces the cursor over the visual. */
-@media (hover: hover) and (pointer: fine) {
-  .v2-visual-open {
-    cursor: none;
-  }
+/* Site cursor (SiteCursor.tsx): a round dot that grows into "View project" over a project
+   visual and shrinks back. Mouse only; the native cursor is hidden only while it is on, and
+   text fields keep the native text cursor. */
+html.v2-cursor-on *:not(input, textarea, select, [contenteditable="true"]),
+html.v2-cursor-on ::backdrop {
+  cursor: none !important;
 }
 
-.v2-view-cursor {
+.v2-cursor {
+  --cursor-size: 0px;
   position: fixed;
+  inset: auto;
   top: 0;
   left: 0;
-  z-index: 50;
-  padding: 10px 16px;
-  border-radius: 999px;
-  background-color: var(--v2-bg);
-  color: var(--v2-fg);
-  font-size: 14px;
-  font-weight: var(--v2-w-title);
-  line-height: 1;
-  white-space: nowrap;
+  z-index: 2147483647;
+  width: 0;
+  height: 0;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  background: none;
+  color: var(--v2-bg);
+  font-family: var(--font-inter), system-ui, sans-serif;
   pointer-events: none;
-  opacity: 0;
-  transform: translate(-50%, -50%) scale(0.6);
 }
 
-.v2-view-cursor.is-visible {
+.v2-cursor__disc,
+.v2-cursor__label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  translate: -50% -50%;
+}
+
+.v2-cursor__disc {
+  width: var(--cursor-size);
+  height: var(--cursor-size);
+  border-radius: 50%;
+  background-color: var(--v2-fg);
+  /* A faint dark edge keeps the dot visible over light parts of a visual. */
+  box-shadow:
+    inset 0 0 0 0 var(--v2-fg),
+    0 0 0 1.5px rgb(18 18 17 / 0.55);
+  opacity: 0;
+}
+
+.v2-cursor__label {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.005em;
+  white-space: nowrap;
+  opacity: 0;
+  scale: 0.85;
+}
+
+.v2-cursor[data-state="default"] {
+  --cursor-size: 10px;
+}
+
+/* Links and buttons: a hollow ring, so text under it stays readable. */
+.v2-cursor[data-state="link"] {
+  --cursor-size: 44px;
+}
+
+.v2-cursor[data-state="link"] .v2-cursor__disc {
+  background-color: transparent;
+  box-shadow:
+    inset 0 0 0 1.5px var(--v2-fg),
+    0 0 0 1.5px rgb(18 18 17 / 0.55);
+}
+
+.v2-cursor[data-state="view"] {
+  --cursor-size: 112px;
+}
+
+.v2-cursor:is([data-state="default"], [data-state="link"], [data-state="view"]) .v2-cursor__disc {
   opacity: 1;
-  transform: translate(-50%, -50%) scale(1);
+}
+
+.v2-cursor[data-state="view"] .v2-cursor__label {
+  opacity: 1;
+  scale: 1;
+}
+
+.v2-cursor.is-pressed .v2-cursor__disc {
+  scale: 0.85;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .v2-view-cursor {
+  /* Growing: the circle opens first, then the words settle in. Shrinking: the words go at once,
+     so they never squeeze inside a closing circle. */
+  .v2-cursor__disc {
     transition:
+      width 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+      height 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 0.25s ease,
+      box-shadow 0.25s ease,
       opacity 0.2s ease,
-      transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      scale 0.2s ease;
+  }
+
+  .v2-cursor__label {
+    transition:
+      opacity 0.12s ease,
+      scale 0.12s ease;
+  }
+
+  .v2-cursor[data-state="view"] .v2-cursor__label {
+    transition:
+      opacity 0.3s ease 0.12s,
+      scale 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.12s;
   }
 }
 
@@ -2178,12 +2256,6 @@ html:has(.v2-panel[open]) {
 @media (prefers-reduced-motion: no-preference) {
   .v2-more__card:hover .v2-more__visual img {
     transform: scale(1.02);
-  }
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .v2-more__visual {
-    cursor: none;
   }
 }
 
