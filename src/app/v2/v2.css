@@ -1923,7 +1923,7 @@ html[data-theme="dark"]:has(.v2),
 html:not([data-theme]):has(.v2) {
   --v2-bg: #121211;
   --v2-fg: #ece8e1;
-  --v2-panel-bg: #1d1d1b;
+  --v2-panel-bg: #121211; /* same as the homepage (Thomas, 2026-12-14); was #1d1d1b */
   --v2-label-opacity: 0.68;
   --v2-divider: rgb(236 232 225 / 0.45);
   --v2-w-body: 360;
@@ -2287,5 +2287,199 @@ html:has(.v2-panel[open]) {
 
   .v2-more__meta {
     font-size: 17px;
+  }
+}
+
+/* ── Type scale (Thomas, 2026-12-13/14; Figma "Type scale (13 Dec 2026)") ──
+   Kept minimal: five sizes on desktop (72 / 24 / 20 / 18 / 15). Colour and weight do the
+   rest: titles and labels in the text colour, reading text in a softer warm grey.
+   Sizes in rem so text follows the reader's default size and zoom.
+   Mobile <768 · tablet 768–1023 · desktop ≥1024.
+     Display     30 / 40 / 72   hero line, footer links (weight 330)
+     Title       20 / 22 / 24   project titles (homepage + case study), Medium;
+                                section titles (About me, More work, Let's talk), Regular
+     Lead        18 / 19 / 20   case study intro paragraph, Regular, text colour
+     Body        16 / 17 / 18   reading text in #a6a39e; header links and All work in the
+                                text colour; Problem / My contribution / Impact in Medium
+     Meta        14 / 14 / 15   role · company, years; captions; footer bar
+   More work cards keep their own title size (17 / 18 / 20, Thomas 2026-12-14).
+   Weights are tuned for light-on-dark: Figma Regular = 360, Medium = 450.
+   This block comes last and overrides the earlier per-component sizes. */
+.v2 {
+  --ts-display: 1.875rem;
+  --ts-display-lh: 2.1875rem;
+  --ts-display-ls: -0.025em;
+  --ts-title: 1.25rem;
+  --ts-title-lh: 1.625rem;
+  --ts-lead: 1.125rem;
+  --ts-lead-lh: 1.6875rem;
+  --ts-body: 1rem;
+  --ts-body-lh: 1.5rem;
+  --ts-meta: 0.875rem;
+  --ts-meta-lh: 1.25rem;
+  --ts-section-gap: 40px;
+}
+
+@media (min-width: 768px) {
+  .v2 {
+    --ts-display: 2.5rem;
+    --ts-display-lh: 2.875rem;
+    --ts-title: 1.375rem;
+    --ts-title-lh: 1.75rem;
+    --ts-lead: 1.1875rem;
+    --ts-lead-lh: 1.75rem;
+    --ts-body: 1.0625rem;
+    --ts-body-lh: 1.625rem;
+    --ts-section-gap: 48px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .v2 {
+    --ts-display: 4.5rem;
+    --ts-display-lh: 4.875rem;
+    --ts-display-ls: -0.03em;
+    --ts-title: 1.5rem;
+    --ts-title-lh: 1.875rem;
+    --ts-lead: 1.25rem;
+    --ts-lead-lh: 1.875rem;
+    --ts-body: 1.125rem;
+    --ts-body-lh: 1.6875rem;
+    --ts-meta: 0.9375rem;
+    --ts-meta-lh: 1.3125rem;
+    --ts-section-gap: 56px;
+  }
+}
+
+/* Display */
+.v2 .v2-hero h1,
+.v2 .v2-footer__links a {
+  font-size: var(--ts-display);
+  font-weight: var(--v2-w-display); /* 330, as on the live site (Thomas, 2026-12-14) */
+  line-height: var(--ts-display-lh);
+  letter-spacing: var(--ts-display-ls);
+}
+
+/* The hero is one colour now (feedback: half the line in grey weakened it). */
+.v2 .v2-hero__muted {
+  color: inherit;
+}
+
+/* Title */
+.v2 .v2-min__caption h3,
+.v2 .v2-min__caption h2 {
+  font-size: var(--ts-title);
+  font-weight: 450;
+  line-height: var(--ts-title-lh);
+  letter-spacing: -0.015em;
+}
+
+/* In-text headings inside a case study: body size, Medium, in the text colour, over the
+   grey body text (Thomas, 2026-12-14). */
+.v2 .v2-panel__sections dt {
+  color: inherit;
+  font-size: var(--ts-body);
+  font-weight: 450;
+  line-height: var(--ts-body-lh);
+  letter-spacing: 0;
+  opacity: 1;
+}
+
+/* Page section titles (About me, More work, Let's talk): Title size in the body weight. */
+.v2 .v2-label {
+  color: inherit;
+  font-size: var(--ts-title);
+  font-weight: 360;
+  line-height: var(--ts-title-lh);
+  letter-spacing: -0.01em;
+  opacity: 1;
+}
+
+/* All work is a link: the header links' style */
+.v2 .v2-more__all {
+  color: inherit;
+  font-size: var(--ts-body);
+  font-weight: 360;
+  line-height: var(--ts-body-lh);
+  letter-spacing: 0;
+  opacity: 1;
+}
+
+.v2 .v2-panel__sections dt {
+  margin-bottom: 4px;
+}
+
+.v2 .v2-panel__sections {
+  gap: var(--ts-section-gap);
+  margin-top: var(--ts-section-gap); /* same space after the intro as between sections */
+}
+
+/* Body */
+.v2 .v2-header__name,
+.v2 .v2-header__nav a,
+.v2 .v2-panel__back,
+.v2 .v2-min__teaser,
+.v2 .v2-about p,
+.v2 .v2-panel__sections dd {
+  font-size: var(--ts-body);
+  line-height: var(--ts-body-lh);
+  letter-spacing: 0;
+}
+
+/* Reading text in a softer warm grey, set apart from titles and labels (Thomas, 2026-12-14).
+   The same tone the homepage descriptions had (68% of the text colour), as a solid colour:
+   7.4:1 on the page, 6.8:1 on the case study panel. */
+.v2 .v2-min__teaser,
+.v2 .v2-about p,
+.v2 .v2-panel__sections dd {
+  color: #a6a39e;
+  font-weight: 360;
+  opacity: 1;
+}
+
+/* Meta */
+.v2 .v2-project__meta,
+.v2 .v2-min__caption .v2-project__meta,
+.v2 .v2-panel__caption .v2-project__meta,
+.v2 .v2-more__meta,
+.v2 .v2-footer__bar {
+  font-size: var(--ts-meta);
+  font-weight: 360;
+  line-height: var(--ts-meta-lh);
+  letter-spacing: 0.005em;
+  opacity: 1;
+}
+
+/* Lead: the case study intro opens the story, a step above the grey body text. */
+.v2 .v2-panel__summary {
+  color: inherit;
+  font-size: var(--ts-lead);
+  font-weight: 360;
+  line-height: var(--ts-lead-lh);
+  letter-spacing: -0.005em;
+  opacity: 1;
+}
+
+/* Card hierarchy (Thomas, 2026-12-14): one white line, the title; role · company, years
+   and the description in the grey. Title and meta group tightly, then a clear gap
+   before the description. */
+.v2 .v2-project__meta,
+.v2 .v2-min__caption .v2-project__meta,
+.v2 .v2-panel__caption .v2-project__meta,
+.v2 .v2-more__meta {
+  color: #a6a39e;
+}
+
+.v2 .v2-min__caption .v2-project__meta {
+  margin-top: 2px;
+}
+
+.v2 .v2-min__teaser {
+  margin-top: 10px;
+}
+
+@media (min-width: 1024px) {
+  .v2 .v2-min__caption .v2-project__meta {
+    margin-top: 0;
   }
 }
