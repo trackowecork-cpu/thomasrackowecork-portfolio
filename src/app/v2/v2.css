@@ -1109,8 +1109,8 @@ html.v2-cursor-on ::backdrop {
 }
 
 .v2-cursor__label {
-  font-size: 14px;
-  font-weight: 500;
+  font-size: 15px;
+  font-weight: 360; /* the section titles' weight (About me), Thomas 2026-12-14 */
   line-height: 1;
   letter-spacing: -0.005em;
   white-space: nowrap;
