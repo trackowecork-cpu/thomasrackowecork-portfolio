@@ -2458,3 +2458,27 @@ html:has(.v2-panel[open]) {
   letter-spacing: -0.005em;
   opacity: 1;
 }
+
+/* Card hierarchy (Thomas, 2026-12-14): one white line, the title; role · company, years
+   and the description in the grey. Title and meta group tightly, then a clear gap
+   before the description. */
+.v2 .v2-project__meta,
+.v2 .v2-min__caption .v2-project__meta,
+.v2 .v2-panel__caption .v2-project__meta,
+.v2 .v2-more__meta {
+  color: #a6a39e;
+}
+
+.v2 .v2-min__caption .v2-project__meta {
+  margin-top: 2px;
+}
+
+.v2 .v2-min__teaser {
+  margin-top: 10px;
+}
+
+@media (min-width: 1024px) {
+  .v2 .v2-min__caption .v2-project__meta {
+    margin-top: 0;
+  }
+}
