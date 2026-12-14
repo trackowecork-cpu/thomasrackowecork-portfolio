@@ -9,7 +9,7 @@ import { useEffect } from "react";
 //
 // Only for a mouse on a device that has one (hover + fine pointer): touch and pen never see it,
 // and the native cursor comes back the moment a touch or pen is used. With reduced motion the
-// dot follows without easing and changes size without animating. It is aria-hidden and takes
+// dot changes size without animating. High contrast and forced colours keep the system cursor. It is aria-hidden and takes
 // no pointer events, so it changes nothing for keyboard or screen reader users.
 //
 // Mark an area with data-cursor="view" to show "View project" over it.
@@ -26,7 +26,8 @@ const LINK = 'a[href],button,[role="button"],label[for],summary';
 export default function SiteCursor() {
   useEffect(() => {
     const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    // People who chose high contrast or forced colours keep their own system cursor.
+    const ownCursor = window.matchMedia("(forced-colors: active), (prefers-contrast: more)");
     const root = document.documentElement;
 
     const el = document.createElement("div");
@@ -35,6 +36,10 @@ export default function SiteCursor() {
     el.innerHTML = '<span class="v2-cursor__disc"></span><span class="v2-cursor__label">View project</span>';
     const canPopover = typeof el.showPopover === "function";
     if (canPopover) el.popover = "manual";
+    // Preview only: ?cursor=dark tries a dark glass "View project" circle (kept for the visit).
+    const variant = new URLSearchParams(window.location.search).get("cursor");
+    if (variant) sessionStorage.setItem("v2-cursor", variant);
+    if (sessionStorage.getItem("v2-cursor") === "dark") el.classList.add("is-dark");
     document.body.appendChild(el);
 
     const target = { x: -100, y: -100 };
@@ -49,12 +54,11 @@ export default function SiteCursor() {
     };
 
     const follow = () => {
-      const ease = reducedMotion.matches ? 1 : 0.3;
-      current.x += (target.x - current.x) * ease;
-      current.y += (target.y - current.y) * ease;
+      // The dot sits exactly on the real pointer (no trailing), so aiming stays precise.
+      current.x = target.x;
+      current.y = target.y;
       place();
-      const settled = Math.abs(target.x - current.x) < 0.1 && Math.abs(target.y - current.y) < 0.1;
-      frame = settled ? 0 : requestAnimationFrame(follow);
+      frame = 0;
     };
 
     const setState = (next: State) => {
@@ -97,7 +101,7 @@ export default function SiteCursor() {
     };
 
     const onMove = (event: PointerEvent) => {
-      if (event.pointerType !== "mouse" || !finePointer.matches) {
+      if (event.pointerType !== "mouse" || !finePointer.matches || ownCursor.matches) {
         deactivate();
         return;
       }
@@ -150,7 +154,7 @@ export default function SiteCursor() {
     observer.observe(document.body, { subtree: true, attributeFilter: ["open"] });
 
     const onPointerChange = () => {
-      if (!finePointer.matches) deactivate();
+      if (!finePointer.matches || ownCursor.matches) deactivate();
     };
 
     document.addEventListener("pointermove", onMove, { passive: true });
@@ -160,6 +164,7 @@ export default function SiteCursor() {
     document.documentElement.addEventListener("mouseleave", onLeave);
     window.addEventListener("blur", onUp);
     finePointer.addEventListener("change", onPointerChange);
+    ownCursor.addEventListener("change", onPointerChange);
 
     return () => {
       observer.disconnect();
@@ -170,6 +175,7 @@ export default function SiteCursor() {
       document.documentElement.removeEventListener("mouseleave", onLeave);
       window.removeEventListener("blur", onUp);
       finePointer.removeEventListener("change", onPointerChange);
+      ownCursor.removeEventListener("change", onPointerChange);
       cancelAnimationFrame(frame);
       cancelAnimationFrame(recheck);
       root.classList.remove("v2-cursor-on", "v2-cursor-text");
