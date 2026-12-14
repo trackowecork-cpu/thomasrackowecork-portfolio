@@ -1138,6 +1138,16 @@ html.v2-cursor-on ::backdrop {
   --cursor-size: 112px;
 }
 
+/* View project: frosted glass, no edge. A light veil plus a blur of the visual underneath.
+   The veil is strong enough that the dark label stays above 4.5:1 even over pure black
+   (veil over black ≈ #8f8d89, label #121211 on it ≈ 6:1). */
+.v2-cursor[data-state="view"] .v2-cursor__disc {
+  background-color: rgb(236 232 225 / 0.6);
+  box-shadow: none;
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  backdrop-filter: blur(14px) saturate(1.2);
+}
+
 .v2-cursor:is([data-state="default"], [data-state="link"], [data-state="view"]) .v2-cursor__disc {
   opacity: 1;
 }
