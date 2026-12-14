@@ -1148,13 +1148,29 @@ html.v2-cursor-on ::backdrop {
   backdrop-filter: blur(14px) saturate(1.2);
 }
 
-/* Preview variant (?cursor=dark): dark glass. The veil keeps the off-white label above 4.5:1
-   even over pure white (veil over white ≈ #595958, label on it ≈ 5.6:1). */
-.v2-cursor.is-dark[data-state="view"] .v2-cursor__disc {
-  background-color: rgb(18 18 17 / 0.7);
+/* Preview variants (?cursor=<name>), tinted glass. Each veil is opaque enough that its label
+   stays at 4.5:1 or more over pure black and pure white alike. */
+.v2-cursor[data-variant="dark"][data-state="view"] .v2-cursor__disc {
+  background-color: rgb(18 18 17 / 0.7); /* off-white label ≥ 5.6:1 */
 }
 
-.v2-cursor.is-dark .v2-cursor__label {
+.v2-cursor[data-variant="smoke"][data-state="view"] .v2-cursor__disc {
+  background-color: rgb(58 54 49 / 0.8); /* warm smoke, off-white label ≥ 5.2:1 */
+}
+
+.v2-cursor[data-variant="blue"][data-state="view"] .v2-cursor__disc {
+  background-color: rgb(159 179 198 / 0.75); /* portrait dusty blue, dark label ≥ 5:1 */
+}
+
+.v2-cursor[data-variant="sage"][data-state="view"] .v2-cursor__disc {
+  background-color: rgb(159 168 152 / 0.8); /* sage, dark label ≥ 5:1 */
+}
+
+.v2-cursor[data-variant="stone"][data-state="view"] .v2-cursor__disc {
+  background-color: rgb(166 163 158 / 0.8); /* reading-text grey, dark label ≥ 4.9:1 */
+}
+
+.v2-cursor:is([data-variant="dark"], [data-variant="smoke"]) .v2-cursor__label {
   color: var(--v2-fg);
 }
 

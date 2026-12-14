@@ -36,10 +36,10 @@ export default function SiteCursor() {
     el.innerHTML = '<span class="v2-cursor__disc"></span><span class="v2-cursor__label">View project</span>';
     const canPopover = typeof el.showPopover === "function";
     if (canPopover) el.popover = "manual";
-    // Preview only: ?cursor=dark tries a dark glass "View project" circle (kept for the visit).
+    // Preview only: ?cursor=<name> tries another tint for the "View project" glass (kept for the visit).
     const variant = new URLSearchParams(window.location.search).get("cursor");
     if (variant) sessionStorage.setItem("v2-cursor", variant);
-    if (sessionStorage.getItem("v2-cursor") === "dark") el.classList.add("is-dark");
+    el.dataset.variant = sessionStorage.getItem("v2-cursor") ?? "glass";
     document.body.appendChild(el);
 
     const target = { x: -100, y: -100 };
