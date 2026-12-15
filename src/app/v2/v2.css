@@ -346,25 +346,33 @@ html:not([data-theme="dark"]) .v2-only-dark {
   }
 }
 
-/* First-visit intro (see HeroIntro.tsx). Everything but the hero line waits, the line forms
+/* First-visit intro (see HeroIntro.tsx). The name stays; everything else but the hero line waits, the line forms
    in the centre (transform set in JS), then the rest fades in as the line settles. */
 .v2-intro body {
   overflow: hidden;
 }
 
-.v2-intro .v2-site-header,
+.v2-intro .v2-header__nav,
+.v2-intro .v2-menu-button,
 .v2-intro .v2-curtain > :not(.v2-hero),
 .v2-intro .v2-footer {
   opacity: 0;
   visibility: hidden;
 }
 
-.v2-intro--settle .v2-site-header,
+.v2-intro--settle .v2-header__nav,
+.v2-intro--settle .v2-menu-button,
 .v2-intro--settle .v2-curtain > :not(.v2-hero),
 .v2-intro--settle .v2-footer {
   opacity: 1;
   visibility: visible;
-  transition: opacity 700ms ease 250ms;
+  transition: opacity 800ms ease 300ms;
+}
+
+/* In the intro the words form a little more slowly (Thomas, 2026-12-15: "a bit quick"). */
+.v2-intro .v2-hero__word {
+  animation-duration: 1000ms;
+  animation-delay: calc(150ms + var(--i) * 70ms);
 }
 
 /* Words wait for the line to be centred before they form. */

@@ -5,7 +5,7 @@ import { useLayoutEffect } from "react";
 /*
  * First-visit intro (Thomas, 2026-12-15, after billysweeney.com).
  * The hero line forms word by word in the middle of an empty screen, then glides into its
- * place while the header and work fade in. About 2.6s, once per browser session, only on the
+ * place while the menu and work fade in. Your name stays in its corner throughout. About 4s, once per browser session, only on the
  * homepage. Any scroll, click, touch or key press skips to the end. With reduced motion there
  * is no intro. The text is in the page from the start, so screen readers and search read it as usual.
  *
@@ -14,10 +14,11 @@ import { useLayoutEffect } from "react";
  */
 
 const SEEN_KEY = "v2-intro-seen";
-const FORM_MS = 1750; // words finish forming (CSS: 150ms + 17 x 45ms stagger + 900ms)
-const SETTLE_MS = 900; // glide into place
+const FORM_MS = 2350; // words finish forming (intro CSS: 150ms + 17 x 70ms stagger + 1000ms)
+const HOLD_MS = 600; // the whole line, alone, long enough to read
+const SETTLE_MS = 1100; // glide into place
 
-export const INTRO_SCRIPT = `try{var p=location.pathname;if((p==="/"||p==="/v2")&&!sessionStorage.getItem("${SEEN_KEY}")&&matchMedia("(prefers-reduced-motion: no-preference)").matches){var d=document.documentElement;d.classList.add("v2-intro");setTimeout(function(){d.classList.remove("v2-intro","v2-intro--run","v2-intro--settle")},5000)}}catch(e){}`;
+export const INTRO_SCRIPT = `try{var p=location.pathname;if((p==="/"||p==="/v2")&&!sessionStorage.getItem("${SEEN_KEY}")&&matchMedia("(prefers-reduced-motion: no-preference)").matches){var d=document.documentElement;d.classList.add("v2-intro");setTimeout(function(){d.classList.remove("v2-intro","v2-intro--run","v2-intro--settle")},7000)}}catch(e){}`;
 
 export default function HeroIntro() {
   useLayoutEffect(() => {
@@ -72,7 +73,7 @@ export default function HeroIntro() {
     const removeListeners = () => events.forEach((e) => window.removeEventListener(e, skip));
     events.forEach((e) => window.addEventListener(e, skip, { passive: true }));
 
-    timers.push(window.setTimeout(settle, FORM_MS));
+    timers.push(window.setTimeout(settle, FORM_MS + HOLD_MS));
     return finish;
   }, []);
 
