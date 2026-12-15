@@ -494,8 +494,10 @@ html:not([data-theme="dark"]) .v2-only-dark {
   animation-delay: calc(150ms + var(--i) * 55ms);
 }
 
-/* Greeting (Thomas, 2026-12-15: bolder, after two references he recorded). Accent = the dusty
-   blue of his portrait background. Two versions, chosen by data-intro on <html>. */
+/* Greeting, "Field" (Thomas, 2026-12-15, after a reference he recorded): the two lines rise
+   from behind a mask at the site's Display size and weight, with the portrait set into the first
+   line, then the screen splits open. Accent = the dusty blue of his portrait background.
+   Two colourways, chosen by data-intro on <html>: blue field with dark text, or black with blue text. */
 .v2-greet {
   display: none;
 }
@@ -508,29 +510,15 @@ html:not([data-theme="dark"]) .v2-only-dark {
   pointer-events: none;
   --greet-blue: #9fb3c6;
   --greet-ink: #121211;
+  --greet-bg: var(--greet-blue);
+  --greet-fg: var(--greet-ink);
   --greet-ease: cubic-bezier(0.16, 1, 0.3, 1);
   --greet-swing: cubic-bezier(0.76, 0, 0.24, 1);
 }
 
-.v2-greet__field,
-.v2-greet__outline {
-  display: none;
-}
-
-.v2-greet__line,
-.v2-greet__name {
-  font-weight: 750;
-  letter-spacing: -0.045em;
-  line-height: 0.92;
-  white-space: nowrap;
-}
-
-/* ── Field: blue field, lines rise from a mask, then the field splits open ── */
-[data-intro="field"] .v2-greet__field {
-  position: absolute;
-  inset: 0;
-  display: block;
-  --greet-size: min(21vw, 30vh);
+[data-intro="black"] .v2-greet {
+  --greet-bg: var(--v2-bg);
+  --greet-fg: var(--greet-blue);
 }
 
 .v2-greet__half {
@@ -539,8 +527,8 @@ html:not([data-theme="dark"]) .v2-only-dark {
   right: 0;
   display: flex;
   padding: 0 var(--v2-margin);
-  background-color: var(--greet-blue);
-  color: var(--greet-ink);
+  background-color: var(--greet-bg);
+  color: var(--greet-fg);
   transition: transform 750ms var(--greet-swing);
 }
 
@@ -559,14 +547,18 @@ html:not([data-theme="dark"]) .v2-only-dark {
 .v2-greet__mask {
   display: block;
   overflow: hidden;
-  padding-bottom: 0.06em;
-  font-size: var(--greet-size);
+  padding-bottom: 0.08em;
+  font-size: var(--ts-display);
+  font-weight: var(--v2-w-display);
+  line-height: var(--ts-display-lh);
+  letter-spacing: var(--ts-display-ls);
+  white-space: nowrap;
 }
 
 .v2-greet__line {
   display: flex;
-  align-items: flex-end;
-  gap: 0.12em;
+  align-items: center;
+  gap: 0.22em;
   animation: v2-greet-rise 1000ms var(--greet-ease) 150ms both;
 }
 
@@ -574,140 +566,50 @@ html:not([data-theme="dark"]) .v2-only-dark {
   animation-delay: 270ms;
 }
 
-/* Portrait set into the first line, cap height, rounded like a tile. */
+/* Portrait set into the first line, a rounded tile about cap height plus. */
 .v2-greet__tile {
   display: block;
-  width: 0.86em;
-  height: 0.86em;
-  margin-bottom: 0.02em;
-  border-radius: 0.14em;
+  width: 0.9em;
+  height: 0.9em;
+  border-radius: 0.16em;
   object-fit: cover;
-  background-color: var(--greet-ink);
   animation: v2-greet-tile 900ms var(--greet-ease) 650ms both;
 }
 
-[data-intro="field"].v2-intro--out .v2-greet__half--top {
+.v2-greet__tile--cut {
+  background-color: var(--greet-ink);
+}
+
+.v2-greet__tile--blue,
+[data-intro="black"] .v2-greet__tile--cut {
+  display: none;
+}
+
+[data-intro="black"] .v2-greet__tile--blue {
+  display: block;
+}
+
+.v2-intro--out .v2-greet__half--top {
   transform: translateY(-101%);
 }
 
-[data-intro="field"].v2-intro--out .v2-greet__half--bottom {
+.v2-intro--out .v2-greet__half--bottom {
   transform: translateY(101%);
 }
 
 @keyframes v2-greet-rise {
   from {
-    transform: translateY(105%);
+    transform: translateY(110%);
   }
 }
 
 @keyframes v2-greet-tile {
   from {
-    clip-path: inset(100% 0 0 0 round 0.14em);
+    clip-path: inset(100% 0 0 0 round 0.16em);
     transform: scale(1.15);
   }
   to {
-    clip-path: inset(0 0 0 0 round 0.14em);
-  }
-}
-
-/* ── Outline: drawn in blue outline, filled left to right, portrait rises in front,
-      then a circle opens through it onto the site ── */
-@property --greet-hole {
-  syntax: "<length-percentage>";
-  inherits: false;
-  initial-value: 0%;
-}
-
-[data-intro="outline"] .v2-greet__outline {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  padding: 0 var(--v2-margin);
-  overflow: hidden;
-  background-color: var(--v2-bg);
-  --greet-size: min(21vw, 24vh);
-  -webkit-mask-image: radial-gradient(circle at 70% 70%, transparent var(--greet-hole), #000 calc(var(--greet-hole) + 1px));
-  mask-image: radial-gradient(circle at 70% 70%, transparent var(--greet-hole), #000 calc(var(--greet-hole) + 1px));
-}
-
-.v2-greet__name {
-  position: relative;
-  z-index: 1;
-  margin: 0;
-  font-size: var(--greet-size);
-}
-
-.v2-greet__stroke,
-.v2-greet__fill {
-  display: block;
-}
-
-.v2-greet__stroke {
-  color: transparent;
-  -webkit-text-stroke: max(1.5px, 0.012em) var(--greet-blue);
-  animation: v2-greet-draw 700ms ease 100ms both;
-}
-
-.v2-greet__fill {
-  position: absolute;
-  inset: 0;
-  color: var(--greet-blue);
-  animation: v2-greet-wipe 1100ms var(--greet-swing) 750ms both;
-}
-
-.v2-greet__portrait {
-  position: absolute;
-  z-index: 2;
-  right: max(0px, 8vw - 40px);
-  bottom: 0;
-  width: auto;
-  height: min(78vh, 130vw);
-  -webkit-mask-image: linear-gradient(to top, transparent, #000 28%);
-  mask-image: linear-gradient(to top, transparent, #000 28%);
-  animation: v2-greet-portrait 1200ms var(--greet-ease) 1250ms both;
-}
-
-[data-intro="outline"].v2-intro--out .v2-greet__outline {
-  --greet-hole: 150%;
-  transition: --greet-hole 1000ms var(--greet-swing);
-}
-
-/* Phones: name in the upper part, a smaller portrait below it, so they overlap only a little. */
-@media (max-width: 767px) {
-  [data-intro="outline"] .v2-greet__outline {
-    align-items: flex-start;
-    padding-top: 24vh;
-  }
-
-  .v2-greet__portrait {
-    right: 50%;
-    height: min(58vh, 120vw);
-    transform-origin: bottom;
-    translate: 50% 0;
-  }
-}
-
-@keyframes v2-greet-draw {
-  from {
-    opacity: 0;
-    transform: scale(0.98);
-  }
-}
-
-@keyframes v2-greet-wipe {
-  from {
-    clip-path: inset(0 100% 0 0);
-  }
-  to {
-    clip-path: inset(0 0 0 0);
-  }
-}
-
-@keyframes v2-greet-portrait {
-  from {
-    opacity: 0;
-    transform: translateY(18%);
+    clip-path: inset(0 0 0 0 round 0.16em);
   }
 }
 
