@@ -35,8 +35,7 @@ export default function Header({ home = "" }: Props) {
     window.setTimeout(() => {
       menu.close();
       menu.classList.remove("is-closing");
-      closing.current = false;
-    }, 280);
+    }, 320);
   };
 
   // When the menu closes, the menu button's lines uncross from the X (Thomas, 2026-12-15).
@@ -44,7 +43,12 @@ export default function Header({ home = "" }: Props) {
   useEffect(() => {
     const menu = menuRef.current;
     if (!menu) return;
-    const onClose = () => setUncrossing(true);
+    // After an animated close the X has already uncrossed inside the menu.
+    // The close event fires after close(), so the flag is reset here.
+    const onClose = () => {
+      if (!closing.current) setUncrossing(true);
+      closing.current = false;
+    };
     const onCancel = (event: Event) => {
       event.preventDefault();
       closeMenuAnimated();
