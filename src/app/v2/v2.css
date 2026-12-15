@@ -467,8 +467,8 @@ html:not([data-theme="dark"]) .v2-only-dark {
   }
 }
 
-/* First-visit intro (see HeroIntro.tsx). Only the greeting and hero line show at first (Thomas: no name in the corner, more of an experience); the line forms
-   in the centre (transform set in JS), then the rest fades in as the line settles. */
+/* First-visit intro (see HeroIntro.tsx). Only the greeting and hero line show at first (Thomas: no name in the corner, more of an experience); the line rises
+   in its final place, then the rest fades in as it finishes. */
 .v2-intro body {
   overflow: hidden;
 }
@@ -503,8 +503,12 @@ html:not([data-theme="dark"]) .v2-only-dark {
   position: fixed;
   inset: 0;
   z-index: 2;
-  display: grid;
-  place-items: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  text-align: center;
   padding: 0 var(--v2-margin);
   pointer-events: none;
   transition:
@@ -520,6 +524,24 @@ html:not([data-theme="dark"]) .v2-only-dark {
   letter-spacing: var(--ts-display-ls);
 }
 
+/* Portrait with the greeting (Thomas, 2026-12-15): modest circle, same photo as About. */
+.v2-intro-greeting__photo {
+  display: block;
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  object-fit: cover;
+  background-color: #9fb3c6;
+  animation: v2-hero-word 1000ms cubic-bezier(0.22, 1, 0.36, 1) 50ms both;
+}
+
+@media (min-width: 1024px) {
+  .v2-intro-greeting__photo {
+    width: 144px;
+    height: 144px;
+  }
+}
+
 .v2-intro-greeting__word {
   display: inline-block;
   animation: v2-hero-word 1000ms cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -531,7 +553,7 @@ html:not([data-theme="dark"]) .v2-only-dark {
   filter: blur(8px);
 }
 
-/* Words wait for the line to be centred before they form. */
+/* Words wait for the greeting to clear before they rise. */
 .v2-intro:not(.v2-intro--run) .v2-hero__word {
   animation-play-state: paused;
 }
