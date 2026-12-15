@@ -2894,3 +2894,15 @@ html:has(.v2-panel[open]) {
     padding-bottom: 320px;
   }
 }
+
+/* Jumping to About (header link) leaves room above "About me", like Work does on desktop,
+   where the work list starts 80px below the top (Thomas, 2026-12-16). */
+.v2 #about {
+  scroll-margin-top: 48px;
+}
+
+@media (min-width: 1024px) {
+  .v2 #about {
+    scroll-margin-top: 80px;
+  }
+}
