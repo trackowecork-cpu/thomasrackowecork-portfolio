@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
-import { CloseIcon } from "./icons";
 
 const LINKS = [
   { label: "Work", href: "#work" },
@@ -20,6 +19,16 @@ export default function Header({ home = "" }: Props) {
 
   const openMenu = () => menuRef.current?.showModal();
   const closeMenu = () => menuRef.current?.close();
+
+  // When the menu closes, the menu button's lines uncross from the X (Thomas, 2026-12-15).
+  const [uncrossing, setUncrossing] = useState(false);
+  useEffect(() => {
+    const menu = menuRef.current;
+    if (!menu) return;
+    const onClose = () => setUncrossing(true);
+    menu.addEventListener("close", onClose);
+    return () => menu.removeEventListener("close", onClose);
+  }, []);
 
   // Hide the header while scrolling down, bring it back as soon as the visitor scrolls up
   // (Thomas, 2026-11-16). Always shown near the top of the page.
@@ -72,8 +81,9 @@ export default function Header({ home = "" }: Props) {
 
       <button
         type="button"
-        className="v2-menu-button"
+        className={`v2-menu-button${uncrossing ? " is-uncrossing" : ""}`}
         onClick={openMenu}
+        onAnimationEnd={() => setUncrossing(false)}
         aria-label="Open menu"
         aria-haspopup="dialog"
         aria-controls={menuId}
@@ -88,7 +98,8 @@ export default function Header({ home = "" }: Props) {
             Thomas Rackowe Cork
           </a>
           <button type="button" className="v2-menu__close" onClick={closeMenu} aria-label="Close menu">
-            <CloseIcon />
+            <span aria-hidden="true" />
+            <span aria-hidden="true" />
           </button>
         </div>
 

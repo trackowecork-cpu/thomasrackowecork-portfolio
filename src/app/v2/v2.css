@@ -172,14 +172,19 @@ html:not([data-theme="dark"]) .v2-only-dark {
   cursor: pointer;
 }
 
-/* Two lines, right-aligned, 22px and 14px wide. */
-.v2-menu-button {
+/* Two lines of equal length (22px), right-aligned (Thomas, 2026-12-15).
+   The close button in the menu uses the same two lines, which cross into an X when the
+   menu opens; when it closes, the menu button's lines uncross back. */
+.v2-menu-button,
+.v2-menu__close {
   flex-direction: column;
   align-items: flex-end;
+  justify-content: center;
   gap: 6px;
 }
 
-.v2-menu-button span {
+.v2-menu-button span,
+.v2-menu__close span {
   display: block;
   width: 22px;
   height: 2px;
@@ -187,12 +192,55 @@ html:not([data-theme="dark"]) .v2-only-dark {
   background-color: currentColor;
 }
 
-.v2-menu-button span + span {
-  width: 14px;
+/* Crossed state: each line moves 4px to the centre, then turns 45 degrees. */
+.v2-menu__close span:first-child {
+  transform: translateY(4px) rotate(45deg);
 }
 
-.v2-menu__close {
-  justify-content: flex-end;
+.v2-menu__close span:last-child {
+  transform: translateY(-4px) rotate(-45deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .v2-menu[open] .v2-menu__close span:first-child {
+    animation: v2-lines-cross-a 520ms cubic-bezier(0.65, 0, 0.35, 1) both;
+  }
+
+  .v2-menu[open] .v2-menu__close span:last-child {
+    animation: v2-lines-cross-b 520ms cubic-bezier(0.65, 0, 0.35, 1) both;
+  }
+
+  .v2-menu-button.is-uncrossing span:first-child {
+    animation: v2-lines-cross-a 520ms cubic-bezier(0.65, 0, 0.35, 1) reverse both;
+  }
+
+  .v2-menu-button.is-uncrossing span:last-child {
+    animation: v2-lines-cross-b 520ms cubic-bezier(0.65, 0, 0.35, 1) reverse both;
+  }
+}
+
+@keyframes v2-lines-cross-a {
+  0% {
+    transform: translateY(0) rotate(0);
+  }
+  40% {
+    transform: translateY(4px) rotate(0);
+  }
+  100% {
+    transform: translateY(4px) rotate(45deg);
+  }
+}
+
+@keyframes v2-lines-cross-b {
+  0% {
+    transform: translateY(0) rotate(0);
+  }
+  40% {
+    transform: translateY(-4px) rotate(0);
+  }
+  100% {
+    transform: translateY(-4px) rotate(-45deg);
+  }
 }
 
 /* ── Mobile menu ── */
