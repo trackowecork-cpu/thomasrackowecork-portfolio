@@ -2781,3 +2781,201 @@ html:has(.v2-panel[open]) {
     margin-top: 0;
   }
 }
+
+/* ── About page (2026-12-15) ──
+   Opening: "About me" label and the bio's first sentence at Display size, portrait beside it
+   (desktop) or above it (tablet, phone). Then the bio, Experience and Details. */
+.v2-aboutpage {
+  display: flex;
+  flex-direction: column;
+  gap: 64px;
+  padding: 120px var(--v2-margin) 48px;
+}
+
+.v2-aboutpage__intro {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.v2-aboutpage__heading {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.v2 .v2-aboutpage__opener {
+  margin: 0;
+  max-width: 12em;
+  font-size: var(--ts-display);
+  font-weight: var(--v2-w-display);
+  line-height: var(--ts-display-lh);
+  letter-spacing: var(--ts-display-ls);
+  text-wrap: balance;
+}
+
+.v2-aboutpage__bio {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 720px;
+}
+
+.v2 .v2-aboutpage__bio p {
+  margin: 0;
+  color: #a6a39e;
+  font-size: var(--ts-body);
+  font-weight: 360;
+  line-height: var(--ts-body-lh);
+}
+
+/* First paragraph: the white lead, like a case study's intro. */
+.v2 .v2-aboutpage__bio .v2-aboutpage__lead,
+.v2 .v2-about p.v2-about__teaser {
+  color: inherit;
+  font-size: var(--ts-lead);
+  line-height: var(--ts-lead-lh);
+  letter-spacing: -0.005em;
+}
+
+.v2-aboutpage__section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 960px;
+}
+
+/* Rows: company or label in white, the rest in grey, on the body size. Hairlines are out
+   (Thomas, 2026-12-13), so rows are set apart by space alone. */
+.v2-aboutpage__rows {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.v2-aboutpage__rows > li,
+.v2-aboutpage__rows > div {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  column-gap: 24px;
+  font-size: var(--ts-body);
+  line-height: var(--ts-body-lh);
+}
+
+.v2-aboutpage__primary {
+  font-weight: 360;
+}
+
+.v2 .v2-aboutpage__secondary {
+  margin: 0;
+  color: #a6a39e;
+  font-weight: 360;
+}
+
+.v2-aboutpage__rows > li .v2-aboutpage__secondary:not(.v2-aboutpage__years),
+.v2-aboutpage__rows > div > dd {
+  grid-column: 1 / -1;
+  grid-row: 2;
+}
+
+.v2-aboutpage__years {
+  grid-column: 2;
+  grid-row: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Homepage teaser: room to read, then the link. */
+.v2-about__more {
+  gap: 6px;
+  align-self: flex-start;
+  margin-top: 4px;
+}
+
+@media (min-width: 768px) {
+  .v2-aboutpage {
+    gap: 80px;
+    padding-top: 160px;
+  }
+
+  .v2-aboutpage__photo {
+    width: 240px;
+    height: 240px;
+  }
+
+  /* Rows across: company | role | years. */
+  .v2-aboutpage__rows > li {
+    grid-template-columns: 4fr 6fr 2fr;
+  }
+
+  /* Same columns as Experience, so the values line up with the roles. */
+  .v2-aboutpage__rows > div {
+    grid-template-columns: 4fr 6fr 2fr;
+  }
+
+  .v2-aboutpage__rows > li .v2-aboutpage__secondary:not(.v2-aboutpage__years) {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .v2-aboutpage__rows > div > dd {
+    grid-column: 2 / -1;
+    grid-row: 1;
+  }
+
+  .v2-aboutpage__years {
+    grid-column: 3;
+    justify-self: end;
+  }
+}
+
+@media (min-width: 1024px) {
+  .v2-aboutpage {
+    gap: 120px;
+    padding-top: 200px;
+    padding-bottom: 160px;
+  }
+
+  /* Same 8/4 split as the homepage About: line left, portrait right. */
+  .v2-aboutpage__intro {
+    display: grid;
+    grid-template-columns: 8fr 4fr;
+    align-items: end;
+    gap: clamp(48px, 5vw, 96px);
+  }
+
+  .v2-aboutpage__photo {
+    order: 0;
+    justify-self: end;
+    width: 100%;
+    max-width: 380px;
+    height: auto;
+    aspect-ratio: 1;
+  }
+
+  .v2-aboutpage__heading {
+    gap: 24px;
+  }
+
+  /* Bio sits in the text column of the grid above. */
+  .v2-aboutpage__bio {
+    gap: 24px;
+    margin-top: -40px;
+  }
+
+  .v2-aboutpage__section {
+    gap: 24px;
+    max-width: none;
+  }
+
+  .v2-aboutpage__rows {
+    gap: 20px;
+  }
+
+  /* Teaser photo a little smaller than the full page's. */
+  .v2-about__body--teaser .v2-about__photo {
+    max-width: 300px;
+  }
+}

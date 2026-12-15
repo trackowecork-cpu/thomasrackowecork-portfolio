@@ -2,18 +2,26 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 
-const LINKS = [
-  { label: "Work", href: "#work" },
-  { label: "About", href: "#about" },
-  { label: "Contact", href: "#contact" },
-] as const;
+// About has its own page (2026-12-15); Work goes to the homepage's list, Contact to the
+// "Let's talk" footer that ends every page.
+type Page = "home" | "about";
+
+function navLinks(page: Page) {
+  return [
+    { label: "Work", href: page === "home" ? "#work" : "/#work", current: false },
+    { label: "About", href: "/about", current: page === "about" },
+    { label: "Contact", href: "#contact", current: false },
+  ];
+}
 
 type Props = {
-  /** Path of the homepage when the header sits on another page (e.g. a case study), so links go back to its sections. */
-  home?: string;
+  /** The page the header sits on, so its links point to the right place. */
+  page?: Page;
 };
 
-export default function Header({ home = "" }: Props) {
+export default function Header({ page = "home" }: Props) {
+  const LINKS = navLinks(page);
+  const home = page === "home" ? "#top" : "/";
   const menuRef = useRef<HTMLDialogElement>(null);
   const menuId = useId();
 
@@ -96,7 +104,7 @@ export default function Header({ home = "" }: Props) {
 
   return (
     <header className={`v2-header v2-site-header${hidden ? " is-hidden" : ""}`}>
-      <a href={home || "#top"} className="v2-header__name">
+      <a href={home} className="v2-header__name">
         Thomas Rackowe Cork
       </a>
 
@@ -104,7 +112,9 @@ export default function Header({ home = "" }: Props) {
         <ul>
           {LINKS.map((link) => (
             <li key={link.href}>
-              <a href={home + link.href}>{link.label}</a>
+              <a href={link.href} aria-current={link.current ? "page" : undefined}>
+                {link.label}
+              </a>
             </li>
           ))}
         </ul>
@@ -125,7 +135,7 @@ export default function Header({ home = "" }: Props) {
 
       <dialog ref={menuRef} id={menuId} className="v2-menu" aria-label="Menu">
         <div className="v2-header">
-          <a href={home || "#top"} className="v2-header__name" onClick={closeMenu}>
+          <a href={home} className="v2-header__name" onClick={closeMenu}>
             Thomas Rackowe Cork
           </a>
           <button type="button" className="v2-menu__close" onClick={closeMenuAnimated} aria-label="Close menu">
@@ -138,7 +148,7 @@ export default function Header({ home = "" }: Props) {
           <ul>
             {LINKS.map((link) => (
               <li key={link.href}>
-                <a href={home + link.href} onClick={closeMenu}>
+                <a href={link.href} aria-current={link.current ? "page" : undefined} onClick={closeMenu}>
                   {link.label}
                 </a>
               </li>

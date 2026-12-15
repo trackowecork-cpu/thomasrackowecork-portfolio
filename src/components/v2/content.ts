@@ -237,3 +237,24 @@ export const BIO = [
   "I do my best work in multidisciplinary teams, where different perspectives challenge assumptions, lead to better decisions, and ultimately deliver greater impact.",
 ];
 
+
+// About page (2026-12-15). The opening sentence of the bio is the page's large line.
+export const ABOUT_OPENER = "I took the scenic route into design.";
+
+// Homepage teaser: the bio's first paragraph, in Thomas's words.
+export const ABOUT_TEASER = BIO[0];
+
+// From Thomas's CV (dates as on the CV, 2026-11-21). DRAFT: Movify role to confirm.
+export const EXPERIENCE = [
+  { company: "Proximus", role: "Lead designer", years: "2023 – Present" },
+  { company: "Movify", role: "Product designer", years: "2021 – 2023" },
+  { company: "Arteïa", role: "UX/UI designer", years: "2021" },
+  { company: "Mendes Wood DM", role: "Researcher, advisor and artist liaison", years: "2018 – 2021" },
+  { company: "Independent", role: "Art advisor and researcher", years: "2017 – 2018" },
+];
+
+// DRAFT (2026-12-15): languages as on LinkedIn, location to confirm with Thomas before launch.
+export const ABOUT_DETAILS = [
+  { label: "Based in", value: "Brussels, Belgium" },
+  { label: "Languages", value: "English (native), French and Swedish (fluent), Dutch (intermediate)" },
+];
