@@ -2875,23 +2875,25 @@ html:has(.v2-panel[open]) {
 }
 
 /* About as its own section (Thomas, 2026-12-16): more room above it (after the last project)
-   and below it (before the footer). Space above = the work list's bottom padding + this. */
+   and below it. Space above = the work list's bottom padding + this. Below, the footer adds its
+   own top padding, so the bio ends about the same distance from "Let's talk" as from the last
+   project, and the footer still shows up (320 felt too far, Thomas 2026-12-16). */
 .v2 .v2-info {
   padding-top: 80px; /* 128 above */
-  padding-bottom: 128px;
+  padding-bottom: 48px; /* + the footer's own 96 = 144 to "Let's talk" */
 }
 
 @media (min-width: 768px) {
   .v2 .v2-info {
     padding-top: 96px; /* 160 above */
-    padding-bottom: 160px;
+    padding-bottom: 64px; /* + the footer's own 120 = 184 to "Let's talk" */
   }
 }
 
 @media (min-width: 1024px) {
   .v2 .v2-info {
     padding-top: 120px; /* 320 above */
-    padding-bottom: 320px;
+    padding-bottom: 240px; /* + the footer's own 80 = 320 to "Let's talk", same as above */
   }
 }
 
