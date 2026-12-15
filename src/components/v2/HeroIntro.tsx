@@ -98,7 +98,7 @@ export default function HeroIntro() {
             <span className="v2-greet__word">Hi, I’m</span>
             <span className="v2-greet__tile">
                 {/* eslint-disable @next/next/no-img-element */}
-                <img className="v2-greet__img" src="/v2/intro/thomas-tile.webp" alt="" />
+                <img className="v2-greet__img" src="/v2/intro/thomas-tile-2.webp" alt="" />
                 {/* eslint-enable @next/next/no-img-element */}
             </span>
             <span className="v2-greet__word">Thomas.</span>
