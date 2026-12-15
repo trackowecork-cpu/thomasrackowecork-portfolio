@@ -23,9 +23,11 @@ import { useLayoutEffect } from "react";
 
 const SEEN_KEY = "v2-intro-seen";
 
-// Colours to try behind the portrait cut-out, by ?tile= name. Default ink = the site's near-black
-// (Thomas 2026-12-15: paper washed him out, terracotta not in keeping with the site).
+// Colours to try behind the portrait cut-out, by ?tile= name. Default blue = a shade deeper than
+// the field, tone on tone (Thomas 2026-12-15: paper washed him out, terracotta not in keeping,
+// near-black too harsh).
 const TILES: Record<string, string> = {
+  blue: "#8da3b8",
   ink: "#121211",
   terracotta: "#c8775a",
   caramel: "#d29a62",
@@ -44,7 +46,7 @@ const LINE_MS = 3150; // the hero line starts rising in place
 const SETTLE_AT_MS = 1300; // after the line starts: header and work begin to fade in
 const FINISH_MS = 1200; // after settle: fade done, every word landed (150ms + 18 x 55ms + 1000ms)
 
-export const INTRO_SCRIPT = `try{var p=location.pathname,s=new URLSearchParams(location.search),q=s.get("intro"),v="field",c=${JSON.stringify(TILES)},t=c[s.get("tile")]||c.ink;if((p==="/"||p==="/v2")&&(q||!sessionStorage.getItem("${SEEN_KEY}"))&&matchMedia("(prefers-reduced-motion: no-preference)").matches){var d=document.documentElement;d.classList.add("v2-intro");d.setAttribute("data-intro",v);d.style.setProperty("--greet-tile",t);if(t==="transparent")d.setAttribute("data-tile","none");setTimeout(function(){d.classList.remove("v2-intro","v2-intro--run","v2-intro--settle","v2-intro--out")},9500)}}catch(e){}`;
+export const INTRO_SCRIPT = `try{var p=location.pathname,s=new URLSearchParams(location.search),q=s.get("intro"),v="field",c=${JSON.stringify(TILES)},t=c[s.get("tile")]||c.blue;if((p==="/"||p==="/v2")&&(q||!sessionStorage.getItem("${SEEN_KEY}"))&&matchMedia("(prefers-reduced-motion: no-preference)").matches){var d=document.documentElement;d.classList.add("v2-intro");d.setAttribute("data-intro",v);d.style.setProperty("--greet-tile",t);if(t==="transparent")d.setAttribute("data-tile","none");setTimeout(function(){d.classList.remove("v2-intro","v2-intro--run","v2-intro--settle","v2-intro--out")},9500)}}catch(e){}`;
 
 export default function HeroIntro() {
   useLayoutEffect(() => {
