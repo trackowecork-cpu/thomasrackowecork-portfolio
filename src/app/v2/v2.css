@@ -535,24 +535,29 @@ html:not([data-theme="dark"]) .v2-only-dark {
 /* The line sits centred in the screen, inside the top half, which leaves with it. */
 .v2-greet__half--top {
   top: 0;
-  height: calc(50% + var(--ts-display-lh) / 2 + 2px); /* slight overlap, no hairline */
+  height: calc(50% + var(--greet-size) * 0.6 + 2px); /* slight overlap, no hairline */
   align-items: flex-end;
   justify-content: center; /* centred, like the earlier greeting */
 }
 
 .v2-greet__half--bottom {
   bottom: 0;
-  height: calc(50% - var(--ts-display-lh) / 2);
+  height: calc(50% - var(--greet-size) * 0.6);
 }
 
-/* One line at the hero's Display size and weight (Thomas, 2026-12-15). */
+/* One line, hero weight, about twice the hero size (Thomas, 2026-12-15: a greeting at hero
+   size felt too small), shrinking on narrow screens so it always fits on one line. */
+.v2-greet {
+  --greet-size: min(calc(var(--ts-display) * 2), calc((100vw - 2 * var(--v2-margin)) / 7.4));
+}
+
 .v2-greet__mask {
   display: block;
   overflow: hidden;
   padding-bottom: 0.08em;
-  font-size: var(--ts-display);
+  font-size: var(--greet-size);
   font-weight: var(--v2-w-display);
-  line-height: var(--ts-display-lh);
+  line-height: 1.1;
   letter-spacing: var(--ts-display-ls);
   white-space: nowrap;
 }
