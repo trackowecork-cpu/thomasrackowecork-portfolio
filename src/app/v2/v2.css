@@ -2813,9 +2813,16 @@ html:has(.v2-panel[open]) {
    The same tone the homepage descriptions had (68% of the text colour), as a solid colour:
    7.4:1 on the page, 6.8:1 on the case study panel. */
 .v2 .v2-min__teaser,
-.v2 .v2-about p,
 .v2 .v2-panel__sections dd {
   color: #a6a39e;
+  font-weight: 360;
+  opacity: 1;
+}
+
+/* About text in full white (Thomas, 2026-12-15: important body text white; the grey is for the
+   short descriptions under the projects). 15.4:1 on the page. */
+.v2 .v2-about p {
+  color: var(--v2-fg);
   font-weight: 360;
   opacity: 1;
 }
