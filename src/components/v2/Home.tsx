@@ -37,8 +37,11 @@ export default function V2Home({ openSlug }: Props) {
       <div className="v2-curtain">
         <section className="v2-hero" aria-labelledby="v2-headline">
           <h1 id="v2-headline">
-            <span className="v2-hero__lead">Product and service designer,</span>{" "}
-            <span className="v2-hero__muted">connecting people, business, and technology.</span>
+            <span className="v2-hero__lead">I’m a product and service designer</span>{" "}
+            <span className="v2-hero__muted">
+              who brings systems thinking to complex problems and turns understanding into a direction
+              teams can act on.
+            </span>
           </h1>
         </section>
 
