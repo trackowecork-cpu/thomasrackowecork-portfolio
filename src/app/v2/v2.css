@@ -567,11 +567,6 @@ html:not([data-theme="dark"]) .v2-only-dark {
 
 /* Portrait tile set into the line. Background colour behind him by data-tile (Thomas,
    2026-12-15: black felt harsh, tone-on-tone blue not right): warm paper or peach. */
-.v2-greet__spacer {
-  display: block;
-  flex: none;
-}
-
 .v2-greet__tile {
   position: relative;
   display: block;
@@ -599,56 +594,32 @@ html:not([data-theme="dark"]) .v2-only-dark {
   display: block;
 }
 
-/* Flip: a few photos flick past (170ms each, once the tile is in), then it lands on the portrait. */
+/* Flipbook: JS sets data-frame on the tile; that photo shows over the portrait. */
 .v2-greet__flip {
   display: none;
 }
 
-[data-intro="flip"] .v2-greet__flip {
+.v2-greet__tile[data-frame="0"] .v2-greet__flip[data-i="0"] {
   display: block;
-  animation: v2-greet-hide 1ms linear forwards;
 }
 
-@keyframes v2-greet-hide {
-  to {
-    visibility: hidden;
-  }
+.v2-greet__tile[data-frame="1"] .v2-greet__flip[data-i="1"] {
+  display: block;
 }
 
-/* Grow: the words fade, the tile (moved to fixed in JS) fills the screen, then dissolves. */
-.v2-greet__word {
-  transition: opacity 300ms ease;
+.v2-greet__tile[data-frame="2"] .v2-greet__flip[data-i="2"] {
+  display: block;
 }
 
-[data-intro="grow"].v2-intro--out .v2-greet__word {
-  opacity: 0;
+.v2-greet__tile[data-frame="3"] .v2-greet__flip[data-i="3"] {
+  display: block;
 }
 
-[data-intro="grow"].v2-intro--out .v2-greet__tile {
-  animation: none;
-}
-
-[data-intro="grow"].v2-intro--out .v2-greet__mask {
-  overflow: visible;
-}
-
-[data-intro="grow"].v2-intro--out .v2-greet__half {
-  transition: background-color 400ms ease;
-}
-
-.v2-intro .v2-greet {
-  transition: opacity 700ms ease;
-}
-
-[data-intro="grow"].v2-intro--gone .v2-greet {
-  opacity: 0;
-}
-
-[data-intro="flip"].v2-intro--out .v2-greet__half--top {
+.v2-intro--out .v2-greet__half--top {
   transform: translateY(-101%);
 }
 
-[data-intro="flip"].v2-intro--out .v2-greet__half--bottom {
+.v2-intro--out .v2-greet__half--bottom {
   transform: translateY(101%);
 }
 
