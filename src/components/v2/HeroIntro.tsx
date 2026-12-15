@@ -10,8 +10,8 @@ import { useLayoutEffect } from "react";
  * reduced motion there is no intro. The page text is there from the start, so screen readers
  * and search read it as usual; the greeting itself is decorative.
  *
- * "Field" (Thomas's pick, 2026-12-15): the two lines rise from behind a mask, at the site's
- * Display size, with the portrait set into the first line; then the screen splits open, top
+ * "Field" (Thomas's pick, 2026-12-15): one line, "Hi, I’m [portrait] Thomas.", rises from
+ * behind a mask at the hero's size and weight (Thomas: single line like before); then the screen splits open, top
  * half up, bottom half down. Two colourways to compare (preview with ?intro=blue or
  * ?intro=black; either parameter replays the intro on every load):
  *  - blue (default): blue field, dark text, portrait cut out on a dark tile.
@@ -83,14 +83,11 @@ export default function HeroIntro() {
             <img className="v2-greet__tile v2-greet__tile--cut" src="/v2/thomas-cutout.webp" alt="" width={360} height={360} />
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img className="v2-greet__tile v2-greet__tile--blue" src="/v2/thomas-portrait-4.jpg" alt="" width={360} height={360} />
+            Thomas.
           </span>
         </span>
       </div>
-      <div className="v2-greet__half v2-greet__half--bottom">
-        <span className="v2-greet__mask">
-          <span className="v2-greet__line v2-greet__line--2">Thomas.</span>
-        </span>
-      </div>
+      <div className="v2-greet__half v2-greet__half--bottom" />
     </div>
   );
 }

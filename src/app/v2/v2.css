@@ -532,27 +532,27 @@ html:not([data-theme="dark"]) .v2-only-dark {
   transition: transform 750ms var(--greet-swing);
 }
 
+/* The line sits centred in the screen, inside the top half, which leaves with it. */
 .v2-greet__half--top {
   top: 0;
-  height: 50.5%; /* slight overlap, so no hairline between the halves */
+  height: calc(50% + var(--ts-display-lh) / 2 + 2px); /* slight overlap, no hairline */
   align-items: flex-end;
+  justify-content: center; /* centred, like the earlier greeting */
 }
 
 .v2-greet__half--bottom {
   bottom: 0;
-  height: 50%;
-  align-items: flex-start;
+  height: calc(50% - var(--ts-display-lh) / 2);
 }
 
-/* Intro-only size, double Display (Thomas, 2026-12-15: at hero size, two short words alone
-   on a full screen read too small). Same weight and tracking as Display. */
+/* One line at the hero's Display size and weight (Thomas, 2026-12-15). */
 .v2-greet__mask {
   display: block;
   overflow: hidden;
   padding-bottom: 0.08em;
-  font-size: calc(var(--ts-display) * 2);
+  font-size: var(--ts-display);
   font-weight: var(--v2-w-display);
-  line-height: 1.08;
+  line-height: var(--ts-display-lh);
   letter-spacing: var(--ts-display-ls);
   white-space: nowrap;
 }
@@ -562,10 +562,6 @@ html:not([data-theme="dark"]) .v2-only-dark {
   align-items: center;
   gap: 0.22em;
   animation: v2-greet-rise 1000ms var(--greet-ease) 150ms both;
-}
-
-.v2-greet__line--2 {
-  animation-delay: 270ms;
 }
 
 /* Portrait set into the first line, a rounded tile about cap height plus. */
