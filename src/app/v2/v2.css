@@ -544,13 +544,15 @@ html:not([data-theme="dark"]) .v2-only-dark {
   align-items: flex-start;
 }
 
+/* Intro-only size, double Display (Thomas, 2026-12-15: at hero size, two short words alone
+   on a full screen read too small). Same weight and tracking as Display. */
 .v2-greet__mask {
   display: block;
   overflow: hidden;
   padding-bottom: 0.08em;
-  font-size: var(--ts-display);
+  font-size: calc(var(--ts-display) * 2);
   font-weight: var(--v2-w-display);
-  line-height: var(--ts-display-lh);
+  line-height: 1.08;
   letter-spacing: var(--ts-display-ls);
   white-space: nowrap;
 }
