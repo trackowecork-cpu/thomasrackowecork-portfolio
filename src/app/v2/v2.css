@@ -494,10 +494,10 @@ html:not([data-theme="dark"]) .v2-only-dark {
   animation-delay: calc(150ms + var(--i) * 55ms);
 }
 
-/* Greeting, "Field" (Thomas, 2026-12-15, after a reference he recorded): the two lines rise
-   from behind a mask at the site's Display size and weight, with the portrait set into the first
-   line, then the screen splits open. Accent = the dusty blue of his portrait background.
-   Two colourways, chosen by data-intro on <html>: blue field with dark text, or black with blue text. */
+/* Greeting, "Field" (Thomas, 2026-12-15, after a reference he recorded): one line rises from
+   behind a mask at about twice the hero size (intro-only exception to the scale), with his
+   portrait set into it, then the screen splits open. Field = the dusty blue of his portrait
+   background, dark text. (A black field was REJECTED.) */
 .v2-greet {
   display: none;
 }
@@ -591,27 +591,6 @@ html:not([data-theme="dark"]) .v2-only-dark {
 }
 
 [data-tile="peach"] .v2-greet__img--peach {
-  display: block;
-}
-
-/* Flipbook: JS sets data-frame on the tile; that photo shows over the portrait. */
-.v2-greet__flip {
-  display: none;
-}
-
-.v2-greet__tile[data-frame="0"] .v2-greet__flip[data-i="0"] {
-  display: block;
-}
-
-.v2-greet__tile[data-frame="1"] .v2-greet__flip[data-i="1"] {
-  display: block;
-}
-
-.v2-greet__tile[data-frame="2"] .v2-greet__flip[data-i="2"] {
-  display: block;
-}
-
-.v2-greet__tile[data-frame="3"] .v2-greet__flip[data-i="3"] {
   display: block;
 }
 

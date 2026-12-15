@@ -11,10 +11,11 @@ import { useLayoutEffect } from "react";
  * The page text is there from the start, so screen readers and search read it as usual; the
  * greeting itself is decorative.
  *
- * Flipbook (Thomas, 2026-12-15): once the tile is in, it flicks through a few photos before
- * landing on the portrait; then the field splits open, top half up, bottom half down.
+ * Once the tile with his portrait is in and has held, the field splits open, top half up,
+ * bottom half down. (A flipbook of other photos and a tile that grew into the site were both
+ * REJECTED, Thomas 2026-12-15.)
  * Preview: any ?intro= parameter replays the intro on every load; &tile=peach swaps the
- * paper colour behind him in the tile. (A tile that grew into the site was REJECTED.)
+ * paper colour behind him in the tile.
  *
  * INTRO_SCRIPT runs before first paint and sets .v2-intro, data-intro and data-tile on <html>
  * when the intro should play. A safety timer removes the class if this component never loads.
@@ -22,22 +23,17 @@ import { useLayoutEffect } from "react";
 
 const SEEN_KEY = "v2-intro-seen";
 
-const FLIP_START_MS = 1500; // the tile has finished revealing
-const FLIP_STEP_MS = 280; // each photo, long enough to register
-const OUT_MS = 3400; // after the last photo has landed and held
-const LINE_MS = 3850; // the hero line starts rising in place
+const OUT_MS = 2700; // the tile has revealed (~1550ms) and the greeting has held
+const LINE_MS = 3150; // the hero line starts rising in place
 const SETTLE_AT_MS = 1300; // after the line starts: header and work begin to fade in
 const FINISH_MS = 1200; // after settle: fade done, every word landed (150ms + 18 x 55ms + 1000ms)
 
-const FLIP_FRAMES = ["/v2/intro/flip-1.jpg", "/v2/intro/flip-2.jpg", "/v2/intro/flip-3.jpg", "/v2/intro/flip-4.jpg"];
-
-export const INTRO_SCRIPT = `try{var p=location.pathname,s=new URLSearchParams(location.search),q=s.get("intro"),v="flip",t=s.get("tile")==="peach"?"peach":"paper";if((p==="/"||p==="/v2")&&(q||!sessionStorage.getItem("${SEEN_KEY}"))&&matchMedia("(prefers-reduced-motion: no-preference)").matches){var d=document.documentElement;d.classList.add("v2-intro");d.setAttribute("data-intro",v);d.setAttribute("data-tile",t);setTimeout(function(){d.classList.remove("v2-intro","v2-intro--run","v2-intro--settle","v2-intro--out")},9500)}}catch(e){}`;
+export const INTRO_SCRIPT = `try{var p=location.pathname,s=new URLSearchParams(location.search),q=s.get("intro"),v="field",t=s.get("tile")==="peach"?"peach":"paper";if((p==="/"||p==="/v2")&&(q||!sessionStorage.getItem("${SEEN_KEY}"))&&matchMedia("(prefers-reduced-motion: no-preference)").matches){var d=document.documentElement;d.classList.add("v2-intro");d.setAttribute("data-intro",v);d.setAttribute("data-tile",t);setTimeout(function(){d.classList.remove("v2-intro","v2-intro--run","v2-intro--settle","v2-intro--out")},9500)}}catch(e){}`;
 
 export default function HeroIntro() {
   useLayoutEffect(() => {
     const root = document.documentElement;
     if (!root.classList.contains("v2-intro")) return;
-    const tile = document.querySelector<HTMLElement>(".v2-greet__tile");
 
     try {
       sessionStorage.setItem(SEEN_KEY, "1");
@@ -55,19 +51,6 @@ export default function HeroIntro() {
       removeListeners();
       root.classList.remove("v2-intro", "v2-intro--run", "v2-intro--settle", "v2-intro--out");
     };
-
-    // Flipbook, run from here (not CSS) so it starts once the page is up and every photo has
-    // been asked for; data-frame on the tile picks which photo shows, then it lands on the portrait.
-    FLIP_FRAMES.forEach((src) => {
-      const img = new Image();
-      img.src = src;
-    });
-    FLIP_FRAMES.forEach((_, i) => {
-      timers.push(window.setTimeout(() => tile?.setAttribute("data-frame", String(i)), FLIP_START_MS + i * FLIP_STEP_MS));
-    });
-    timers.push(
-      window.setTimeout(() => tile?.removeAttribute("data-frame"), FLIP_START_MS + FLIP_FRAMES.length * FLIP_STEP_MS),
-    );
 
     // Skip: jump straight to the finished page (the skip class stays, so words never replay).
     const skip = () => {
@@ -100,9 +83,6 @@ export default function HeroIntro() {
                 {/* eslint-disable @next/next/no-img-element */}
                 <img className="v2-greet__img v2-greet__img--paper" src="/v2/intro/tile-paper.jpg" alt="" />
                 <img className="v2-greet__img v2-greet__img--peach" src="/v2/intro/tile-peach.jpg" alt="" />
-                {FLIP_FRAMES.map((src, i) => (
-                  <img key={src} className="v2-greet__img v2-greet__flip" data-i={i} src={src} alt="" />
-                ))}
                 {/* eslint-enable @next/next/no-img-element */}
             </span>
             <span className="v2-greet__word">Thomas.</span>
