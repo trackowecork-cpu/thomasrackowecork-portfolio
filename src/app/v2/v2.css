@@ -2879,21 +2879,21 @@ html:has(.v2-panel[open]) {
    own top padding, so the bio ends about the same distance from "Let's talk" as from the last
    project, and the footer still shows up (320 felt too far, Thomas 2026-12-16). */
 .v2 .v2-info {
-  padding-top: 80px; /* 128 above */
-  padding-bottom: 48px; /* + the footer's own 96 = 144 to "Let's talk" */
+  padding-top: 64px; /* 112 above */
+  padding-bottom: 32px; /* + the footer's own 96 = 128 to "Let's talk" */
 }
 
 @media (min-width: 768px) {
   .v2 .v2-info {
-    padding-top: 96px; /* 160 above */
-    padding-bottom: 64px; /* + the footer's own 120 = 184 to "Let's talk" */
+    padding-top: 80px; /* 144 above */
+    padding-bottom: 40px; /* + the footer's own 120 = 160 to "Let's talk" */
   }
 }
 
 @media (min-width: 1024px) {
   .v2 .v2-info {
-    padding-top: 120px; /* 320 above */
-    padding-bottom: 240px; /* + the footer's own 80 = 320 to "Let's talk", same as above */
+    padding-top: 40px; /* 240 above */
+    padding-bottom: 160px; /* + the footer's own 80 = 240 to "Let's talk", same as above */
   }
 }
 
