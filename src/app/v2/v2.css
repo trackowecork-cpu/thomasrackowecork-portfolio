@@ -236,7 +236,7 @@ html:not([data-theme="dark"]) .v2-only-dark {
 .v2-menu__links ul {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 0; /* same rhythm as the footer links */
   margin: 0;
   padding: 0;
   list-style: none;
@@ -245,7 +245,8 @@ html:not([data-theme="dark"]) .v2-only-dark {
 .v2-menu__links a {
   display: flex;
   align-items: center;
-  min-height: 56px;
+  min-height: 44px;
+  padding-block: 4px;
   font-size: 36px;
   line-height: 44px;
   letter-spacing: -0.015em;
