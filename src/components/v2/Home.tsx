@@ -1,10 +1,10 @@
 import { Fragment, type CSSProperties } from "react";
-import Image from "next/image";
+import AboutSection from "./AboutSection";
 import Header from "./Header";
 import HeroIntro, { INTRO_SCRIPT } from "./HeroIntro";
 import SiteFooter from "./SiteFooter";
 import ProjectItem, { type ProjectLink } from "./ProjectItem";
-import { BIO, PROJECTS, type Project } from "./content";
+import { PROJECTS, type Project } from "./content";
 
 // Hero (Thomas, 2026-12-15).
 const HERO =
@@ -84,30 +84,7 @@ export default function V2Home({ openSlug }: Props) {
         </section>
 
         <div className="v2-info">
-          <section id="about" className="v2-about" aria-labelledby="v2-about-label">
-            <h2 id="v2-about-label" className="v2-label">
-              About me
-            </h2>
-            <div className="v2-about__body">
-              <div className="v2-about__text">
-                {BIO.map((paragraph) => (
-                  <p key={paragraph}>{paragraph}</p>
-                ))}
-              </div>
-              {/* Portrait (Thomas, 2026-11-20): retouched photo, cut out and placed on dusty blue #9FB3C6.
-                  Text comes first in the DOM; on smaller screens CSS shows the photo above it. */}
-              <div className="v2-about__photo">
-                <Image
-                  src="/v2/thomas-portrait-4.jpg"
-                  alt="Portrait of Thomas Rackowe Cork"
-                  fill
-                  unoptimized
-                  loading="eager"
-                  sizes="(min-width: 1024px) 380px, (min-width: 768px) 240px, 160px"
-                />
-              </div>
-            </div>
-          </section>
+          <AboutSection />
         </div>
       </div>
 

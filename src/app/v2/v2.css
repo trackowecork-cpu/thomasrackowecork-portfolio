@@ -2873,3 +2873,187 @@ html:has(.v2-panel[open]) {
     margin-top: 0;
   }
 }
+
+/* ── About: trial treatments (Thomas, 2026-12-15: "completely static, no personality") ──
+   See AboutSection.tsx. ?about=b on the preview shows option B. */
+
+/* A, "Read along". The portrait becomes the intro's rounded tile instead of a circle. */
+.v2 .v2-about--a .v2-about__photo {
+  border-radius: 20px;
+  background: #9fb3c6;
+}
+
+@media (min-width: 1024px) {
+  .v2 .v2-about--a .v2-about__photo {
+    max-width: 400px;
+    border-radius: 28px;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* Each word turns from grey to white as its line passes the reading position (between about
+       three quarters and half way up the screen), so the text fills in line by line as you read.
+       The grey is the site's reading grey, 7.4:1: the text is never hard to read. */
+    .v2 .v2-about--a .v2-about__w {
+      animation: v2-about-read linear both;
+      animation-timeline: view();
+      animation-range: cover 22% cover 42%;
+    }
+
+    /* The tile is unveiled from below as it scrolls in (like the intro's tile), and the photo
+       drifts slowly inside it. */
+    .v2 .v2-about--a .v2-about__photo {
+      animation: v2-about-unveil linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 45%;
+    }
+
+    .v2 .v2-about--a .v2-about__photo img {
+      animation: v2-about-drift linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 100%;
+    }
+  }
+}
+
+@keyframes v2-about-read {
+  from {
+    color: #a6a39e;
+  }
+  to {
+    color: #ece8e1;
+  }
+}
+
+@keyframes v2-about-unveil {
+  from {
+    clip-path: inset(100% 0 0 0 round 28px);
+  }
+  to {
+    clip-path: inset(0 0 0 0 round 28px);
+  }
+}
+
+@keyframes v2-about-drift {
+  from {
+    transform: scale(1.08) translateY(3%);
+  }
+  to {
+    transform: scale(1.08) translateY(-3%);
+  }
+}
+
+/* B, "Blue field". About on the intro's dusty blue, his cut-out standing at the bottom of the
+   field (the photo's background is the same blue, so it disappears into it), dark text, 8.7:1.
+   Rounded like the project visuals, no border. */
+.v2 .v2-about--b .v2-about__body {
+  --field: #9eb3c6;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 32px 24px 0;
+  border-radius: 16px;
+  background: var(--field);
+  color: #121211;
+}
+
+.v2 .v2-about--b p {
+  color: #121211;
+  font-weight: 400;
+}
+
+.v2 .v2-about--b .v2-about__photo {
+  order: 1;
+  align-self: flex-start;
+  width: min(78%, 340px);
+  height: auto;
+  aspect-ratio: 1;
+  margin: 24px 0 0 -24px;
+  border-radius: 0;
+  background: none;
+  /* Sink him so his shoulders meet the field's bottom edge (the cut-out ends in straight edges
+     just below them). */
+  translate: 0 18%;
+  margin-top: calc(24px - 18%);
+}
+
+@media (min-width: 768px) {
+  .v2 .v2-about--b .v2-about__body {
+    padding: 48px 48px 0;
+    border-radius: 24px;
+  }
+
+  .v2 .v2-about--b .v2-about__photo {
+    width: 340px;
+    height: auto;
+    margin-left: -48px;
+  }
+}
+
+@media (min-width: 1024px) {
+  /* Portrait bottom-left (his shirt runs off the photo's left edge, so it meets the field's
+     edge), text right. */
+  .v2 .v2-about--b .v2-about__body {
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    align-items: stretch;
+    gap: clamp(32px, 4vw, 80px);
+    padding: 0 clamp(48px, 5vw, 96px) 0 0;
+  }
+
+  .v2 .v2-about--b .v2-about__photo {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: end;
+    justify-self: start;
+    /* The photo has a sliver of blue left of his shirt: pull it past the field's edge. */
+    width: calc(100% + 12px);
+    max-width: 560px;
+    margin: 0 0 0 -12px;
+  }
+
+  .v2 .v2-about--b .v2-about__text {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: center;
+    padding-block: clamp(56px, 6vw, 96px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* The first time the field is in view the paragraphs rise one after another, coming into focus
+     like the hero words. Before that they wait just below their place. */
+  .v2 .v2-about--b p {
+    opacity: 0;
+    transform: translateY(16px);
+    filter: blur(6px);
+    transition:
+      opacity 900ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 900ms cubic-bezier(0.22, 1, 0.36, 1),
+      filter 900ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: calc(100ms + var(--p) * 140ms);
+  }
+
+  .v2 .v2-about--b.is-seen p {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+
+  /* He rises gently into the field as it scrolls into view. */
+  @supports (animation-timeline: view()) {
+    .v2 .v2-about--b .v2-about__photo img {
+      animation: v2-about-stand linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 50%;
+    }
+  }
+}
+
+@keyframes v2-about-stand {
+  from {
+    transform: translateY(14%);
+  }
+}
