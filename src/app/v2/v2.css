@@ -2483,7 +2483,7 @@ html:has(.v2-panel[open]) {
   text-wrap: pretty;
 }
 
-/* Desktop hero (Thomas, 2026-12-15, option A): calmer than Display, 3 lines, more air. */
+/* Desktop hero (Thomas, 2026-12-15, option A): a step below Display (60px, Thomas asked for it a bit bigger than 52), more air. */
 @media (min-width: 1024px) {
   .v2 .v2-hero {
     height: auto;
@@ -2492,9 +2492,9 @@ html:has(.v2-panel[open]) {
   }
 
   .v2 .v2-hero h1 {
-    max-width: 21em;
-    font-size: 3.25rem;
-    line-height: 3.75rem;
+    max-width: 20em;
+    font-size: 3.75rem;
+    line-height: 4.25rem;
   }
 }
 
