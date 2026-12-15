@@ -4,8 +4,8 @@ import { useLayoutEffect } from "react";
 
 /*
  * First-visit intro (Thomas, 2026-12-15, after billysweeney.com).
- * The hero line forms word by word in the middle of an empty screen, then glides into its
- * place while the menu and work fade in. Your name stays in its corner throughout. About 4s, once per browser session, only on the
+ * The hero line forms word by word in the middle of an empty screen, then sweeps into its
+ * place while the menu and work rise in. Your name stays in its corner throughout. About 2.6s, once per browser session, only on the
  * homepage. Any scroll, click, touch or key press skips to the end. With reduced motion there
  * is no intro. The text is in the page from the start, so screen readers and search read it as usual.
  *
@@ -14,9 +14,9 @@ import { useLayoutEffect } from "react";
  */
 
 const SEEN_KEY = "v2-intro-seen";
-const FORM_MS = 2350; // words finish forming (intro CSS: 150ms + 17 x 70ms stagger + 1000ms)
-const HOLD_MS = 600; // the whole line, alone, long enough to read
-const SETTLE_MS = 1100; // glide into place
+const FORM_MS = 1300; // words nearly formed (CSS: 100ms + 17 x 35ms stagger + 700ms)
+const HOLD_MS = 300; // a beat with the whole line alone
+const SETTLE_MS = 1000; // sweep into place
 
 export const INTRO_SCRIPT = `try{var p=location.pathname;if((p==="/"||p==="/v2")&&!sessionStorage.getItem("${SEEN_KEY}")&&matchMedia("(prefers-reduced-motion: no-preference)").matches){var d=document.documentElement;d.classList.add("v2-intro");setTimeout(function(){d.classList.remove("v2-intro","v2-intro--run","v2-intro--settle")},7000)}}catch(e){}`;
 
@@ -59,7 +59,7 @@ export default function HeroIntro() {
 
     const settle = () => {
       root.classList.add("v2-intro--settle");
-      h1.style.transition = `transform ${SETTLE_MS}ms cubic-bezier(0.65, 0, 0.35, 1)`;
+      h1.style.transition = `transform ${SETTLE_MS}ms cubic-bezier(0.76, 0, 0.24, 1)`;
       h1.style.transform = "none";
       timers.push(window.setTimeout(finish, SETTLE_MS + 50));
     };
