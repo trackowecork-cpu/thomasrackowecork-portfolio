@@ -243,43 +243,51 @@ html:not([data-theme="dark"]) .v2-only-dark {
   }
 }
 
-/* Menu entrance and exit (Thomas, 2026-12-15). The menu's header sits exactly over the
-   page header, so it never fades: only the background washes in behind it while the lines
-   cross, then the links rise into focus once the page is covered (no text overlapping).
-   Closing runs everything at once and quicker: links fade, the X uncrosses, the background
-   washes out, and the page header underneath is already identical. */
+/* Menu entrance and exit (Thomas, 2026-12-15, after billysweeney.com): a quick, quiet
+   crossfade. The menu's header sits exactly over the page header and never moves; the page
+   fades away under the background, then the links fade in one after another. Opacity only,
+   no movement or blur. Closing is the same in reverse, a little quicker. */
 @media (prefers-reduced-motion: no-preference) {
-  .v2-menu[open] {
-    animation: v2-menu-bg-in 280ms cubic-bezier(0.33, 1, 0.68, 1) both;
-  }
-
+  .v2-menu[open],
   .v2-menu[open]::backdrop {
-    animation: v2-menu-bg-in 280ms cubic-bezier(0.33, 1, 0.68, 1) both;
+    animation: v2-menu-bg-in 180ms ease-out both;
   }
 
   .v2-menu[open] .v2-menu__links li {
-    animation: v2-menu-link-in 640ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: v2-menu-link-in 280ms ease-out both;
   }
 
-  .v2-menu[open] .v2-menu__links li:nth-child(1) { animation-delay: 180ms; }
-  .v2-menu[open] .v2-menu__links li:nth-child(2) { animation-delay: 240ms; }
-  .v2-menu[open] .v2-menu__links li:nth-child(3) { animation-delay: 300ms; }
+  .v2-menu[open] .v2-menu__links li:nth-child(1) { animation-delay: 140ms; }
+  .v2-menu[open] .v2-menu__links li:nth-child(2) { animation-delay: 185ms; }
+  .v2-menu[open] .v2-menu__links li:nth-child(3) { animation-delay: 230ms; }
+
+  .v2-menu[open] .v2-menu__close span:first-child {
+    animation-duration: 380ms;
+  }
+
+  .v2-menu[open] .v2-menu__close span:last-child {
+    animation-duration: 380ms;
+  }
 
   .v2-menu[open].is-closing,
   .v2-menu[open].is-closing::backdrop {
-    animation: v2-menu-bg-out 260ms cubic-bezier(0.32, 0, 0.67, 0) 60ms both;
+    animation: v2-menu-bg-out 160ms ease-in 100ms both;
   }
 
   .v2-menu[open].is-closing .v2-menu__links li {
-    animation: v2-menu-link-out 180ms ease-in both;
+    animation: v2-menu-link-out 140ms ease-in both;
   }
 
   .v2-menu[open].is-closing .v2-menu__close span:first-child {
-    animation: v2-lines-cross-a 320ms cubic-bezier(0.65, 0, 0.35, 1) reverse both;
+    animation: v2-lines-cross-a 260ms cubic-bezier(0.65, 0, 0.35, 1) reverse both;
   }
 
   .v2-menu[open].is-closing .v2-menu__close span:last-child {
-    animation: v2-lines-cross-b 320ms cubic-bezier(0.65, 0, 0.35, 1) reverse both;
+    animation: v2-lines-cross-b 260ms cubic-bezier(0.65, 0, 0.35, 1) reverse both;
+  }
+
+  .v2-menu-button.is-uncrossing span {
+    animation-duration: 260ms !important;
   }
 }
 
@@ -298,15 +306,12 @@ html:not([data-theme="dark"]) .v2-only-dark {
 @keyframes v2-menu-link-in {
   from {
     opacity: 0;
-    transform: translateY(12px);
-    filter: blur(4px);
   }
 }
 
 @keyframes v2-menu-link-out {
   to {
     opacity: 0;
-    transform: translateY(-4px);
   }
 }
 

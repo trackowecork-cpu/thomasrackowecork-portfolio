@@ -35,7 +35,7 @@ export default function Header({ home = "" }: Props) {
     window.setTimeout(() => {
       menu.close();
       menu.classList.remove("is-closing");
-    }, 320);
+    }, 260);
   };
 
   // When the menu closes, the menu button's lines uncross from the X (Thomas, 2026-12-15).
