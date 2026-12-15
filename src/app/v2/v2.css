@@ -2526,11 +2526,21 @@ html:has(.v2-panel[open]) {
 }
 
 /* Desktop hero (Thomas, 2026-12-15, option A): a step below Display (60px, Thomas asked for it a bit bigger than 52), more air. */
+/* Tall hero (Thomas, 2026-12-15: more breathing space, like the footer). The hero fills the
+   first screen except for a sliver of the first project, so people know to scroll; the line
+   sits a little above centre (more padding below than above). */
+.v2 .v2-hero {
+  height: auto;
+  min-height: calc(100svh - var(--v2-hero-peek, 120px));
+  padding-top: 96px;
+  padding-bottom: 120px;
+}
+
 @media (min-width: 1024px) {
   .v2 .v2-hero {
-    height: auto;
-    padding-top: 200px;
-    padding-bottom: 120px;
+    /* the work list starts 80px lower on desktop */
+    --v2-hero-peek: 200px;
+    padding-bottom: 160px;
   }
 
   .v2 .v2-hero h1 {
