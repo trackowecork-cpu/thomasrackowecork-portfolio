@@ -324,37 +324,25 @@ html:not([data-theme="dark"]) .v2-only-dark {
   letter-spacing: -0.025em;
 }
 
-/* Second half of the hero in a softer shade (Thomas, 2026-11-20, after stanreimgen.space).
-   55% of the text colour over the background: about 5.2:1, passes AA for any size. */
-.v2-hero__muted {
-  color: color-mix(in srgb, var(--v2-fg) 55%, var(--v2-bg));
+/* Entrance (Thomas, 2026-12-15): on load the words surface one after another, rising and
+   coming into focus, like a thought forming. About 1.6s in all, once; nothing moves with
+   reduced motion, and the line is readable the whole time it settles. */
+.v2-hero__word {
+  display: inline-block;
 }
 
-/* One-time entrance on load (Thomas, 2026-11-20): the line rises gently, the role fades in,
-   then the softer half follows. Nothing moves with reduced motion. */
 @media (prefers-reduced-motion: no-preference) {
-  .v2-hero h1 {
-    animation: v2-hero-rise 900ms cubic-bezier(0.22, 1, 0.36, 1) both;
-  }
-
-  .v2-hero__lead {
-    animation: v2-hero-fade 700ms ease-out both;
-  }
-
-  .v2-hero__muted {
-    animation: v2-hero-fade 700ms ease-out 350ms both;
+  .v2-hero__word {
+    animation: v2-hero-word 900ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: calc(150ms + var(--i) * 45ms);
   }
 }
 
-@keyframes v2-hero-rise {
-  from {
-    transform: translateY(16px);
-  }
-}
-
-@keyframes v2-hero-fade {
+@keyframes v2-hero-word {
   from {
     opacity: 0;
+    transform: translateY(0.35em);
+    filter: blur(6px);
   }
 }
 
@@ -2451,9 +2439,19 @@ html:has(.v2-panel[open]) {
   text-wrap: pretty;
 }
 
-/* The hero is one colour now (feedback: half the line in grey weakened it). */
-.v2 .v2-hero__muted {
-  color: inherit;
+/* Desktop hero (Thomas, 2026-12-15, option A): calmer than Display, 3 lines, more air. */
+@media (min-width: 1024px) {
+  .v2 .v2-hero {
+    height: auto;
+    padding-top: 200px;
+    padding-bottom: 120px;
+  }
+
+  .v2 .v2-hero h1 {
+    max-width: 21em;
+    font-size: 3.25rem;
+    line-height: 3.75rem;
+  }
 }
 
 /* Title */
