@@ -586,6 +586,26 @@ html:not([data-theme="dark"]) .v2-only-dark {
   object-fit: cover;
 }
 
+/* No background (?tile=none): just his head, no box, fading out at the neck. */
+.v2-greet__img--head,
+[data-tile="none"] .v2-greet__img--bust {
+  display: none;
+}
+
+[data-tile="none"] .v2-greet__img--head {
+  display: block;
+  object-fit: contain;
+  object-position: center bottom;
+  -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent 98%);
+  mask-image: linear-gradient(to bottom, #000 70%, transparent 98%);
+}
+
+[data-tile="none"] .v2-greet__tile {
+  width: 0.86em;
+  height: 1.02em;
+  border-radius: 0;
+}
+
 .v2-intro--out .v2-greet__half--top {
   transform: translateY(-101%);
 }

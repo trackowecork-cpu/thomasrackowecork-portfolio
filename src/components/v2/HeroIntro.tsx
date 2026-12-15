@@ -34,6 +34,7 @@ const TILES: Record<string, string> = {
   teal: "#2f5e63",
   navy: "#2b3a55",
   paper: "#ece8e1",
+  none: "transparent",
 };
 
 const OUT_MS = 2700; // the tile has revealed (~1550ms) and the greeting has held
@@ -41,7 +42,7 @@ const LINE_MS = 3150; // the hero line starts rising in place
 const SETTLE_AT_MS = 1300; // after the line starts: header and work begin to fade in
 const FINISH_MS = 1200; // after settle: fade done, every word landed (150ms + 18 x 55ms + 1000ms)
 
-export const INTRO_SCRIPT = `try{var p=location.pathname,s=new URLSearchParams(location.search),q=s.get("intro"),v="field",c=${JSON.stringify(TILES)},t=c[s.get("tile")]||c.terracotta;if((p==="/"||p==="/v2")&&(q||!sessionStorage.getItem("${SEEN_KEY}"))&&matchMedia("(prefers-reduced-motion: no-preference)").matches){var d=document.documentElement;d.classList.add("v2-intro");d.setAttribute("data-intro",v);d.style.setProperty("--greet-tile",t);setTimeout(function(){d.classList.remove("v2-intro","v2-intro--run","v2-intro--settle","v2-intro--out")},9500)}}catch(e){}`;
+export const INTRO_SCRIPT = `try{var p=location.pathname,s=new URLSearchParams(location.search),q=s.get("intro"),v="field",c=${JSON.stringify(TILES)},t=c[s.get("tile")]||c.terracotta;if((p==="/"||p==="/v2")&&(q||!sessionStorage.getItem("${SEEN_KEY}"))&&matchMedia("(prefers-reduced-motion: no-preference)").matches){var d=document.documentElement;d.classList.add("v2-intro");d.setAttribute("data-intro",v);d.style.setProperty("--greet-tile",t);if(t==="transparent")d.setAttribute("data-tile","none");setTimeout(function(){d.classList.remove("v2-intro","v2-intro--run","v2-intro--settle","v2-intro--out")},9500)}}catch(e){}`;
 
 export default function HeroIntro() {
   useLayoutEffect(() => {
@@ -94,7 +95,8 @@ export default function HeroIntro() {
             <span className="v2-greet__word">Hi, I’m</span>
             <span className="v2-greet__tile">
                 {/* eslint-disable @next/next/no-img-element */}
-                <img className="v2-greet__img" src="/v2/thomas-cutout.webp" alt="" />
+                <img className="v2-greet__img v2-greet__img--bust" src="/v2/thomas-cutout.webp" alt="" />
+                <img className="v2-greet__img v2-greet__img--head" src="/v2/intro/thomas-head.webp" alt="" />
                 {/* eslint-enable @next/next/no-img-element */}
             </span>
             <span className="v2-greet__word">Thomas.</span>
