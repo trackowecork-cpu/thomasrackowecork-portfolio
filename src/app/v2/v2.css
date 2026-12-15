@@ -516,11 +516,6 @@ html:not([data-theme="dark"]) .v2-only-dark {
   --greet-swing: cubic-bezier(0.76, 0, 0.24, 1);
 }
 
-[data-intro="black"] .v2-greet {
-  --greet-bg: var(--v2-bg);
-  --greet-fg: var(--greet-blue);
-}
-
 .v2-greet__half {
   position: absolute;
   left: 0;
@@ -570,35 +565,90 @@ html:not([data-theme="dark"]) .v2-only-dark {
   animation: v2-greet-rise 1000ms var(--greet-ease) 150ms both;
 }
 
-/* Portrait set into the first line, a rounded tile about cap height plus. */
-.v2-greet__tile {
+/* Portrait tile set into the line. Background colour behind him by data-tile (Thomas,
+   2026-12-15: black felt harsh, tone-on-tone blue not right): warm paper or peach. */
+.v2-greet__spacer {
   display: block;
+  flex: none;
+}
+
+.v2-greet__tile {
+  position: relative;
+  display: block;
+  overflow: hidden;
   width: 0.9em;
   height: 0.9em;
   border-radius: 0.16em;
-  object-fit: cover;
   animation: v2-greet-tile 900ms var(--greet-ease) 650ms both;
 }
 
-/* Softer than black (Thomas, 2026-12-15): a deeper tone of the same blue behind him. */
-.v2-greet__tile--cut {
-  background-color: #7f97ad;
+.v2-greet__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
-.v2-greet__tile--blue,
-[data-intro="black"] .v2-greet__tile--cut {
+.v2-greet__img--peach,
+[data-tile="peach"] .v2-greet__img--paper {
   display: none;
 }
 
-[data-intro="black"] .v2-greet__tile--blue {
+[data-tile="peach"] .v2-greet__img--peach {
   display: block;
 }
 
-.v2-intro--out .v2-greet__half--top {
+/* Flip: a few photos flick past (170ms each, once the tile is in), then it lands on the portrait. */
+.v2-greet__flip {
+  display: none;
+}
+
+[data-intro="flip"] .v2-greet__flip {
+  display: block;
+  animation: v2-greet-hide 1ms linear forwards;
+}
+
+@keyframes v2-greet-hide {
+  to {
+    visibility: hidden;
+  }
+}
+
+/* Grow: the words fade, the tile (moved to fixed in JS) fills the screen, then dissolves. */
+.v2-greet__word {
+  transition: opacity 300ms ease;
+}
+
+[data-intro="grow"].v2-intro--out .v2-greet__word {
+  opacity: 0;
+}
+
+[data-intro="grow"].v2-intro--out .v2-greet__tile {
+  animation: none;
+}
+
+[data-intro="grow"].v2-intro--out .v2-greet__mask {
+  overflow: visible;
+}
+
+[data-intro="grow"].v2-intro--out .v2-greet__half {
+  transition: background-color 400ms ease;
+}
+
+.v2-intro .v2-greet {
+  transition: opacity 700ms ease;
+}
+
+[data-intro="grow"].v2-intro--gone .v2-greet {
+  opacity: 0;
+}
+
+[data-intro="flip"].v2-intro--out .v2-greet__half--top {
   transform: translateY(-101%);
 }
 
-.v2-intro--out .v2-greet__half--bottom {
+[data-intro="flip"].v2-intro--out .v2-greet__half--bottom {
   transform: translateY(101%);
 }
 
