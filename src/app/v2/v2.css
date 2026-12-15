@@ -565,8 +565,8 @@ html:not([data-theme="dark"]) .v2-only-dark {
   animation: v2-greet-rise 1000ms var(--greet-ease) 150ms both;
 }
 
-/* Portrait tile set into the line: his cut-out on --greet-tile (Thomas, 2026-12-15: black felt
-   harsh, tone-on-tone blue not right, paper washed him out). */
+/* Portrait tile set into the line: his cut-out on a blue one shade deeper than the field
+   (Thomas, 2026-12-15; paper, terracotta and near-black were rejected). */
 .v2-greet__tile {
   position: relative;
   display: block;
@@ -574,7 +574,7 @@ html:not([data-theme="dark"]) .v2-only-dark {
   width: 0.9em;
   height: 0.9em;
   border-radius: 0.16em;
-  background: var(--greet-tile, #8da3b8);
+  background: #8da3b8;
   animation: v2-greet-tile 900ms var(--greet-ease) 650ms both;
 }
 
@@ -584,26 +584,6 @@ html:not([data-theme="dark"]) .v2-only-dark {
   width: 100%;
   height: 100%;
   object-fit: cover;
-}
-
-/* No background (?tile=none): just his head, no box, fading out at the neck. */
-.v2-greet__img--head,
-[data-tile="none"] .v2-greet__img--bust {
-  display: none;
-}
-
-[data-tile="none"] .v2-greet__img--head {
-  display: block;
-  object-fit: contain;
-  object-position: center bottom;
-  -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent 98%);
-  mask-image: linear-gradient(to bottom, #000 70%, transparent 98%);
-}
-
-[data-tile="none"] .v2-greet__tile {
-  width: 0.86em;
-  height: 1.02em;
-  border-radius: 0;
 }
 
 .v2-intro--out .v2-greet__half--top {
