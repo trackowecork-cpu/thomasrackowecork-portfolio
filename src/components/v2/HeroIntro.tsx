@@ -29,7 +29,7 @@ const LINE_MS = 3150; // the hero line starts rising in place
 const SETTLE_AT_MS = 1300; // after the line starts: header and work begin to fade in
 const FINISH_MS = 1200; // after settle: fade done, every word landed (150ms + 18 x 55ms + 1000ms)
 
-export const INTRO_SCRIPT = `try{var p=location.pathname,s=new URLSearchParams(location.search),q=s.get("intro");if((p==="/"||p==="/v2")&&(q||!sessionStorage.getItem("${SEEN_KEY}"))&&matchMedia("(prefers-reduced-motion: no-preference)").matches){var d=document.documentElement;d.classList.add("v2-intro");setTimeout(function(){d.classList.remove("v2-intro","v2-intro--run","v2-intro--settle","v2-intro--out")},9500)}}catch(e){}`;
+export const INTRO_SCRIPT = `try{var p=location.pathname,s=new URLSearchParams(location.search),q=s.get("intro");if((p==="/"||p==="/v2")&&(q||!sessionStorage.getItem("${SEEN_KEY}"))&&matchMedia("(prefers-reduced-motion: no-preference)").matches){var d=document.documentElement;d.classList.add("v2-intro");setTimeout(function(){d.classList.remove("v2-intro","v2-intro--go","v2-intro--run","v2-intro--settle","v2-intro--out")},11000)}}catch(e){}`;
 
 export default function HeroIntro() {
   useLayoutEffect(() => {
@@ -50,7 +50,7 @@ export default function HeroIntro() {
       done = true;
       timers.forEach(clearTimeout);
       removeListeners();
-      root.classList.remove("v2-intro", "v2-intro--run", "v2-intro--settle", "v2-intro--out");
+      root.classList.remove("v2-intro", "v2-intro--go", "v2-intro--run", "v2-intro--settle", "v2-intro--out");
     };
 
     // Skip: jump straight to the finished page (the skip class stays, so words never replay).
@@ -62,13 +62,29 @@ export default function HeroIntro() {
     const removeListeners = () => events.forEach((e) => window.removeEventListener(e, skip));
     events.forEach((e) => window.addEventListener(e, skip, { passive: true }));
 
-    timers.push(window.setTimeout(() => root.classList.add("v2-intro--out"), OUT_MS));
-    timers.push(window.setTimeout(() => root.classList.add("v2-intro--run"), LINE_MS));
-    timers.push(
-      window.setTimeout(() => {
-        root.classList.add("v2-intro--settle");
-        timers.push(window.setTimeout(finish, FINISH_MS));
-      }, LINE_MS + SETTLE_AT_MS),
+    // Start the greeting only once the page is interactive, the font is in and the portrait is
+    // decoded. CSS keeps the greeting paused until --go: if its clock ran from first paint, on a
+    // real connection the rise was over before anyone saw it (Thomas, 2026-12-15).
+    const start = () => {
+      if (done) return;
+      root.classList.add("v2-intro--go");
+      timers.push(window.setTimeout(() => root.classList.add("v2-intro--out"), OUT_MS));
+      timers.push(window.setTimeout(() => root.classList.add("v2-intro--run"), LINE_MS));
+      timers.push(
+        window.setTimeout(() => {
+          root.classList.add("v2-intro--settle");
+          timers.push(window.setTimeout(finish, FINISH_MS));
+        }, LINE_MS + SETTLE_AT_MS),
+      );
+    };
+    const img = document.querySelector<HTMLImageElement>(".v2-greet__img");
+    const ready = Promise.all([
+      document.fonts?.ready,
+      img?.decode().catch(() => undefined),
+    ]);
+    // Never wait more than a moment: start anyway after 1.2s.
+    Promise.race([ready, new Promise((r) => window.setTimeout(r, 1200))]).then(() =>
+      requestAnimationFrame(() => requestAnimationFrame(start)),
     );
     return finish;
   }, []);
