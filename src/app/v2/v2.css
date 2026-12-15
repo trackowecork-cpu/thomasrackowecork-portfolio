@@ -2874,79 +2874,30 @@ html:has(.v2-panel[open]) {
   }
 }
 
-/* ── About, "Rise" (Thomas, 2026-12-15: About felt static and small; after workbytomorrow.com) ──
-   A bigger section: the bio at title size, a large portrait that stays in view while you read.
-   As you scroll, each line rises up and comes into focus, tied to the scroll like Tomorrow's work
-   grid, so lines move only when you do and every line has settled well before eye level. The
-   portrait tilts up into place the same way and drifts slowly inside its tile. Nothing moves
-   with reduced motion or where scroll timelines aren't supported: the text is simply there. */
-.v2 .v2-about {
-  gap: 40px;
+/* ── About (Thomas, 2026-12-16) ──
+   On the type scale: the first paragraph is the Lead (as the case study intros), the rest Body,
+   all in white. Portrait as the intro's rounded tile at the agreed sizes (380 max on desktop).
+   "Rise", About only: as the text scrolls in, each line lifts a little and comes into focus,
+   tied to the scroll and settled well before eye level. The tile tilts up into place the same way.
+   Nothing moves with reduced motion or where scroll timelines aren't supported. Extra room
+   after the section so it has settled before the footer reveal begins. */
+.v2 .v2-about .v2-about__lead {
+  font-size: var(--ts-lead);
+  line-height: var(--ts-lead-lh);
 }
 
-.v2 .v2-about p {
-  max-width: none;
-  font-size: var(--ts-title);
-  line-height: 1.45;
-  letter-spacing: -0.01em;
-}
-
-.v2 .v2-about__text {
-  gap: 0.9em;
-}
-
-/* Portrait: the intro's rounded tile, larger and portrait-shaped. */
 .v2 .v2-about__photo {
-  width: min(100%, 320px);
-  height: auto;
-  aspect-ratio: 4 / 5;
   border-radius: 20px;
   background: #9fb3c6;
 }
 
-.v2 .v2-about__photo img {
-  object-position: 55% 30%;
-}
-
-@media (min-width: 768px) {
-  .v2 .v2-about {
-    gap: 56px;
-  }
-
-  .v2 .v2-about__photo {
-    width: 360px;
-    border-radius: 24px;
-  }
-}
-
 @media (min-width: 1024px) {
-  .v2 .v2-info {
-    padding-top: 80px;
-  }
-
-  .v2 .v2-about {
-    min-height: 100vh;
-    gap: 80px;
-  }
-
-  .v2 .v2-about__body {
-    grid-template-columns: 7fr 5fr;
-    align-items: start;
-    gap: clamp(64px, 7vw, 128px);
-  }
-
-  .v2 .v2-about p {
-    max-width: 760px;
-  }
-
-  /* Stays in view beside the text while you read. */
   .v2 .v2-about__photo {
-    position: sticky;
-    top: 120px;
-    justify-self: stretch;
-    width: 100%;
-    max-width: 520px;
     border-radius: 28px;
+  }
+
+  .v2 .v2-info {
+    padding-bottom: 240px;
   }
 }
 
@@ -2957,7 +2908,7 @@ html:has(.v2-panel[open]) {
       display: inline-block;
       animation: v2-about-rise linear both;
       animation-timeline: view();
-      animation-range: entry 0% cover 22%;
+      animation-range: entry 0% cover 18%;
     }
 
     .v2 .v2-about__w {
@@ -2967,13 +2918,7 @@ html:has(.v2-panel[open]) {
     .v2 .v2-about__photo {
       animation: v2-about-tilt linear both;
       animation-timeline: view();
-      animation-range: entry 0% cover 40%;
-    }
-
-    .v2 .v2-about__photo img {
-      animation: v2-about-drift linear both;
-      animation-timeline: view();
-      animation-range: cover 0% cover 100%;
+      animation-range: entry 0% cover 35%;
     }
   }
 }
@@ -2981,11 +2926,8 @@ html:has(.v2-panel[open]) {
 @keyframes v2-about-rise {
   from {
     opacity: 0;
-    transform: translateY(0.9em);
-    filter: blur(8px);
-  }
-  60% {
-    filter: blur(0);
+    transform: translateY(0.5em);
+    filter: blur(4px);
   }
   to {
     opacity: 1;
@@ -2997,19 +2939,10 @@ html:has(.v2-panel[open]) {
 @keyframes v2-about-tilt {
   from {
     opacity: 0;
-    transform: perspective(1200px) translateY(80px) rotateX(10deg) scale(0.94);
+    transform: perspective(1200px) translateY(48px) rotateX(8deg) scale(0.96);
   }
   to {
     opacity: 1;
     transform: none;
-  }
-}
-
-@keyframes v2-about-drift {
-  from {
-    transform: scale(1.1) translateY(3%);
-  }
-  to {
-    transform: scale(1.1) translateY(-3%);
   }
 }
