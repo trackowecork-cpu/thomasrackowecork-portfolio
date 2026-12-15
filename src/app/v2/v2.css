@@ -346,22 +346,20 @@ html:not([data-theme="dark"]) .v2-only-dark {
   }
 }
 
-/* First-visit intro (see HeroIntro.tsx). The name stays; everything else but the hero line waits, the line forms
+/* First-visit intro (see HeroIntro.tsx). Only the greeting and hero line show at first (Thomas: no name in the corner, more of an experience); the line forms
    in the centre (transform set in JS), then the rest fades in as the line settles. */
 .v2-intro body {
   overflow: hidden;
 }
 
-.v2-intro .v2-header__nav,
-.v2-intro .v2-menu-button,
+.v2-intro .v2-site-header,
 .v2-intro .v2-curtain > :not(.v2-hero),
 .v2-intro .v2-footer {
   opacity: 0;
   visibility: hidden;
 }
 
-.v2-intro--settle .v2-header__nav,
-.v2-intro--settle .v2-menu-button,
+.v2-intro--settle .v2-site-header,
 .v2-intro--settle .v2-curtain > :not(.v2-hero),
 .v2-intro--settle .v2-footer {
   opacity: 1;

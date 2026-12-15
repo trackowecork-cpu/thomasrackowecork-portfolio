@@ -5,7 +5,7 @@ import { Fragment, useLayoutEffect, type CSSProperties } from "react";
 /*
  * First-visit intro (Thomas, 2026-12-15, after billysweeney.com).
  * "Hi, I’m Thomas." forms in the centre and blurs away (Thomas's idea), then the hero line forms word by word in the middle of an empty screen, then glides into its
- * place while the menu and work fade in. Your name stays in its corner throughout. About 5.5s, once per browser session, only on the
+ * place while the header and work fade in. About 5.5s, once per browser session, only on the
  * homepage. Any scroll, click, touch or key press skips to the end. With reduced motion there
  * is no intro. The text is in the page from the start, so screen readers and search read it as usual.
  *
