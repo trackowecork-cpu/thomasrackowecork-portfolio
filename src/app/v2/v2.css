@@ -399,13 +399,6 @@ html:not([data-theme="dark"]) .v2-only-dark {
   letter-spacing: var(--ts-display-ls);
 }
 
-@media (min-width: 1024px) {
-  .v2-intro-greeting p {
-    font-size: 3.75rem;
-    line-height: 4.25rem;
-  }
-}
-
 .v2-intro-greeting__word {
   display: inline-block;
   animation: v2-hero-word 1000ms cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -2451,11 +2444,11 @@ html:has(.v2-panel[open]) {
 }
 
 /* ── Type scale (Thomas, 2026-12-13/14; Figma "Type scale (13 Dec 2026)") ──
-   Kept minimal: five sizes on desktop (72 / 24 / 20 / 18 / 15). Colour and weight do the
+   Kept minimal: five sizes on desktop (60 / 24 / 20 / 18 / 15; Display was 72 until 2026-12-15). Colour and weight do the
    rest: titles and labels in the text colour, reading text in a softer warm grey.
    Sizes in rem so text follows the reader's default size and zoom.
    Mobile <768 · tablet 768–1023 · desktop ≥1024.
-     Display     30 / 40 / 72   hero line, footer links (weight 330)
+     Display     30 / 40 / 60   hero line, intro greeting, footer links, menu links (weight 330)
      Title       20 / 22 / 24   project titles (homepage + case study), Medium;
                                 section titles (About me, More work, Let's talk), Regular
      Lead        18 / 19 / 20   case study intro paragraph, Regular, text colour
@@ -2496,8 +2489,8 @@ html:has(.v2-panel[open]) {
 
 @media (min-width: 1024px) {
   .v2 {
-    --ts-display: 4.5rem;
-    --ts-display-lh: 4.875rem;
+    --ts-display: 3.75rem; /* 60px (Thomas, 2026-12-15; was 72) */
+    --ts-display-lh: 4.25rem;
     --ts-display-ls: -0.03em;
     --ts-title: 1.5rem;
     --ts-title-lh: 1.875rem;
@@ -2513,7 +2506,8 @@ html:has(.v2-panel[open]) {
 
 /* Display */
 .v2 .v2-hero h1,
-.v2 .v2-footer__links a {
+.v2 .v2-footer__links a,
+.v2 .v2-menu__links a {
   font-size: var(--ts-display);
   font-weight: var(--v2-w-display); /* 330, as on the live site (Thomas, 2026-12-14) */
   line-height: var(--ts-display-lh);
@@ -2525,7 +2519,7 @@ html:has(.v2-panel[open]) {
   text-wrap: pretty;
 }
 
-/* Desktop hero (Thomas, 2026-12-15, option A): a step below Display (60px, Thomas asked for it a bit bigger than 52), more air. */
+/* Desktop hero (Thomas, 2026-12-15, option A): Display size (60px), 3 lines. */
 /* Tall hero (Thomas, 2026-12-15: more breathing space, like the footer). The hero fills the
    first screen except for a sliver of the first project, so people know to scroll; the line
    sits a little above centre (more padding below than above). */
@@ -2545,8 +2539,6 @@ html:has(.v2-panel[open]) {
 
   .v2 .v2-hero h1 {
     max-width: 20em;
-    font-size: 3.75rem;
-    line-height: 4.25rem;
   }
 }
 
