@@ -346,6 +346,42 @@ html:not([data-theme="dark"]) .v2-only-dark {
   }
 }
 
+/* First-visit intro (see HeroIntro.tsx). Everything but the hero line waits, the line forms
+   in the centre (transform set in JS), then the rest fades in as the line settles. */
+.v2-intro body {
+  overflow: hidden;
+}
+
+.v2-intro .v2-site-header,
+.v2-intro .v2-curtain > :not(.v2-hero),
+.v2-intro .v2-footer {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.v2-intro--settle .v2-site-header,
+.v2-intro--settle .v2-curtain > :not(.v2-hero),
+.v2-intro--settle .v2-footer {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 700ms ease 250ms;
+}
+
+/* Words wait for the line to be centred before they form. */
+.v2-intro:not(.v2-intro--run) .v2-hero__word {
+  animation-play-state: paused;
+}
+
+.v2-intro .v2-hero h1 {
+  position: relative;
+  z-index: 1;
+}
+
+/* A skip ends every word animation at once. */
+.v2-intro--skip .v2-hero__word {
+  animation: none;
+}
+
 /* ── Shared ── */
 /* Type scale (about 1.2 between steps):
    mobile  15 meta · 17 body · 20 title · 24 section

@@ -1,6 +1,7 @@
 import { Fragment, type CSSProperties } from "react";
 import Image from "next/image";
 import Header from "./Header";
+import HeroIntro, { INTRO_SCRIPT } from "./HeroIntro";
 import SiteFooter from "./SiteFooter";
 import ProjectItem, { type ProjectLink } from "./ProjectItem";
 import { BIO, PROJECTS, type Project } from "./content";
@@ -37,6 +38,8 @@ function projectNeighbours(index: number) {
 export default function V2Home({ openSlug }: Props) {
   return (
     <>
+      <script dangerouslySetInnerHTML={{ __html: INTRO_SCRIPT }} />
+      <HeroIntro />
       <Header />
 
       {/* Curtain: the page content slides up to reveal the footer pinned underneath. */}

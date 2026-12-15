@@ -50,6 +50,7 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html
+      suppressHydrationWarning
       lang="en"
       className={`${playfair.variable} ${inter.variable} ${geistMono.variable} ${cormorant.variable}`}
     >
