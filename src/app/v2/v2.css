@@ -573,7 +573,7 @@ html:not([data-theme="dark"]) .v2-only-dark {
   overflow: hidden;
   width: 0.9em;
   height: 0.9em;
-  border-radius: 0.16em;
+  border-radius: 50%; /* a circle, like the About portrait (Thomas, 2026-12-16) */
   background: #8da3b8;
   animation: v2-greet-tile 900ms var(--greet-ease) 650ms both;
 }
@@ -608,11 +608,11 @@ html:not([data-theme="dark"]) .v2-only-dark {
 
 @keyframes v2-greet-tile {
   from {
-    clip-path: inset(100% 0 0 0 round 0.16em);
+    clip-path: inset(100% 0 0 0 round 50%);
     transform: scale(1.15);
   }
   to {
-    clip-path: inset(0 0 0 0 round 0.16em);
+    clip-path: inset(0 0 0 0 round 50%);
   }
 }
 
@@ -2813,9 +2813,16 @@ html:has(.v2-panel[open]) {
    The same tone the homepage descriptions had (68% of the text colour), as a solid colour:
    7.4:1 on the page, 6.8:1 on the case study panel. */
 .v2 .v2-min__teaser,
-.v2 .v2-about p,
 .v2 .v2-panel__sections dd {
   color: #a6a39e;
+  font-weight: 360;
+  opacity: 1;
+}
+
+/* About text in full white (Thomas, 2026-12-15: important body text white; the grey is for the
+   short descriptions under the projects). 15.4:1 on the page. */
+.v2 .v2-about p {
+  color: var(--v2-fg);
   font-weight: 360;
   opacity: 1;
 }
@@ -2864,5 +2871,40 @@ html:has(.v2-panel[open]) {
 @media (min-width: 1024px) {
   .v2 .v2-min__caption .v2-project__meta {
     margin-top: 0;
+  }
+}
+
+/* About as its own section (Thomas, 2026-12-16): more room above it (after the last project)
+   and below it. Space above = the work list's bottom padding + this. Below, the footer adds its
+   own top padding, so the bio ends about the same distance from "Let's talk" as from the last
+   project, and the footer still shows up (320 felt too far, Thomas 2026-12-16). */
+.v2 .v2-info {
+  padding-top: 64px; /* 112 above */
+  padding-bottom: 32px; /* + the footer's own 96 = 128 to "Let's talk" */
+}
+
+@media (min-width: 768px) {
+  .v2 .v2-info {
+    padding-top: 80px; /* 144 above */
+    padding-bottom: 40px; /* + the footer's own 120 = 160 to "Let's talk" */
+  }
+}
+
+@media (min-width: 1024px) {
+  .v2 .v2-info {
+    padding-top: 40px; /* 240 above */
+    padding-bottom: 160px; /* + the footer's own 80 = 240 to "Let's talk", same as above */
+  }
+}
+
+/* Jumping to About (header link) leaves room above "About me", like Work does on desktop,
+   where the work list starts 80px below the top (Thomas, 2026-12-16). */
+.v2 #about {
+  scroll-margin-top: 48px;
+}
+
+@media (min-width: 1024px) {
+  .v2 #about {
+    scroll-margin-top: 80px;
   }
 }
