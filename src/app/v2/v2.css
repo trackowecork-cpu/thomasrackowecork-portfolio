@@ -557,7 +557,7 @@ html:not([data-theme="dark"]) .v2-only-dark {
   overflow: hidden;
   padding-bottom: 0.08em;
   font-size: var(--greet-size);
-  font-weight: var(--v2-w-display);
+  font-weight: 560; /* heavier than the hero (Thomas, 2026-12-15) */
   line-height: 1.1;
   letter-spacing: var(--ts-display-ls);
   white-space: nowrap;
@@ -580,8 +580,9 @@ html:not([data-theme="dark"]) .v2-only-dark {
   animation: v2-greet-tile 900ms var(--greet-ease) 650ms both;
 }
 
+/* Softer than black (Thomas, 2026-12-15): a deeper tone of the same blue behind him. */
 .v2-greet__tile--cut {
-  background-color: var(--greet-ink);
+  background-color: #7f97ad;
 }
 
 .v2-greet__tile--blue,
