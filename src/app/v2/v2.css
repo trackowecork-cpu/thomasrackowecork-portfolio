@@ -548,11 +548,12 @@ html:not([data-theme="dark"]) .v2-only-dark {
 /* One line, hero weight, about twice the hero size (Thomas, 2026-12-15: a greeting at hero
    size felt too small), shrinking on narrow screens so it always fits on one line. */
 .v2-greet {
-  --greet-size: min(calc(var(--ts-display) * 2), calc((100vw - 2 * var(--v2-margin)) / 7.4));
+  --greet-size: min(calc(var(--ts-display) * 2), calc((100vw - 2 * var(--v2-margin)) / 8.6));
 }
 
 .v2-greet__mask {
   display: block;
+  flex-shrink: 0;
   overflow: hidden;
   padding-bottom: 0.08em;
   font-size: var(--greet-size);
