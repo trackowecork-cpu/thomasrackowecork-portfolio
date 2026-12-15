@@ -324,38 +324,30 @@ html:not([data-theme="dark"]) .v2-only-dark {
   letter-spacing: -0.025em;
 }
 
-/* Entrance (Thomas, 2026-12-15): each word rises crisply out of its own mask, in a quick
-   cascade (about 1.4s in all, once). Second round: the earlier soft blur fade felt like a slide
-   transition, so no blur and no fade. Nothing moves with reduced motion. */
+/* Entrance (Thomas, 2026-12-15): on load the words surface one after another, rising and
+   coming into focus, like a thought forming. About 1.6s in all, once; nothing moves with
+   reduced motion, and the line is readable the whole time it settles. */
 .v2-hero__word {
-  display: inline-block;
-  overflow: hidden;
-  vertical-align: top;
-  /* room for descenders inside the mask */
-  padding-bottom: 0.14em;
-  margin-bottom: -0.14em;
-}
-
-.v2-hero__word-in {
   display: inline-block;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .v2-hero__word-in {
-    animation: v2-hero-word 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
-    animation-delay: calc(100ms + var(--i) * 35ms);
+  .v2-hero__word {
+    animation: v2-hero-word 900ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: calc(150ms + var(--i) * 45ms);
   }
 }
 
 @keyframes v2-hero-word {
   from {
-    transform: translateY(110%);
+    opacity: 0;
+    transform: translateY(0.35em);
+    filter: blur(6px);
   }
 }
 
-/* First-visit intro (see HeroIntro.tsx). The name stays; everything else but the hero line
-   waits. The line forms in the centre (transform set in JS), then sweeps into place while the
-   menu and work rise in underneath it. */
+/* First-visit intro (see HeroIntro.tsx). The name stays; everything else but the hero line waits, the line forms
+   in the centre (transform set in JS), then the rest fades in as the line settles. */
 .v2-intro body {
   overflow: hidden;
 }
@@ -366,12 +358,6 @@ html:not([data-theme="dark"]) .v2-only-dark {
 .v2-intro .v2-footer {
   opacity: 0;
   visibility: hidden;
-  transform: translateY(32px);
-}
-
-.v2-intro .v2-header__nav,
-.v2-intro .v2-menu-button {
-  transform: translateY(-8px);
 }
 
 .v2-intro--settle .v2-header__nav,
@@ -380,14 +366,17 @@ html:not([data-theme="dark"]) .v2-only-dark {
 .v2-intro--settle .v2-footer {
   opacity: 1;
   visibility: visible;
-  transform: none;
-  transition:
-    opacity 600ms ease 400ms,
-    transform 900ms cubic-bezier(0.16, 1, 0.3, 1) 400ms;
+  transition: opacity 800ms ease 300ms;
+}
+
+/* In the intro the words form a little more slowly (Thomas, 2026-12-15: "a bit quick"). */
+.v2-intro .v2-hero__word {
+  animation-duration: 1000ms;
+  animation-delay: calc(150ms + var(--i) * 70ms);
 }
 
 /* Words wait for the line to be centred before they form. */
-.v2-intro:not(.v2-intro--run) .v2-hero__word-in {
+.v2-intro:not(.v2-intro--run) .v2-hero__word {
   animation-play-state: paused;
 }
 
@@ -397,7 +386,7 @@ html:not([data-theme="dark"]) .v2-only-dark {
 }
 
 /* A skip ends every word animation at once. */
-.v2-intro--skip .v2-hero__word-in {
+.v2-intro--skip .v2-hero__word {
   animation: none;
 }
 

@@ -51,10 +51,8 @@ export default function V2Home({ openSlug }: Props) {
             <span aria-hidden="true">
               {HERO_WORDS.map((word, i) => (
                 <Fragment key={i}>
-                  <span className="v2-hero__word">
-                    <span className="v2-hero__word-in" style={{ "--i": i } as CSSProperties}>
-                      {word}
-                    </span>
+                  <span className="v2-hero__word" style={{ "--i": i } as CSSProperties}>
+                    {word}
                   </span>{" "}
                 </Fragment>
               ))}
