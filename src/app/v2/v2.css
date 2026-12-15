@@ -565,8 +565,8 @@ html:not([data-theme="dark"]) .v2-only-dark {
   animation: v2-greet-rise 1000ms var(--greet-ease) 150ms both;
 }
 
-/* Portrait tile set into the line. Background colour behind him by data-tile (Thomas,
-   2026-12-15: black felt harsh, tone-on-tone blue not right): warm paper or peach. */
+/* Portrait tile set into the line: his cut-out on --greet-tile (Thomas, 2026-12-15: black felt
+   harsh, tone-on-tone blue not right, paper washed him out). */
 .v2-greet__tile {
   position: relative;
   display: block;
@@ -574,6 +574,7 @@ html:not([data-theme="dark"]) .v2-only-dark {
   width: 0.9em;
   height: 0.9em;
   border-radius: 0.16em;
+  background: var(--greet-tile, #c8775a);
   animation: v2-greet-tile 900ms var(--greet-ease) 650ms both;
 }
 
@@ -583,15 +584,6 @@ html:not([data-theme="dark"]) .v2-only-dark {
   width: 100%;
   height: 100%;
   object-fit: cover;
-}
-
-.v2-greet__img--peach,
-[data-tile="peach"] .v2-greet__img--paper {
-  display: none;
-}
-
-[data-tile="peach"] .v2-greet__img--peach {
-  display: block;
 }
 
 .v2-intro--out .v2-greet__half--top {
