@@ -574,7 +574,7 @@ html:not([data-theme="dark"]) .v2-only-dark {
   width: 0.9em;
   height: 0.9em;
   border-radius: 0.16em;
-  background: var(--greet-tile, #c8775a);
+  background: var(--greet-tile, #121211);
   animation: v2-greet-tile 900ms var(--greet-ease) 650ms both;
 }
 
