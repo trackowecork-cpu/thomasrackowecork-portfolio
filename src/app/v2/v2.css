@@ -243,6 +243,52 @@ html:not([data-theme="dark"]) .v2-only-dark {
   }
 }
 
+/* Menu entrance and exit (Thomas, 2026-12-15): the menu fades in, its links rise
+   into focus one by one like the hero words; closing fades it out before it goes. */
+@media (prefers-reduced-motion: no-preference) {
+  .v2-menu[open],
+  .v2-menu[open]::backdrop {
+    animation: v2-menu-in 320ms ease both;
+  }
+
+  .v2-menu[open] .v2-menu__links li {
+    animation: v2-hero-word 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .v2-menu[open] .v2-menu__links li:nth-child(1) { animation-delay: 120ms; }
+  .v2-menu[open] .v2-menu__links li:nth-child(2) { animation-delay: 190ms; }
+  .v2-menu[open] .v2-menu__links li:nth-child(3) { animation-delay: 260ms; }
+
+  .v2-menu.is-closing,
+  .v2-menu.is-closing::backdrop {
+    animation: v2-menu-out 280ms ease both;
+  }
+
+  .v2-menu.is-closing .v2-menu__links li {
+    animation: v2-menu-link-out 220ms ease both;
+  }
+}
+
+@keyframes v2-menu-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes v2-menu-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes v2-menu-link-out {
+  to {
+    opacity: 0;
+    transform: translateY(-0.15em);
+    filter: blur(4px);
+  }
+}
+
 /* ── Mobile menu ── */
 .v2-menu {
   position: fixed;
