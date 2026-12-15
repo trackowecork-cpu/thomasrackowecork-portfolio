@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
-import { CloseIcon } from "./icons";
 
 const LINKS = [
   { label: "Work", href: "#work" },
@@ -20,6 +19,47 @@ export default function Header({ home = "" }: Props) {
 
   const openMenu = () => menuRef.current?.showModal();
   const closeMenu = () => menuRef.current?.close();
+
+  // Close with a short fade (the links blur away, then the menu), so it feels intentional.
+  // Used by the cross and Escape; links close at once so the page can scroll to them.
+  const closing = useRef(false);
+  const closeMenuAnimated = () => {
+    const menu = menuRef.current;
+    if (!menu || closing.current) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      menu.close();
+      return;
+    }
+    closing.current = true;
+    menu.classList.add("is-closing");
+    window.setTimeout(() => {
+      menu.close();
+      menu.classList.remove("is-closing");
+    }, 260);
+  };
+
+  // When the menu closes, the menu button's lines uncross from the X (Thomas, 2026-12-15).
+  const [uncrossing, setUncrossing] = useState(false);
+  useEffect(() => {
+    const menu = menuRef.current;
+    if (!menu) return;
+    // After an animated close the X has already uncrossed inside the menu.
+    // The close event fires after close(), so the flag is reset here.
+    const onClose = () => {
+      if (!closing.current) setUncrossing(true);
+      closing.current = false;
+    };
+    const onCancel = (event: Event) => {
+      event.preventDefault();
+      closeMenuAnimated();
+    };
+    menu.addEventListener("close", onClose);
+    menu.addEventListener("cancel", onCancel);
+    return () => {
+      menu.removeEventListener("close", onClose);
+      menu.removeEventListener("cancel", onCancel);
+    };
+  }, []);
 
   // Hide the header while scrolling down, bring it back as soon as the visitor scrolls up
   // (Thomas, 2026-11-16). Always shown near the top of the page.
@@ -72,8 +112,9 @@ export default function Header({ home = "" }: Props) {
 
       <button
         type="button"
-        className="v2-menu-button"
+        className={`v2-menu-button${uncrossing ? " is-uncrossing" : ""}`}
         onClick={openMenu}
+        onAnimationEnd={() => setUncrossing(false)}
         aria-label="Open menu"
         aria-haspopup="dialog"
         aria-controls={menuId}
@@ -87,8 +128,9 @@ export default function Header({ home = "" }: Props) {
           <a href={home || "#top"} className="v2-header__name" onClick={closeMenu}>
             Thomas Rackowe Cork
           </a>
-          <button type="button" className="v2-menu__close" onClick={closeMenu} aria-label="Close menu">
-            <CloseIcon />
+          <button type="button" className="v2-menu__close" onClick={closeMenuAnimated} aria-label="Close menu">
+            <span aria-hidden="true" />
+            <span aria-hidden="true" />
           </button>
         </div>
 

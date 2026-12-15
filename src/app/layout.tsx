@@ -33,7 +33,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "Thomas Rackowe Cork — Product and Service Designer",
   description:
-    "Product and service designer, connecting people, business, and technology.",
+    "I’m a product and service designer who brings systems thinking to complex problems and turns understanding into clear direction.",
   icons: {
     icon: [
       { url: "/icons/favicon-32x32.png", sizes: "32x32", type: "image/png" },
@@ -50,6 +50,7 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html
+      suppressHydrationWarning
       lang="en"
       className={`${playfair.variable} ${inter.variable} ${geistMono.variable} ${cormorant.variable}`}
     >

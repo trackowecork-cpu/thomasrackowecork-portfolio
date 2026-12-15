@@ -1,8 +1,15 @@
+import { Fragment, type CSSProperties } from "react";
 import Image from "next/image";
 import Header from "./Header";
+import HeroIntro, { INTRO_SCRIPT } from "./HeroIntro";
 import SiteFooter from "./SiteFooter";
 import ProjectItem, { type ProjectLink } from "./ProjectItem";
 import { BIO, PROJECTS, type Project } from "./content";
+
+// Hero (Thomas, 2026-12-15).
+const HERO =
+  "I’m a product and service designer who brings systems thinking to complex problems and turns understanding into clear direction.";
+const HERO_WORDS = HERO.split(" ");
 
 // The v2 homepage. Rendered at "/" and, with a project's panel already open, at /work/<slug>.
 type Props = {
@@ -31,14 +38,25 @@ function projectNeighbours(index: number) {
 export default function V2Home({ openSlug }: Props) {
   return (
     <>
+      <script dangerouslySetInnerHTML={{ __html: INTRO_SCRIPT }} />
+      <HeroIntro />
       <Header />
 
       {/* Curtain: the page content slides up to reveal the footer pinned underneath. */}
       <div className="v2-curtain">
         <section className="v2-hero" aria-labelledby="v2-headline">
           <h1 id="v2-headline">
-            <span className="v2-hero__lead">Product and service designer,</span>{" "}
-            <span className="v2-hero__muted">connecting people, business, and technology.</span>
+            {/* Screen readers get the line whole; the animated copy is word by word. */}
+            <span className="v2-visually-hidden">{HERO}</span>
+            <span aria-hidden="true">
+              {HERO_WORDS.map((word, i) => (
+                <Fragment key={i}>
+                  <span className="v2-hero__word" style={{ "--i": i } as CSSProperties}>
+                    {word}
+                  </span>{" "}
+                </Fragment>
+              ))}
+            </span>
           </h1>
         </section>
 
