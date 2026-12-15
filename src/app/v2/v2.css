@@ -573,7 +573,7 @@ html:not([data-theme="dark"]) .v2-only-dark {
   overflow: hidden;
   width: 0.9em;
   height: 0.9em;
-  border-radius: 0.16em;
+  border-radius: 50%; /* a circle, like the About portrait (Thomas, 2026-12-16) */
   background: #8da3b8;
   animation: v2-greet-tile 900ms var(--greet-ease) 650ms both;
 }
@@ -608,11 +608,11 @@ html:not([data-theme="dark"]) .v2-only-dark {
 
 @keyframes v2-greet-tile {
   from {
-    clip-path: inset(100% 0 0 0 round 0.16em);
+    clip-path: inset(100% 0 0 0 round 50%);
     transform: scale(1.15);
   }
   to {
-    clip-path: inset(0 0 0 0 round 0.16em);
+    clip-path: inset(0 0 0 0 round 50%);
   }
 }
 
@@ -2871,78 +2871,5 @@ html:has(.v2-panel[open]) {
 @media (min-width: 1024px) {
   .v2 .v2-min__caption .v2-project__meta {
     margin-top: 0;
-  }
-}
-
-/* ── About (Thomas, 2026-12-16) ──
-   On the type scale: the first paragraph is the Lead (as the case study intros), the rest Body,
-   all in white. Portrait as the intro's rounded tile at the agreed sizes (380 max on desktop).
-   "Rise", About only: as the text scrolls in, each line lifts a little and comes into focus,
-   tied to the scroll and settled well before eye level. The tile tilts up into place the same way.
-   Nothing moves with reduced motion or where scroll timelines aren't supported. Extra room
-   after the section so it has settled before the footer reveal begins. */
-.v2 .v2-about .v2-about__lead {
-  font-size: var(--ts-lead);
-  line-height: var(--ts-lead-lh);
-}
-
-.v2 .v2-about__photo {
-  border-radius: 20px;
-  background: #9fb3c6;
-}
-
-@media (min-width: 1024px) {
-  .v2 .v2-about__photo {
-    border-radius: 28px;
-  }
-
-  .v2 .v2-info {
-    padding-bottom: 240px;
-  }
-}
-
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .v2 .v2-about__w,
-    .v2 .v2-about .v2-label {
-      display: inline-block;
-      animation: v2-about-rise linear both;
-      animation-timeline: view();
-      animation-range: entry 0% cover 18%;
-    }
-
-    .v2 .v2-about__w {
-      white-space: pre;
-    }
-
-    .v2 .v2-about__photo {
-      animation: v2-about-tilt linear both;
-      animation-timeline: view();
-      animation-range: entry 0% cover 35%;
-    }
-  }
-}
-
-@keyframes v2-about-rise {
-  from {
-    opacity: 0;
-    transform: translateY(0.5em);
-    filter: blur(4px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-    filter: none;
-  }
-}
-
-@keyframes v2-about-tilt {
-  from {
-    opacity: 0;
-    transform: perspective(1200px) translateY(48px) rotateX(8deg) scale(0.96);
-  }
-  to {
-    opacity: 1;
-    transform: none;
   }
 }
