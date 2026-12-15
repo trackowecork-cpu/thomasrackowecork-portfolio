@@ -2908,3 +2908,11 @@ html:has(.v2-panel[open]) {
     scroll-margin-top: 80px;
   }
 }
+
+/* Trial (Thomas, 2026-12-16): "About me" at the hero's Display size. */
+.v2 .v2-about .v2-label {
+  font-size: var(--ts-display);
+  font-weight: var(--v2-w-display);
+  line-height: var(--ts-display-lh);
+  letter-spacing: var(--ts-display-ls);
+}
