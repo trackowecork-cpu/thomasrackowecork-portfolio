@@ -2446,6 +2446,11 @@ html:has(.v2-panel[open]) {
   letter-spacing: var(--ts-display-ls);
 }
 
+/* No single word left alone on the hero's last line. */
+.v2 .v2-hero h1 {
+  text-wrap: pretty;
+}
+
 /* The hero is one colour now (feedback: half the line in grey weakened it). */
 .v2 .v2-hero__muted {
   color: inherit;

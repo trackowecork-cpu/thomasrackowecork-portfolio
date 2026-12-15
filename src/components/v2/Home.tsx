@@ -39,8 +39,8 @@ export default function V2Home({ openSlug }: Props) {
           <h1 id="v2-headline">
             <span className="v2-hero__lead">I’m a product and service designer</span>{" "}
             <span className="v2-hero__muted">
-              who brings systems thinking to complex problems and turns understanding into a direction
-              teams can act on.
+              who brings systems thinking to complex problems and turns understanding into clear
+              direction.
             </span>
           </h1>
         </section>

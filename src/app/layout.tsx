@@ -33,7 +33,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "Thomas Rackowe Cork — Product and Service Designer",
   description:
-    "I’m a product and service designer who brings systems thinking to complex problems and turns understanding into a direction teams can act on.",
+    "I’m a product and service designer who brings systems thinking to complex problems and turns understanding into clear direction.",
   icons: {
     icon: [
       { url: "/icons/favicon-32x32.png", sizes: "32x32", type: "image/png" },
