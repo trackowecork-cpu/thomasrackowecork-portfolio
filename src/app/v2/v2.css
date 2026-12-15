@@ -2873,3 +2873,24 @@ html:has(.v2-panel[open]) {
     margin-top: 0;
   }
 }
+
+/* About as its own section (Thomas, 2026-12-16): more room above it (after the last project)
+   and below it (before the footer). Space above = the work list's bottom padding + this. */
+.v2 .v2-info {
+  padding-top: 80px; /* 128 above */
+  padding-bottom: 128px;
+}
+
+@media (min-width: 768px) {
+  .v2 .v2-info {
+    padding-top: 96px; /* 160 above */
+    padding-bottom: 160px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .v2 .v2-info {
+    padding-top: 120px; /* 320 above */
+    padding-bottom: 320px;
+  }
+}
