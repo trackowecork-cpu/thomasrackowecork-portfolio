@@ -2914,3 +2914,17 @@ html:has(.v2-panel[open]) {
 .v2 .v2-label {
   font-weight: 450;
 }
+
+/* Tablet captions (Thomas, 2026-12-16): always stacked, as on mobile: title, then
+   role, company and years, then the description. Side by side, the meta jumped between the
+   title line and its own line depending on title length. Desktop keeps the meta on the right. */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .v2 .v2-min__caption {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .v2 .v2-min__teaser {
+    flex-basis: auto;
+  }
+}
