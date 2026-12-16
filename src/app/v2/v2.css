@@ -2909,10 +2909,8 @@ html:has(.v2-panel[open]) {
   }
 }
 
-/* Trial (Thomas, 2026-12-16): "About me" at the hero's Display size. */
-.v2 .v2-about .v2-label {
-  font-size: var(--ts-display);
-  font-weight: var(--v2-w-display);
-  line-height: var(--ts-display-lh);
-  letter-spacing: var(--ts-display-ls);
+/* Trial (Thomas, 2026-12-16): section titles (About me, More work, Let's talk) in Medium,
+   the project titles' weight, at the same Title size. */
+.v2 .v2-label {
+  font-weight: 450;
 }
