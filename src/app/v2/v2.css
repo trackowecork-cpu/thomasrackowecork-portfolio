@@ -2928,3 +2928,162 @@ html:has(.v2-panel[open]) {
     flex-basis: auto;
   }
 }
+
+/* ═══ Case study page, /work/<slug> (Thomas, 2026-12-16; Figma "Case study · single column",
+   node 478:2) ═══
+   One column, read top to bottom, on the type scale:
+     page title = Display · role, company, years = Meta (grey) · summary = Lead (white)
+     Problem / My contribution / Impact = section title (Title, Medium, like More work)
+     paragraphs = Body in white · captions = Meta (grey)
+   Text keeps a comfortable line length (720px); every visual sits right after the paragraph it
+   explains, at the full content width, 16:9 and uncropped. */
+.v2-case {
+  display: block;
+  padding: 0 var(--v2-margin);
+  --cs-intro-top: 128px;
+  --cs-title-meta: 8px;
+  --cs-meta-lead: 24px;
+  --cs-opening: 48px;
+  --cs-section: 96px;
+  --cs-heading: 16px;
+  --cs-to-figure: 40px;
+  --cs-after-figure: 56px;
+  --cs-more: 128px;
+  --cs-radius: 12px;
+}
+
+@media (min-width: 768px) {
+  .v2-case {
+    --cs-intro-top: 176px;
+    --cs-title-meta: 12px;
+    --cs-meta-lead: 32px;
+    --cs-opening: 72px;
+    --cs-section: 120px;
+    --cs-heading: 20px;
+    --cs-to-figure: 48px;
+    --cs-after-figure: 72px;
+    --cs-more: 160px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .v2-case {
+    --cs-intro-top: 216px;
+    --cs-title-meta: 16px;
+    --cs-meta-lead: 40px;
+    --cs-opening: 96px;
+    --cs-section: 160px;
+    --cs-heading: 24px;
+    --cs-to-figure: 64px;
+    --cs-after-figure: 96px;
+    --cs-more: 200px;
+    --cs-radius: 16px;
+  }
+}
+
+.v2-case__intro {
+  padding-top: var(--cs-intro-top);
+}
+
+.v2 .v2-case__title {
+  margin: 0;
+  max-width: 21em;
+  font-size: var(--ts-display);
+  font-weight: var(--v2-w-display);
+  line-height: var(--ts-display-lh);
+  letter-spacing: var(--ts-display-ls);
+  text-wrap: balance;
+}
+
+.v2 .v2-case__meta {
+  margin: var(--cs-title-meta) 0 0;
+  color: #a6a39e; /* 7.4:1 on the page */
+  font-size: var(--ts-meta);
+  font-weight: 360;
+  line-height: var(--ts-meta-lh);
+  letter-spacing: 0.005em;
+}
+
+.v2 .v2-case__lead {
+  max-width: 720px;
+  margin: var(--cs-meta-lead) 0 0;
+  font-size: var(--ts-lead);
+  font-weight: 360;
+  line-height: var(--ts-lead-lh);
+  letter-spacing: -0.005em;
+}
+
+.v2-case__opening {
+  margin-top: var(--cs-opening);
+}
+
+.v2-case .v2-project__visual {
+  aspect-ratio: 16 / 9;
+  border-radius: var(--cs-radius);
+}
+
+.v2-case__section {
+  margin-top: var(--cs-section);
+}
+
+.v2 .v2-case__section-title {
+  margin: 0 0 var(--cs-heading);
+  font-size: var(--ts-title);
+  font-weight: 450;
+  line-height: var(--ts-title-lh);
+  letter-spacing: -0.01em;
+}
+
+/* A paragraph and the visuals that explain it. */
+.v2-case__block + .v2-case__block {
+  margin-top: calc(var(--ts-body-lh) * 0.6);
+}
+
+.v2-case__block:has(.v2-case__figure) + .v2-case__block {
+  margin-top: var(--cs-after-figure);
+}
+
+.v2 .v2-case__body {
+  max-width: 720px;
+  margin: 0;
+  font-size: var(--ts-body);
+  font-weight: 360;
+  line-height: var(--ts-body-lh);
+  letter-spacing: 0;
+}
+
+.v2-case__figure {
+  margin: var(--cs-to-figure) 0 0;
+}
+
+.v2-case__figure + .v2-case__figure {
+  margin-top: var(--cs-to-figure);
+}
+
+.v2-case__figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: var(--cs-radius);
+}
+
+/* A before/after pair: two visuals, one caption. */
+.v2-case__figure img + img,
+.v2-case__figure .v2-project__visual + img {
+  margin-top: 16px;
+}
+
+.v2 .v2-case__figure figcaption {
+  margin-top: 12px;
+  color: #a6a39e;
+  font-size: var(--ts-meta);
+  font-weight: 360;
+  line-height: var(--ts-meta-lh);
+  letter-spacing: 0.005em;
+}
+
+.v2 .v2-case__more {
+  margin: var(--cs-more) 0 0;
+}

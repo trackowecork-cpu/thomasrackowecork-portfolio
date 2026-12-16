@@ -12,8 +12,8 @@ type Props = {
   poster: ThemedSrc;
   /** Project title, used in the play/pause button label. */
   title: string;
-  /** When set, the whole visual is a button that opens the project panel. */
-  onOpen?: () => void;
+  /** When set, the whole visual is a link to the project's case study page. */
+  href?: string;
 };
 
 const pick = (value: ThemedSrc, theme: "light" | "dark") =>
@@ -26,7 +26,7 @@ const noop = () => () => {};
 // - Plays only while at least half of it is on screen, so off-screen videos don't run.
 // - Visitors who ask for reduced motion see the still poster frame; they can still press play.
 // - A visible pause/play button is always available (WCAG 2.2.2 Pause, Stop, Hide).
-export default function ProjectVideo({ src, poster, title, onOpen }: Props) {
+export default function ProjectVideo({ src, poster, title, href }: Props) {
   const theme = useTheme();
   // False during server render and hydration, true after: the theme is only known in the browser.
   const mounted = useSyncExternalStore(noop, () => true, () => false);
@@ -108,18 +108,12 @@ export default function ProjectVideo({ src, poster, title, onOpen }: Props) {
           onPause={() => setPlaying(false)}
         />
       )}
-      {onOpen && (
-        // The whole visual opens the project panel; the pause button sits above it.
+      {href && (
+        // The whole visual links to the case study; the pause button sits above it.
         // With a mouse, the site cursor grows into "View project" over it (SiteCursor).
-        <button
-          type="button"
-          className="v2-visual-open"
-          aria-haspopup="dialog"
-          onClick={onOpen}
-          data-cursor="view"
-        >
+        <a className="v2-visual-open" href={href} data-cursor="view">
           <span className="v2-visually-hidden">View project: {title}</span>
-        </button>
+        </a>
       )}
       <button
         type="button"

@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import V2Home from "@/components/v2/Home";
+import CaseStudy from "@/components/v2/CaseStudy";
 import { PROJECTS } from "@/components/v2/content";
 
-// A project's own address (Thomas, 2026-12-08): the homepage with that project's panel open,
-// so a case study can be shared by link. Served at /work/<slug> through next.config.ts.
+// A project's case study page (Thomas, 2026-12-16; before that, a panel over the homepage).
+// Served at /work/<slug> through next.config.ts.
 
 type Params = { slug: string };
 
@@ -37,5 +37,5 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
 export default async function ProjectPage({ params }: { params: Promise<Params> }) {
   const { slug } = await params;
   if (!PROJECTS.some((p) => p.slug === slug)) notFound();
-  return <V2Home openSlug={slug} />;
+  return <CaseStudy slug={slug} />;
 }

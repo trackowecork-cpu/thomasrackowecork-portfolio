@@ -45,22 +45,26 @@ export const PROJECTS: Project[] = [
     stills: [
       {
         src: "/v2/proximus-objectives-4.jpg",
+        place: { section: "contribution", after: 0 },
         alt: "Three workshop frames on a dotted grey canvas, filled with sticky notes and headed Upselling / Conversion, Troubleshooting and Usage, each listing the objectives that define success for that pillar.",
         caption: "Before any design, we defined what success meant for each pillar of the app: conversion, troubleshooting and usage.",
       },
       {
         src: "/v2/proximus-concept-board.jpg",
+        place: { section: "contribution", after: 1 },
         alt: "A section of a concept workshop board: Concept 1 and Concept 2 as product overview screens, with annotations on component structure, proactive messages, a diagnose centre and filtering, team votes, and feedback sticky notes.",
         caption: "The first concepts, explored and challenged with the team before testing with users.",
       },
       {
         src: "/v2/proximus-resolution.jpg",
+        place: { section: "contribution", after: 1 },
         video: "/v2/proximus-resolution.mp4",
         alt: "On a soft blue field, the products overview flags that the internet is down. A tap on Resolve issue leads through checking the cables and the box screen to a confirmation that the connection is restored, and the overview returns with no issues detected.",
         caption: "When something breaks, the app flags it and guides users step by step to a fix.",
       },
       {
         src: "/v2/proximus-pages.jpg",
+        place: { section: "contribution", after: 2 },
         alt: "Four product pages floating side by side on a soft lilac field: Internet and Wi-Fi with Share Wi-Fi, Connected devices, network health and usage; the Internet Box with its connection status and tools; Mobile with usage rings and options; and TV and Streaming with subscriptions and equipment.",
         caption: "Each product now has its own home, with its status, usage and services in one place.",
       },
@@ -99,12 +103,14 @@ export const PROJECTS: Project[] = [
     stills: [
       {
         src: "/v2/eshare-address-drawer-2.jpg",
+        place: { section: "contribution", after: 1 },
         video: "/v2/eshare-address-drawer-2.mp4",
         alt: "From a pack's Check availability button, a side panel slides in from the left, the address is entered and checked, the panel confirms fibre is available at that address, and Personalize pack is clicked, opening the pack personalisation page.",
         caption: "Customers could check their address straight from a pack, and see what was available to them before choosing.",
       },
       {
         src: "/v2/eshare-id-before.jpg",
+        place: { section: "contribution", after: 2 },
         alt: "Before: the old identification step on mobile, annotated: managed outside Proximus as a third-party iframe in the checkout, with around 35% drop-off, and methods listed as equals with none recommended.",
         caption: "Identification before and after: a third-party step with around 35% drop-off became an itsme-first step, with a store as the fallback.",
         also: [
@@ -116,6 +122,7 @@ export const PROJECTS: Project[] = [
       },
       {
         src: "/v2/eshare-install.jpg",
+        place: { section: "contribution", after: 3 },
         video: "/v2/eshare-install.mp4",
         alt: "The installation method step with self-install preselected as the fastest method. Learn how easy it is opens a side panel explaining self-install: set up in 30 minutes, delivered by bpost in 2–3 business days, with an instruction video and support, then the panel closes.",
         caption: "Self-installation became a confident choice inside the checkout.",
@@ -154,22 +161,26 @@ export const PROJECTS: Project[] = [
     stills: [
       {
         src: "/v2/esim-qr-card-2.jpg",
+        place: { section: "problem", after: 0 },
         alt: "Both sides of the old Proximus eSIM card: setup steps on the front, and a QR code with activation codes on the back.",
         caption: "Before: new customers waited for a QR code card by post.",
       },
       {
         src: "/v2/esim-blueprint-2.jpg",
+        place: { section: "contribution", after: 0 },
         alt: "The full service blueprint for ordering and activating an eSIM, from product page to eSIM installed.",
         caption: "The service blueprint mapped each step from order to an active eSIM.",
         wide: true,
       },
       {
         src: "/v2/esim-education-2.jpg",
+        place: { section: "contribution", after: 0 },
         alt: "Two screens from the Proximus eSIM page: the introduction, and a device compatibility check that confirms an iPhone 14 supports eSIM.",
         caption: "The eSIM page explained the technology and let customers check their device first.",
       },
       {
         src: "/v2/esim-swap.jpg",
+        place: { section: "contribution", after: 1 },
         video: "/v2/esim-swap-2.mp4",
         alt: "SIM-to-eSIM swap in the Proximus app",
         caption: "The SIM-to-eSIM swap hands over to the same activation flow.",
@@ -207,6 +218,7 @@ export const PROJECTS: Project[] = [
     stills: [
       {
         src: "/v2/arteia-mobile.jpg",
+        place: { section: "contribution", after: 1 },
         alt: "Two Arteïa mobile screens on a soft olive field: an overview with the total collection value, growth chart and quick actions, and a collection grid filtered by category, with a painting, a watch, a handbag and a book.",
         caption: "The evolved mobile app: the collection's value at a glance, and every category, from art to watches, in one record.",
       },

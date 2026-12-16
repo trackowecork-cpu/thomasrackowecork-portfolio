@@ -14,6 +14,8 @@ type Props = {
 };
 
 export default function Header({ home = "" }: Props) {
+  // Every page ends with the "Let's talk" footer, so Contact always stays on the page.
+  const hrefOf = (href: string) => (href === "#contact" ? href : home + href);
   const menuRef = useRef<HTMLDialogElement>(null);
   const menuId = useId();
 
@@ -104,7 +106,7 @@ export default function Header({ home = "" }: Props) {
         <ul>
           {LINKS.map((link) => (
             <li key={link.href}>
-              <a href={home + link.href}>{link.label}</a>
+              <a href={hrefOf(link.href)}>{link.label}</a>
             </li>
           ))}
         </ul>
@@ -138,7 +140,7 @@ export default function Header({ home = "" }: Props) {
           <ul>
             {LINKS.map((link) => (
               <li key={link.href}>
-                <a href={home + link.href} onClick={closeMenu}>
+                <a href={hrefOf(link.href)} onClick={closeMenu}>
                   {link.label}
                 </a>
               </li>
