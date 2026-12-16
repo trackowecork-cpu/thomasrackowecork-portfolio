@@ -2909,7 +2909,7 @@ html:has(.v2-panel[open]) {
   }
 }
 
-/* Trial (Thomas, 2026-12-16): section titles (About me, More work, Let's talk) in Medium,
+/* Section titles (About me, More work, Let's talk) in Medium, Thomas 2026-12-16:
    the project titles' weight, at the same Title size. */
 .v2 .v2-label {
   font-weight: 450;
