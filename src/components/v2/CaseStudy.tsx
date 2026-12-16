@@ -1,3 +1,4 @@
+import { Fragment, type CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import Header from "./Header";
@@ -49,6 +50,8 @@ export default function CaseStudy({ slug }: { slug: string }) {
   const index = PROJECTS.findIndex((p) => p.slug === slug);
   const project = PROJECTS[index];
   const { title, meta, role, story, stills = [], video, poster } = project;
+  // The intro follows once the title's last word has started to rise.
+  const after = { "--words": title.split(" ").length } as CSSProperties;
 
   return (
     <>
@@ -56,14 +59,27 @@ export default function CaseStudy({ slug }: { slug: string }) {
 
       <div className="v2-curtain">
         <main className="v2-case">
-          <header className="v2-case__intro">
-            <h1 className="v2-case__title">{title}</h1>
+          <header className="v2-case__intro" style={after}>
+            {/* The hero's entrance (Thomas, 2026-12-16): the words rise and come into focus one
+                after another; the rest of the intro follows. Screen readers get the title whole. */}
+            <h1 className="v2-case__title">
+              <span className="v2-visually-hidden">{title}</span>
+              <span aria-hidden="true">
+                {title.split(" ").map((word, i) => (
+                  <Fragment key={i}>
+                    <span className="v2-case__word" style={{ "--i": i } as CSSProperties}>
+                      {word}
+                    </span>{" "}
+                  </Fragment>
+                ))}
+              </span>
+            </h1>
             <p className="v2-case__meta">{role ? `${role} · ${meta}` : meta}</p>
             {story && <p className="v2-case__lead">{story.summary}</p>}
           </header>
 
           {/* The homepage visual opens the page (Thomas, 2026-11-18: continuity). */}
-          <div className="v2-case__opening">
+          <div className="v2-case__opening" style={after}>
             <ProjectVideo src={video} poster={poster} title={title} />
           </div>
 
