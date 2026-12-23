@@ -16,6 +16,10 @@ export type Project = {
   description: string;
   video: ThemedSrc;
   poster: ThemedSrc;
+  /** Homepage cover (design-lead feedback, 2026-12-23): one screen, one moment animating, device straight on.
+      Decorative like every project visual (the link carries the title). Also used for More work cards. The full reel (video/poster) opens the case study.
+      Renders: project files portfolio-build/covers/one-screen/. */
+  cover: { video: string; poster: string };
   story?: ProjectStory;
   stills?: ProjectStill[];
 };
@@ -40,6 +44,7 @@ export const PROJECTS: Project[] = [
     // version is still in public/v2/proximus-wide.* to compare.
     video: { light: "/v2/proximus-graphic-3.mp4", dark: "/v2/proximus-graphic-3.mp4" },
     poster: { light: "/v2/proximus-graphic-3.jpg", dark: "/v2/proximus-graphic-3.jpg" },
+    cover: { video: "/v2/covers/proximus-check.mp4", poster: "/v2/covers/proximus-check.jpg" },
     // Panel stills (render: project files portfolio-build/proximus-loop/proximus-stills.py).
     // The Proximus+ screens are not Thomas's work: context only, never beside his concepts.
     stills: [
@@ -99,6 +104,7 @@ export const PROJECTS: Project[] = [
     // Render: project files portfolio-build/eshare-render.py
     video: "/v2/eshare-laptop-5.mp4",
     poster: "/v2/eshare-laptop-5.jpg",
+    cover: { video: "/v2/covers/eshare-check.mp4", poster: "/v2/covers/eshare-check.jpg" },
     // Panel stills (render: project files portfolio-build/eshare-stills.py).
     stills: [
       {
@@ -157,6 +163,7 @@ export const PROJECTS: Project[] = [
     // Art-directed take 1 (2026-11-18): top-down unboxing, phone runs the activation flow (render: project files portfolio-build/v2-preview/esim-unbox-render.py). Previous billboard loop: esim-flow.*
     video: "/v2/esim-unbox-4.mp4",
     poster: "/v2/esim-unbox-4.jpg",
+    cover: { video: "/v2/covers/esim-ready.mp4", poster: "/v2/covers/esim-ready.jpg" },
     // Panel stills (render scripts: project files portfolio-build/esim-panel/). Codes on the card are dummies.
     stills: [
       {
@@ -214,6 +221,7 @@ export const PROJECTS: Project[] = [
     // (render: project files portfolio-build/arteia/arteia-loop.py). Few sources exist, so visuals stay limited.
     video: { light: "/v2/arteia-tablet-2.mp4", dark: "/v2/arteia-tablet-2.mp4" },
     poster: { light: "/v2/arteia-tablet-2.jpg", dark: "/v2/arteia-tablet-2.jpg" },
+    cover: { video: "/v2/covers/arteia-dashboard.mp4", poster: "/v2/covers/arteia-dashboard.jpg" },
     // Panel still (render: portfolio-build/arteia/arteia-stills.py); avatar photo replaced by an initial.
     stills: [
       {

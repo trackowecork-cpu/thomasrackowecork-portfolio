@@ -41,14 +41,16 @@ type Props = {
   teaser?: string;
   video: ThemedSrc;
   poster: ThemedSrc;
+  /** One-screen cover for the homepage; the full reel stays in the case study. */
+  cover?: { video: string; poster: string };
 };
 
 // One project on the homepage: the visual (a link to its case study page) and its caption.
 // Case studies are their own pages since 2026-12-16 (Thomas); they used to open in a panel.
-export default function ProjectItem({ slug, title, meta, role, teaser, video, poster }: Props) {
+export default function ProjectItem({ slug, title, meta, role, teaser, video, poster, cover }: Props) {
   return (
     <>
-      <ProjectVideo src={video} poster={poster} title={title} href={`/work/${slug}`} />
+      <ProjectVideo src={cover?.video ?? video} poster={cover?.poster ?? poster} title={title} href={`/work/${slug}`} />
       <div className="v2-min__caption">
         <h3>{title}</h3>
         <p className="v2-project__meta">{role ? `${role} · ${meta}` : meta}</p>

@@ -4,7 +4,7 @@ import Link from "next/link";
 import Header from "./Header";
 import ProjectVideo from "./ProjectVideo";
 import SiteFooter from "./SiteFooter";
-import { PROJECTS, type Project } from "./content";
+import { PROJECTS } from "./content";
 import type { ProjectStill, StillPlace } from "./ProjectItem";
 
 // A case study as its own page, /work/<slug> (Thomas, 2026-12-16; Figma "Case study · single
@@ -18,8 +18,6 @@ const SECTIONS: { key: StillPlace["section"]; title: string }[] = [
   { key: "contribution", title: "My contribution" },
   { key: "impact", title: "Impact" },
 ];
-
-const posterOf = (poster: Project["poster"]) => (typeof poster === "string" ? poster : poster.dark);
 
 // "More work": the previous project on the left, the next on the right, looping at both ends
 // (Thomas, 2026-12-13).
@@ -118,7 +116,7 @@ export default function CaseStudy({ slug }: { slug: string }) {
                   <a className="v2-more__card" href={`/work/${p.slug}`}>
                     <span className="v2-more__visual" data-cursor="view">
                       <Image
-                        src={posterOf(p.poster)}
+                        src={p.cover.poster}
                         alt=""
                         width={1280}
                         height={720}
