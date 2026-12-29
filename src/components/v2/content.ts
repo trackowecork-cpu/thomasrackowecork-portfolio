@@ -18,8 +18,9 @@ export type Project = {
   poster: ThemedSrc;
   /** Homepage cover (design-lead feedback, 2026-12-23): one screen, one moment animating, device straight on.
       Decorative like every project visual (the link carries the title). Also used for More work cards. The full reel (video/poster) opens the case study.
-      Renders: project files portfolio-build/covers/one-screen/. */
-  cover: { video: string; poster: string };
+      Without a video the cover is a still, art-directed image (Proximus, 2026-12-29).
+      Renders: project files portfolio-build/covers/one-screen/ and covers/handheld/. */
+  cover: { video?: string; poster: string };
   story?: ProjectStory;
   stills?: ProjectStill[];
 };
@@ -44,7 +45,7 @@ export const PROJECTS: Project[] = [
     // version is still in public/v2/proximus-wide.* to compare.
     video: { light: "/v2/proximus-graphic-3.mp4", dark: "/v2/proximus-graphic-3.mp4" },
     poster: { light: "/v2/proximus-graphic-3.jpg", dark: "/v2/proximus-graphic-3.jpg" },
-    cover: { video: "/v2/covers/proximus-check.mp4", poster: "/v2/covers/proximus-check.jpg" },
+    cover: { poster: "/v2/covers/proximus-window.jpg" },
     // Panel stills (render: project files portfolio-build/proximus-loop/proximus-stills.py).
     // The Proximus+ screens are not Thomas's work: context only, never beside his concepts.
     stills: [

@@ -8,7 +8,8 @@ import { useTheme } from "./theme";
 export type ThemedSrc = string | { light: string; dark: string };
 
 type Props = {
-  src: ThemedSrc;
+  /** Leave out for a still: only the poster shows, with no play button. */
+  src?: ThemedSrc;
   poster: ThemedSrc;
   /** Project title, used in the play/pause button label. */
   title: string;
@@ -30,7 +31,7 @@ export default function ProjectVideo({ src, poster, title, href }: Props) {
   const theme = useTheme();
   // False during server render and hydration, true after: the theme is only known in the browser.
   const mounted = useSyncExternalStore(noop, () => true, () => false);
-  const videoSrc = pick(src, theme);
+  const videoSrc = src && pick(src, theme);
   const videoRef = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(false);
   // Set once the visitor presses the button, so scrolling never overrides their choice.
@@ -92,7 +93,7 @@ export default function ProjectVideo({ src, poster, title, href }: Props) {
           <img className="v2-project__poster v2-only-dark" src={poster.dark} alt="" loading="lazy" />
         </>
       )}
-      {mounted && (
+      {mounted && videoSrc && (
         <video
           key={videoSrc}
           ref={videoRef}
@@ -115,14 +116,16 @@ export default function ProjectVideo({ src, poster, title, href }: Props) {
           <span className="v2-visually-hidden">View project: {title}</span>
         </a>
       )}
-      <button
-        type="button"
-        className="v2-video-button"
-        onClick={toggle}
-        aria-label={`${playing ? "Pause" : "Play"} video: ${title}`}
-      >
-        {playing ? <PauseIcon /> : <PlayIcon />}
-      </button>
+      {src && (
+        <button
+          type="button"
+          className="v2-video-button"
+          onClick={toggle}
+          aria-label={`${playing ? "Pause" : "Play"} video: ${title}`}
+        >
+          {playing ? <PauseIcon /> : <PlayIcon />}
+        </button>
+      )}
     </div>
   );
 }
