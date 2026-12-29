@@ -166,7 +166,7 @@ export const PROJECTS: Project[] = [
     video: "/v2/esim-unbox-4.mp4",
     poster: "/v2/esim-unbox-4.jpg",
     // Photos: Pexels 36713008, 16005007, 18525574, 4857775 (free licence). Render: project files portfolio-build/covers/esim-photo/esim_home.py
-    cover: { poster: "/v2/covers/esim-open-box.jpg", posterPhone: "/v2/covers/esim-open-box-phone.jpg" },
+    cover: { poster: "/v2/covers/esim-just-opened.jpg", posterPhone: "/v2/covers/esim-just-opened-phone.jpg" },
     // Panel stills (render scripts: project files portfolio-build/esim-panel/). Codes on the card are dummies.
     stills: [
       {
