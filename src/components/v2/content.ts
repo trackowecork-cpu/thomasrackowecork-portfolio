@@ -105,7 +105,8 @@ export const PROJECTS: Project[] = [
     // Render: project files portfolio-build/eshare-render.py
     video: "/v2/eshare-laptop-5.mp4",
     poster: "/v2/eshare-laptop-5.jpg",
-    cover: { video: "/v2/covers/eshare-check.mp4", poster: "/v2/covers/eshare-check.jpg" },
+    // Photos: Pexels 6611937, 4246119, 7203788 (free licence). Render: project files portfolio-build/covers/eshare-photo/eshare_photo.py
+    cover: { poster: "/v2/covers/eshare-moving-in.jpg" },
     // Panel stills (render: project files portfolio-build/eshare-stills.py).
     stills: [
       {
