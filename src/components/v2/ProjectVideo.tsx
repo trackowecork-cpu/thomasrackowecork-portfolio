@@ -11,6 +11,8 @@ type Props = {
   /** Leave out for a still: only the poster shows, with no play button. */
   src?: ThemedSrc;
   poster: ThemedSrc;
+  /** 4:3 version of a still for phones, so a wide subject is not cut off at the sides. */
+  posterPhone?: string;
   /** Project title, used in the play/pause button label. */
   title: string;
   /** When set, the whole visual is a link to the project's case study page. */
@@ -27,7 +29,7 @@ const noop = () => () => {};
 // - Plays only while at least half of it is on screen, so off-screen videos don't run.
 // - Visitors who ask for reduced motion see the still poster frame; they can still press play.
 // - A visible pause/play button is always available (WCAG 2.2.2 Pause, Stop, Hide).
-export default function ProjectVideo({ src, poster, title, href }: Props) {
+export default function ProjectVideo({ src, poster, posterPhone, title, href }: Props) {
   const theme = useTheme();
   // False during server render and hydration, true after: the theme is only known in the browser.
   const mounted = useSyncExternalStore(noop, () => true, () => false);
@@ -83,8 +85,10 @@ export default function ProjectVideo({ src, poster, title, href }: Props) {
     <div className="v2-project__visual">
       {/* Posters for both themes; CSS shows the right one before JavaScript runs, so no flash. */}
       {typeof poster === "string" ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img className="v2-project__poster" src={poster} alt="" />
+        <picture>
+          {posterPhone && <source media="(max-width: 767px)" srcSet={posterPhone} />}
+          <img className="v2-project__poster" src={poster} alt="" />
+        </picture>
       ) : (
         <>
           {/* eslint-disable-next-line @next/next/no-img-element */}

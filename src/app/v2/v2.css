@@ -2335,6 +2335,24 @@ html:has(.v2-panel[open]) {
   }
 }
 
+/* Homepage covers are never cropped (Thomas, 2026-12-29): 16:9 like the files from tablet up,
+   4:3 on phones, and no height cap. The page colour sits behind them, so no light line shows
+   at the edge when the height lands on a fraction of a pixel. */
+.v2-project--min .v2-project__visual {
+  max-height: none;
+  background-color: var(--v2-bg);
+}
+
+@media (min-width: 768px) {
+  .v2-project--min .v2-project__visual {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+.v2-more .v2-more__visual {
+  background-color: var(--v2-bg);
+}
+
 /* Multi-paragraph panel sections (Arteïa copy, 2026-11-17). */
 .v2-panel__sections dd p {
   margin: 0;

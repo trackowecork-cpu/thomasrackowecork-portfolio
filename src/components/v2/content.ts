@@ -20,7 +20,7 @@ export type Project = {
       Decorative like every project visual (the link carries the title). Also used for More work cards. The full reel (video/poster) opens the case study.
       Without a video the cover is a still, art-directed image (Proximus, 2026-12-29).
       Renders: project files portfolio-build/covers/one-screen/ and covers/handheld/. */
-  cover: { video?: string; poster: string };
+  cover: { video?: string; poster: string; posterPhone?: string };
   story?: ProjectStory;
   stills?: ProjectStill[];
 };
@@ -106,7 +106,7 @@ export const PROJECTS: Project[] = [
     video: "/v2/eshare-laptop-5.mp4",
     poster: "/v2/eshare-laptop-5.jpg",
     // Photos: Pexels 6611937, 4246119, 7203788 (free licence). Render: project files portfolio-build/covers/eshare-photo/eshare_photo.py
-    cover: { poster: "/v2/covers/eshare-moving-in.jpg" },
+    cover: { poster: "/v2/covers/eshare-moving-in.jpg", posterPhone: "/v2/covers/eshare-moving-in-phone.jpg" },
     // Panel stills (render: project files portfolio-build/eshare-stills.py).
     stills: [
       {
