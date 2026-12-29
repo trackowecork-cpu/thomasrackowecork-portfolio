@@ -165,8 +165,8 @@ export const PROJECTS: Project[] = [
     // Art-directed take 1 (2026-11-18): top-down unboxing, phone runs the activation flow (render: project files portfolio-build/v2-preview/esim-unbox-render.py). Previous billboard loop: esim-flow.*
     video: "/v2/esim-unbox-4.mp4",
     poster: "/v2/esim-unbox-4.jpg",
-    // Photos: Pexels 36713008, 16005007, 18525574, 4857775 (free licence). Render: project files portfolio-build/covers/esim-photo/esim_home.py
-    cover: { poster: "/v2/covers/esim-just-opened.jpg", posterPhone: "/v2/covers/esim-just-opened-phone.jpg" },
+    // Photos: Pexels 36713008, 7190923 (free licence). Render: project files portfolio-build/covers/esim-photo/esim_kitchen.py
+    cover: { poster: "/v2/covers/esim-kitchen.jpg", posterPhone: "/v2/covers/esim-kitchen-phone.jpg" },
     // Panel stills (render scripts: project files portfolio-build/esim-panel/). Codes on the card are dummies.
     stills: [
       {
