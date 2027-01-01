@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { Playfair_Display, Inter, Cormorant_Garamond } from "next/font/google";
+import { Playfair_Display, Inter } from "next/font/google";
+import localFont from "next/font/local";
 import { Geist_Mono } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
@@ -10,11 +11,13 @@ const playfair = Playfair_Display({
   display: "swap",
 });
 
-const cormorant = Cormorant_Garamond({
+// Cormorant Garamond (OFL), used by the old archived pages only. Served from the repo: fetching it from Google broke Vercel builds (Jan 2027).
+const cormorant = localFont({
   variable: "--font-cormorant",
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
-  style: ["normal", "italic"],
+  src: [
+    { path: "./fonts/cormorant-garamond-latin.woff2", weight: "300 600", style: "normal" },
+    { path: "./fonts/cormorant-garamond-latin-italic.woff2", weight: "300 600", style: "italic" },
+  ],
   display: "swap",
 });
 
