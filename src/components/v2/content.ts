@@ -224,8 +224,8 @@ export const PROJECTS: Project[] = [
     // (render: project files portfolio-build/arteia/arteia-loop.py). Few sources exist, so visuals stay limited.
     video: { light: "/v2/arteia-tablet-2.mp4", dark: "/v2/arteia-tablet-2.mp4" },
     poster: { light: "/v2/arteia-tablet-2.jpg", dark: "/v2/arteia-tablet-2.jpg" },
-    // Photo: Pexels 8217296 (free licence). Render: project files portfolio-build/covers/arteia-photo/arteia_chair.py
-    cover: { poster: "/v2/covers/arteia-chair.jpg", posterPhone: "/v2/covers/arteia-chair-phone.jpg" },
+    // Photo: Pexels 8217296 (free licence). Render: project files portfolio-build/covers/arteia-photo/arteia_chair.py --big-ui --tw=304 --ty=356, wide --cw=490 --cy=357, phone --phone --cw=470 --cy=368
+    cover: { poster: "/v2/covers/arteia-chair-2.jpg", posterPhone: "/v2/covers/arteia-chair-2-phone.jpg" },
     // Panel still (render: portfolio-build/arteia/arteia-stills.py); avatar photo replaced by an initial.
     stills: [
       {
